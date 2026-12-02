@@ -1,0 +1,13 @@
+# Títulos de indicadores, generados en el idioma del gráfico salvo que el host defina su propio título.
+# Los títulos con siglas pueden conservar las siglas en todos los idiomas.
+sma = SMA {period}
+ema = EMA {period}
+volume = Volumen
+
+# Títulos de las series de salida individuales.
+# `{average}` son las siglas SMA o EMA.
+volume_average = Volumen {average} {period}
+
+# Etiquetas de salida en leyendas y en la configuración del host.
+output_volume = Volumen
+

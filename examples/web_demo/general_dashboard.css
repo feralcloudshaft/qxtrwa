@@ -1,0 +1,113 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+#general_workspace {
+  display: none;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  background: var(--surface-primary);
+}
+
+#general_workspace .general-runtime-badge {
+  padding: 8px 10px;
+  border: var(--border-width) solid var(--border-secondary);
+  border-radius: var(--radius-full);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#general_workspace .general-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+#general_workspace .general-toolbar > h1 {
+  margin: 0 8px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#general_workspace .general-toolbar > .general-spacer { flex: 1; margin: 0; }
+
+#general_workspace .general-toolbar button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: var(--border-width) solid var(--border-secondary);
+  border-radius: var(--radius-df);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: color 150ms, background-color 150ms, border-color 150ms;
+}
+
+#general_workspace .general-toolbar button:hover:not(:disabled) {
+  border-color: var(--border-secondary-hover);
+  background: var(--hover-bg-secondary);
+}
+
+#general_workspace .general-toolbar button[aria-pressed="true"] {
+  color: var(--text-primary);
+  border-color: var(--primary);
+  background: var(--primary-subtle);
+}
+
+#general_workspace .general-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  padding-bottom: 24px;
+}
+
+#general_workspace .general-chart-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  contain: layout paint style;
+  padding: 12px;
+  border: var(--border-width) solid var(--border-primary);
+  border-radius: var(--radius-df);
+  background: var(--surface-primary);
+}
+
+#general_workspace .general-chart-card[hidden] { display: none; }
+
+#general_workspace .general-chart-host {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface-primary);
+}
+
+#general_workspace .general-error {
+  display: none;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius-df);
+  background: var(--negative-subtle);
+  color: var(--text-danger);
+}
+
+#general_workspace .general-error[data-visible="true"] { display: block; }
+
+@media (max-width: 900px) {
+  #general_workspace { padding: 16px; }
+  #general_workspace .general-chart-grid { grid-template-columns: 1fr; }
+  #general_workspace .general-chart-host { height: 300px; }
+}
+
+@media (max-width: 560px) {
+  #general_workspace { padding: 12px; }
+}

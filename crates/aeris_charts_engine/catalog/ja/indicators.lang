@@ -1,0 +1,13 @@
+# インジケーターのタイトル。ホストが独自のタイトルを設定しない限り、チャートの言語で生成されます。
+# 略語のタイトルはどの言語でも略語のままにできます。
+sma = SMA {period}
+ema = EMA {period}
+volume = 出来高
+
+# 個々の出力系列のタイトル。
+# `{average}` は SMA または EMA の略語です。
+volume_average = 出来高 {average} {period}
+
+# 凡例とホスト設定に表示する出力ラベル。
+output_volume = 出来高
+

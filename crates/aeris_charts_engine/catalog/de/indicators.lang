@@ -1,0 +1,13 @@
+# Indikatortitel, erzeugt in der Chartsprache, sofern der Host keinen eigenen Titel setzt.
+# Akronym-Titel dürfen das Akronym in jeder Sprache behalten.
+sma = SMA {period}
+ema = EMA {period}
+volume = Volumen
+
+# Titel einzelner Ausgabereihen.
+# `{average}` ist das Akronym SMA oder EMA.
+volume_average = Volumen {average} {period}
+
+# Ausgabebeschriftungen in Legenden und Host-Einstellungen.
+output_volume = Volumen
+

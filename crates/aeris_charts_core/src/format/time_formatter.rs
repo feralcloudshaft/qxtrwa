@@ -1,0 +1,1136 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+//! Time-axis label formatting and crosshair date-time formatting (`ddd MMM dd, yyyy` default).
+//!
+//! The date-format pattern language is tokenized here (`localization.dateFormat`):
+//! `d`/`dd` day of month, `ddd` short weekday name, `M`/`MM`/`MMM`/`MMMM` month, `qq` quarter
+//! (`Q1`–`Q4`), `yy`/`yyyy` year, with ICU-style `'…'` quoted literals (`''` is an escaped quote).
+//! Month and short weekday names come from per-locale tables (`localization.locale`); the headless
+//! default is English and hosts may inject `Intl`-derived names.
+
+use std::sync::LazyLock;
+
+use crate::language::ChartLanguage;
+use crate::scale::time_tick_marks::{TickMarkWeight, civil_from_timestamp, days_from_civil};
+use crate::time_zone::{ChartTimeZone, LocalTimeParts};
+
+/// The built-in stand-alone month names of a language: the abbreviated and the wide forms.
+/// Languages with letter case start each name with a capital, as axis labels do.
+const fn builtin_month_names(language: ChartLanguage) -> [[&'static str; 12]; 2] {
+    match language {
+        ChartLanguage::English => [
+            [
+                "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+            ],
+            [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December",
+            ],
+        ],
+        ChartLanguage::German => [
+            [
+                "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez",
+            ],
+            [
+                "Januar",
+                "Februar",
+                "März",
+                "April",
+                "Mai",
+                "Juni",
+                "Juli",
+                "August",
+                "September",
+                "Oktober",
+                "November",
+                "Dezember",
+            ],
+        ],
+        ChartLanguage::Spanish => [
+            [
+                "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sept", "Oct", "Nov", "Dic",
+            ],
+            [
+                "Enero",
+                "Febrero",
+                "Marzo",
+                "Abril",
+                "Mayo",
+                "Junio",
+                "Julio",
+                "Agosto",
+                "Septiembre",
+                "Octubre",
+                "Noviembre",
+                "Diciembre",
+            ],
+        ],
+        ChartLanguage::French => [
+            [
+                "Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.",
+                "Nov.", "Déc.",
+            ],
+            [
+                "Janvier",
+                "Février",
+                "Mars",
+                "Avril",
+                "Mai",
+                "Juin",
+                "Juillet",
+                "Août",
+                "Septembre",
+                "Octobre",
+                "Novembre",
+                "Décembre",
+            ],
+        ],
+        ChartLanguage::Portuguese => [
+            [
+                "Jan.", "Fev.", "Mar.", "Abr.", "Mai.", "Jun.", "Jul.", "Ago.", "Set.", "Out.",
+                "Nov.", "Dez.",
+            ],
+            [
+                "Janeiro",
+                "Fevereiro",
+                "Março",
+                "Abril",
+                "Maio",
+                "Junho",
+                "Julho",
+                "Agosto",
+                "Setembro",
+                "Outubro",
+                "Novembro",
+                "Dezembro",
+            ],
+        ],
+        ChartLanguage::Russian => [
+            [
+                "Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек",
+            ],
+            [
+                "Январь",
+                "Февраль",
+                "Март",
+                "Апрель",
+                "Май",
+                "Июнь",
+                "Июль",
+                "Август",
+                "Сентябрь",
+                "Октябрь",
+                "Ноябрь",
+                "Декабрь",
+            ],
+        ],
+        ChartLanguage::Hindi => [
+            [
+                "जन॰",
+                "फ़र॰",
+                "मार्च",
+                "अप्रैल",
+                "मई",
+                "जून",
+                "जुल॰",
+                "अग॰",
+                "सित॰",
+                "अक्तू॰",
+                "नव॰",
+                "दिस॰",
+            ],
+            [
+                "जनवरी",
+                "फ़रवरी",
+                "मार्च",
+                "अप्रैल",
+                "मई",
+                "जून",
+                "जुलाई",
+                "अगस्त",
+                "सितंबर",
+                "अक्तूबर",
+                "नवंबर",
+                "दिसंबर",
+            ],
+        ],
+        ChartLanguage::ChineseSimplified => [
+            [
+                "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月",
+                "12月",
+            ],
+            [
+                "一月",
+                "二月",
+                "三月",
+                "四月",
+                "五月",
+                "六月",
+                "七月",
+                "八月",
+                "九月",
+                "十月",
+                "十一月",
+                "十二月",
+            ],
+        ],
+        ChartLanguage::Japanese => [
+            [
+                "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月",
+                "12月",
+            ],
+            [
+                "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月",
+                "12月",
+            ],
+        ],
+        ChartLanguage::Korean => [
+            [
+                "1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월",
+                "12월",
+            ],
+            [
+                "1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월",
+                "12월",
+            ],
+        ],
+    }
+}
+
+/// The numeric day/month/year pattern of a language (tokens as in [`format_date_pattern`]),
+/// which the axis month tag under each bar uses.
+pub const fn numeric_date_pattern(language: ChartLanguage) -> &'static str {
+    match language {
+        ChartLanguage::English => "M/d/yyyy",
+        ChartLanguage::German | ChartLanguage::Russian => "d.M.yyyy",
+        ChartLanguage::Spanish
+        | ChartLanguage::French
+        | ChartLanguage::Portuguese
+        | ChartLanguage::Hindi => "d/M/yyyy",
+        ChartLanguage::ChineseSimplified | ChartLanguage::Japanese => "yyyy/M/d",
+        ChartLanguage::Korean => "yyyy. M. d.",
+    }
+}
+
+/// The short weekday names of a language, Sunday first, used when weekday prefixes are enabled
+/// on time-scale date labels.
+const fn builtin_weekday_names(language: ChartLanguage) -> [&'static str; 7] {
+    match language {
+        ChartLanguage::English => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        ChartLanguage::German => ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+        ChartLanguage::Spanish => ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+        ChartLanguage::French => ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."],
+        ChartLanguage::Portuguese => ["Dom.", "Seg.", "Ter.", "Qua.", "Qui.", "Sex.", "Sáb."],
+        ChartLanguage::Russian => ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+        ChartLanguage::Hindi => ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"],
+        ChartLanguage::ChineseSimplified => {
+            ["周日", "周一", "周二", "周三", "周四", "周五", "周六"]
+        }
+        ChartLanguage::Japanese => ["日", "月", "火", "水", "木", "金", "土"],
+        ChartLanguage::Korean => ["일", "월", "화", "수", "목", "금", "토"],
+    }
+}
+
+/// The short weekday headers of a language, Sunday first, as a calendar chart shows them
+/// without host labels.
+pub const fn weekday_initials(language: ChartLanguage) -> [&'static str; 7] {
+    match language {
+        ChartLanguage::English => ["S", "M", "T", "W", "T", "F", "S"],
+        ChartLanguage::German => ["S", "M", "D", "M", "D", "F", "S"],
+        ChartLanguage::Spanish => ["D", "L", "M", "X", "J", "V", "S"],
+        ChartLanguage::French => ["D", "L", "M", "M", "J", "V", "S"],
+        ChartLanguage::Portuguese => ["D", "S", "T", "Q", "Q", "S", "S"],
+        ChartLanguage::Russian => ["В", "П", "В", "С", "Ч", "П", "С"],
+        ChartLanguage::Hindi => ["र", "सो", "मं", "बु", "गु", "शु", "श"],
+        ChartLanguage::ChineseSimplified => ["日", "一", "二", "三", "四", "五", "六"],
+        ChartLanguage::Japanese => ["日", "月", "火", "水", "木", "金", "土"],
+        ChartLanguage::Korean => ["일", "월", "화", "수", "목", "금", "토"],
+    }
+}
+
+/// The default `localization.dateFormat` (`Mon Sep 29, 1997`).
+pub const DEFAULT_DATE_FORMAT: &str = "ddd MMM dd, yyyy";
+
+/// Built-in date-format patterns offered for time-scale crosshair and anchor labels.
+pub const SUPPORTED_DATE_FORMATS: &[&str] = &[
+    "ddd qq 'yy",
+    "ddd qq yyyy",
+    "ddd dd MMM 'yy",
+    "ddd MMM 'yy",
+    "ddd MMM dd, yyyy",
+    "ddd MMM d, yyyy",
+    "ddd MMM yyyy",
+    "ddd MMM dd",
+    "ddd dd MMM",
+    "ddd yyyy-MM-dd",
+    "ddd yy-MM-dd",
+    "ddd yy/MM/dd",
+    "ddd yyyy/MM/dd",
+    "ddd dd-MM-yyyy",
+    "ddd dd-MM-yy",
+    "ddd dd/MM/yy",
+    "ddd dd/MM/yyyy",
+    "ddd MM/dd/yy",
+    "ddd MM/dd/yyyy",
+];
+
+/// Canonical sample UTC timestamp (`1997-09-29T00:00:00Z`, Monday, Q3) for formatting date-format
+/// dropdown previews consistently across hosts.
+pub const DATE_FORMAT_SAMPLE_TIMESTAMP: i64 = 875_491_200;
+
+/// Hour display convention for time-scale ticks, crosshair time readouts, tooltips, and clocks.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum TimeHoursFormat {
+    #[default]
+    TwentyFourHours,
+    TwelveHours,
+}
+
+impl TimeHoursFormat {
+    pub const TWENTY_FOUR_HOURS: &'static str = "24-hours";
+    pub const TWELVE_HOURS: &'static str = "12-hours";
+
+    #[must_use]
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            Self::TWENTY_FOUR_HOURS => Some(Self::TwentyFourHours),
+            Self::TWELVE_HOURS => Some(Self::TwelveHours),
+            _ => None,
+        }
+    }
+
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::TwentyFourHours => Self::TWENTY_FOUR_HOURS,
+            Self::TwelveHours => Self::TWELVE_HOURS,
+        }
+    }
+}
+
+/// Format a local clock time (`hour` in `0..24`, `minute`/`second` in `0..60`) according to
+/// [`TimeHoursFormat`]. Single-digit 12-hour values are zero-padded to keep label widths stable.
+#[must_use]
+pub fn format_clock(
+    hour: u32,
+    minute: u32,
+    second: Option<u32>,
+    hours_format: TimeHoursFormat,
+) -> String {
+    match hours_format {
+        TimeHoursFormat::TwentyFourHours => match second {
+            Some(s) => format!("{hour:02}:{minute:02}:{s:02}"),
+            None => format!("{hour:02}:{minute:02}"),
+        },
+        TimeHoursFormat::TwelveHours => {
+            let (period, hour12) = if hour < 12 {
+                ("AM", if hour == 0 { 12 } else { hour })
+            } else {
+                ("PM", if hour == 12 { 12 } else { hour - 12 })
+            };
+            match second {
+                Some(s) => format!("{hour12:02}:{minute:02}:{s:02} {period}"),
+                None => format!("{hour12:02}:{minute:02} {period}"),
+            }
+        }
+    }
+}
+
+/// Per-locale short weekday names (Sunday through Saturday) backing the `ddd` date-format token.
+/// The engine stays headless: hosts may inject `Intl`-derived names; the default is English.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WeekdayNames {
+    pub short: [String; 7],
+}
+
+impl WeekdayNames {
+    /// The built-in English short weekday names (`Sun`..`Sat`).
+    pub fn english() -> Self {
+        Self::of(ChartLanguage::English)
+    }
+
+    /// The built-in short weekday names of a display language.
+    pub fn of(language: ChartLanguage) -> Self {
+        Self {
+            short: builtin_weekday_names(language).map(String::from),
+        }
+    }
+}
+
+impl Default for WeekdayNames {
+    fn default() -> Self {
+        Self::english()
+    }
+}
+
+/// The shared English short weekday names (allocated once).
+pub fn english_weekdays() -> &'static WeekdayNames {
+    language_weekdays(ChartLanguage::English)
+}
+
+/// The shared short weekday names of a display language (each allocated once).
+pub fn language_weekdays(language: ChartLanguage) -> &'static WeekdayNames {
+    static TABLES: LazyLock<[WeekdayNames; 10]> =
+        LazyLock::new(|| ChartLanguage::ALL.map(WeekdayNames::of));
+    &TABLES[language as usize]
+}
+
+/// Per-locale month-name tables backing the `MMM`/`MMMM` date-format tokens and the month
+/// tick labels (reference `localization.locale`). The engine stays headless: hosts generate the
+/// names (browser builds use `Intl.DateTimeFormat`) and inject them; the default is English.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MonthNames {
+    pub short: [String; 12],
+    pub long: [String; 12],
+}
+
+impl MonthNames {
+    /// The built-in English tables (the reference's en-US `toLocaleString` output).
+    pub fn english() -> Self {
+        Self::of(ChartLanguage::English)
+    }
+
+    /// The built-in tables of a display language.
+    pub fn of(language: ChartLanguage) -> Self {
+        let [short, long] = builtin_month_names(language);
+        Self {
+            short: short.map(String::from),
+            long: long.map(String::from),
+        }
+    }
+}
+
+impl Default for MonthNames {
+    fn default() -> Self {
+        Self::english()
+    }
+}
+
+/// The shared English tables (allocated once) for callers that never install a locale.
+pub fn english_months() -> &'static MonthNames {
+    language_months(ChartLanguage::English)
+}
+
+/// The shared tables of a display language (each allocated once).
+pub fn language_months(language: ChartLanguage) -> &'static MonthNames {
+    static TABLES: LazyLock<[MonthNames; 10]> =
+        LazyLock::new(|| ChartLanguage::ALL.map(MonthNames::of));
+    // `ChartLanguage::ALL` lists the variants in declaration order.
+    &TABLES[language as usize]
+}
+
+/// Port of `TickMarkType`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TickMarkType {
+    Year,
+    Month,
+    DayOfMonth,
+    Time,
+    TimeWithSeconds,
+}
+
+/// Port of `weightToTickMarkType` (`horz-scale-behavior-time.ts`).
+pub fn weight_to_tick_mark_type(
+    weight: u8,
+    time_visible: bool,
+    seconds_visible: bool,
+) -> TickMarkType {
+    let w = weight;
+    if w <= TickMarkWeight::Second as u8 {
+        if time_visible {
+            if seconds_visible {
+                TickMarkType::TimeWithSeconds
+            } else {
+                TickMarkType::Time
+            }
+        } else {
+            TickMarkType::DayOfMonth
+        }
+    } else if w < TickMarkWeight::Day as u8 {
+        // minutes and hours
+        if time_visible {
+            TickMarkType::Time
+        } else {
+            TickMarkType::DayOfMonth
+        }
+    } else if w < TickMarkWeight::Month as u8 {
+        TickMarkType::DayOfMonth
+    } else if w < TickMarkWeight::Year as u8 {
+        TickMarkType::Month
+    } else {
+        TickMarkType::Year
+    }
+}
+
+fn hms(ts: i64) -> (i64, i64, i64) {
+    let secs_of_day = ts.rem_euclid(86_400);
+    (
+        secs_of_day / 3600,
+        (secs_of_day % 3600) / 60,
+        secs_of_day % 60,
+    )
+}
+
+fn localized_parts(ts: i64, time_zone: ChartTimeZone) -> LocalTimeParts {
+    time_zone.local_parts(ts).unwrap_or_else(|| {
+        let (year, month, day) = civil_from_timestamp(ts);
+        let (hour, minute, second) = hms(ts);
+        LocalTimeParts {
+            year: year as i32,
+            month,
+            day,
+            hour: hour as u32,
+            minute: minute as u32,
+            second: second as u32,
+            offset_seconds: 0,
+        }
+    })
+}
+
+/// Tick label for a UTC timestamp — matches `defaultTickMarkFormatter` output for en-US.
+pub fn format_tick_label(ts: i64, mark_type: TickMarkType) -> String {
+    format_tick_label_with(ts, mark_type, english_months())
+}
+
+/// [`format_tick_label`] with per-locale month names for the `Month` mark (reference
+/// `localization.locale` applied to the time axis).
+pub fn format_tick_label_with(ts: i64, mark_type: TickMarkType, months: &MonthNames) -> String {
+    format_tick_label_with_time_zone(ts, mark_type, months, ChartTimeZone::default())
+}
+
+pub fn format_tick_label_with_time_zone(
+    ts: i64,
+    mark_type: TickMarkType,
+    months: &MonthNames,
+    time_zone: ChartTimeZone,
+) -> String {
+    format_tick_label_with_options(
+        ts,
+        mark_type,
+        months,
+        time_zone,
+        TimeHoursFormat::TwentyFourHours,
+    )
+}
+
+/// Tick label for a UTC timestamp with locale month names, display time zone, and hour format.
+pub fn format_tick_label_with_options(
+    ts: i64,
+    mark_type: TickMarkType,
+    months: &MonthNames,
+    time_zone: ChartTimeZone,
+    hours_format: TimeHoursFormat,
+) -> String {
+    let parts = localized_parts(ts, time_zone);
+    let (year, month, day) = (parts.year, parts.month, parts.day);
+    match mark_type {
+        TickMarkType::Year => format!("{year}"),
+        TickMarkType::Month => months.short[(month - 1) as usize].clone(),
+        TickMarkType::DayOfMonth => format!("{day}"),
+        TickMarkType::Time => format_clock(parts.hour, parts.minute, None, hours_format),
+        TickMarkType::TimeWithSeconds => {
+            format_clock(parts.hour, parts.minute, Some(parts.second), hours_format)
+        }
+    }
+}
+
+fn weekday_index_sunday_first(year: i32, month: u32, day: u32) -> usize {
+    let days = days_from_civil(i64::from(year), month, day).unwrap_or(0);
+    // 1970-01-01 (days = 0) was a Thursday (index 4 in Sunday-first order).
+    (days + 4).rem_euclid(7) as usize
+}
+
+/// Format a UTC timestamp through a `localization.dateFormat` pattern.
+/// Tokens: `d`/`dd` day of month, `ddd` short weekday name, `M`/`MM` month number, `MMM` month
+/// short name, `MMMM` month long name, `qq` calendar quarter (`Q1`–`Q4`), `yy` two-digit year,
+/// `yyyy` four-digit year. ICU-style `'…'` spans are literal text (`''` is an escaped quote). An
+/// unterminated quote is literal and tokenization continues after it (`dd MMM 'yy`). Token runs
+/// longer than the forms above degrade gracefully: `d` runs cap at `ddd`, `M` runs cap at `MMMM`,
+/// and `y`/`q` runs other than the supported lengths pass through literally.
+pub fn format_date_pattern(ts: i64, pattern: &str, months: &MonthNames) -> String {
+    format_date_pattern_with_time_zone(ts, pattern, months, ChartTimeZone::default())
+}
+
+pub fn format_date_pattern_with_time_zone(
+    ts: i64,
+    pattern: &str,
+    months: &MonthNames,
+    time_zone: ChartTimeZone,
+) -> String {
+    format_date_with_options(ts, pattern, months, english_weekdays(), time_zone)
+}
+
+/// Format a UTC timestamp's date portion with explicit month names, weekday names, and time zone.
+pub fn format_date_with_options(
+    ts: i64,
+    pattern: &str,
+    months: &MonthNames,
+    weekdays: &WeekdayNames,
+    time_zone: ChartTimeZone,
+) -> String {
+    let parts = localized_parts(ts, time_zone);
+    format_date_pattern_parts(&parts, pattern, months, weekdays)
+}
+
+/// Format the canonical sample date (`1997-09-29` UTC) for a date-format preset preview.
+pub fn format_date_preset_sample(
+    pattern: &str,
+    months: &MonthNames,
+    weekdays: &WeekdayNames,
+) -> String {
+    format_date_with_options(
+        DATE_FORMAT_SAMPLE_TIMESTAMP,
+        pattern,
+        months,
+        weekdays,
+        ChartTimeZone::default(),
+    )
+}
+
+fn format_date_pattern_parts(
+    parts: &LocalTimeParts,
+    pattern: &str,
+    months: &MonthNames,
+    weekdays: &WeekdayNames,
+) -> String {
+    let (year, month, day) = (i64::from(parts.year), parts.month, parts.day);
+    let chars: Vec<char> = pattern.chars().collect();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < chars.len() {
+        let c = chars[i];
+        if c == '\'' {
+            if chars.get(i + 1) == Some(&'\'') {
+                out.push('\'');
+                i += 2;
+                continue;
+            }
+            // Find the closing quote, skipping escaped '' pairs.
+            let mut j = i + 1;
+            let mut closing = None;
+            while j < chars.len() {
+                if chars[j] == '\'' {
+                    if chars.get(j + 1) == Some(&'\'') {
+                        j += 2;
+                        continue;
+                    }
+                    closing = Some(j);
+                    break;
+                }
+                j += 1;
+            }
+            match closing {
+                Some(end) => {
+                    // Quoted literal span ('' inside is an escaped quote).
+                    let mut k = i + 1;
+                    while k < end {
+                        if chars[k] == '\'' {
+                            out.push('\'');
+                            k += 2;
+                        } else {
+                            out.push(chars[k]);
+                            k += 1;
+                        }
+                    }
+                    i = end + 1;
+                }
+                None => {
+                    // Unterminated quote: literal apostrophe.
+                    out.push('\'');
+                    i += 1;
+                }
+            }
+            continue;
+        }
+        // maximal-munch token run of the same letter
+        let mut run = 1;
+        while chars.get(i + run) == Some(&c) {
+            run += 1;
+        }
+        match c {
+            'd' => match run {
+                1 => out.push_str(&day.to_string()),
+                2 => out.push_str(&format!("{day:02}")),
+                _ => {
+                    let weekday =
+                        &weekdays.short[weekday_index_sunday_first(parts.year, month, day)];
+                    out.push_str(weekday);
+                    out.extend(std::iter::repeat_n('d', run - 3));
+                }
+            },
+            'M' => match run {
+                1 => out.push_str(&month.to_string()),
+                2 => out.push_str(&format!("{month:02}")),
+                3 => out.push_str(&months.short[(month - 1) as usize]),
+                _ => {
+                    out.push_str(&months.long[(month - 1) as usize]);
+                    out.extend(std::iter::repeat_n('M', run - 4));
+                }
+            },
+            'q' => match run {
+                2 => {
+                    let quarter = (month - 1) / 3 + 1;
+                    out.push('Q');
+                    out.push_str(&quarter.to_string());
+                }
+                _ => out.extend(std::iter::repeat_n('q', run)),
+            },
+            'y' => match run {
+                2 => out.push_str(&format!("{:02}", year.rem_euclid(100))),
+                4 => out.push_str(&format!("{year:04}")),
+                _ => out.extend(std::iter::repeat_n('y', run)),
+            },
+            _ => out.extend(std::iter::repeat_n(c, run)),
+        }
+        i += run;
+    }
+    out
+}
+
+/// Crosshair time label: the default `ddd MMM dd, yyyy` date format, plus `HH:MM` when the
+/// time is visible.
+pub fn format_crosshair_time(ts: i64, time_visible: bool, seconds_visible: bool) -> String {
+    format_crosshair_time_with(
+        ts,
+        time_visible,
+        seconds_visible,
+        DEFAULT_DATE_FORMAT,
+        english_months(),
+    )
+}
+
+/// [`format_crosshair_time`] with an explicit `localization.dateFormat` pattern and
+/// per-locale month names.
+pub fn format_crosshair_time_with(
+    ts: i64,
+    time_visible: bool,
+    seconds_visible: bool,
+    date_format: &str,
+    months: &MonthNames,
+) -> String {
+    format_crosshair_time_with_time_zone(
+        ts,
+        time_visible,
+        seconds_visible,
+        date_format,
+        months,
+        ChartTimeZone::default(),
+    )
+}
+
+pub fn format_crosshair_time_with_time_zone(
+    ts: i64,
+    time_visible: bool,
+    seconds_visible: bool,
+    date_format: &str,
+    months: &MonthNames,
+    time_zone: ChartTimeZone,
+) -> String {
+    format_crosshair_time_with_options(
+        ts,
+        time_visible,
+        seconds_visible,
+        date_format,
+        TimeHoursFormat::TwentyFourHours,
+        months,
+        english_weekdays(),
+        time_zone,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn format_crosshair_time_with_options(
+    ts: i64,
+    time_visible: bool,
+    seconds_visible: bool,
+    date_format: &str,
+    hours_format: TimeHoursFormat,
+    months: &MonthNames,
+    weekdays: &WeekdayNames,
+    time_zone: ChartTimeZone,
+) -> String {
+    let parts = localized_parts(ts, time_zone);
+    let date = format_date_pattern_parts(&parts, date_format, months, weekdays);
+    if !time_visible {
+        return date;
+    }
+    let clock = format_clock(
+        parts.hour,
+        parts.minute,
+        seconds_visible.then_some(parts.second),
+        hours_format,
+    );
+    format!("{date}   {clock}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // 2018-06-25T14:30:45Z
+    const TS: i64 = 1_529_937_045;
+
+    #[test]
+    fn tick_labels() {
+        assert_eq!(format_tick_label(TS, TickMarkType::Year), "2018");
+        assert_eq!(format_tick_label(TS, TickMarkType::Month), "Jun");
+        assert_eq!(format_tick_label(TS, TickMarkType::DayOfMonth), "25");
+        assert_eq!(format_tick_label(TS, TickMarkType::Time), "14:30");
+        assert_eq!(
+            format_tick_label(TS, TickMarkType::TimeWithSeconds),
+            "14:30:45"
+        );
+    }
+
+    #[test]
+    fn time_zone_changes_tick_and_crosshair_calendar_text() {
+        let new_york = ChartTimeZone::parse("America/New_York").unwrap();
+        // 2026-01-02 04:30 UTC = 2026-01-01 23:30 EST.
+        let ts = 1_767_328_200;
+        assert_eq!(
+            format_tick_label_with_time_zone(ts, TickMarkType::Time, english_months(), new_york),
+            "23:30"
+        );
+        assert_eq!(
+            format_date_pattern_with_time_zone(ts, "dd MMM yyyy", english_months(), new_york),
+            "01 Jan 2026"
+        );
+        assert_eq!(
+            format_crosshair_time_with_time_zone(
+                ts,
+                true,
+                false,
+                "dd MMM yyyy",
+                english_months(),
+                new_york,
+            ),
+            "01 Jan 2026   23:30"
+        );
+    }
+
+    #[test]
+    fn weight_mapping() {
+        // intraday weights show time when timeVisible
+        assert_eq!(
+            weight_to_tick_mark_type(TickMarkWeight::Hour1 as u8, true, false),
+            TickMarkType::Time
+        );
+        assert_eq!(
+            weight_to_tick_mark_type(TickMarkWeight::Hour1 as u8, false, false),
+            TickMarkType::DayOfMonth
+        );
+        assert_eq!(
+            weight_to_tick_mark_type(TickMarkWeight::Day as u8, true, true),
+            TickMarkType::DayOfMonth
+        );
+        assert_eq!(
+            weight_to_tick_mark_type(TickMarkWeight::Month as u8, true, true),
+            TickMarkType::Month
+        );
+        assert_eq!(
+            weight_to_tick_mark_type(TickMarkWeight::Year as u8, false, false),
+            TickMarkType::Year
+        );
+        assert_eq!(
+            weight_to_tick_mark_type(TickMarkWeight::Second as u8, true, true),
+            TickMarkType::TimeWithSeconds
+        );
+    }
+
+    #[test]
+    fn crosshair_format() {
+        assert_eq!(format_crosshair_time(TS, false, false), "Mon Jun 25, 2018");
+        assert_eq!(
+            format_crosshair_time(TS, true, false),
+            "Mon Jun 25, 2018   14:30"
+        );
+        assert_eq!(
+            format_crosshair_time(TS, true, true),
+            "Mon Jun 25, 2018   14:30:45"
+        );
+    }
+
+    #[test]
+    fn date_pattern_tokens() {
+        let months = MonthNames::english();
+        // the reference's documented token set (localization-options.ts dateFormat).
+        assert_eq!(format_date_pattern(TS, "yyyy-MM-dd", &months), "2018-06-25");
+        assert_eq!(format_date_pattern(TS, "dd MMM 'yy", &months), "25 Jun '18");
+        assert_eq!(format_date_pattern(TS, "d M yy", &months), "25 6 18");
+        assert_eq!(
+            format_date_pattern(TS, "MMMM d, yyyy", &months),
+            "June 25, 2018"
+        );
+        // Literal quoting: a closed '…' span passes through untouched, '' escapes a quote.
+        assert_eq!(
+            format_date_pattern(TS, "dd 'of' MMMM", &months),
+            "25 of June"
+        );
+        assert_eq!(format_date_pattern(TS, "dd 'MM'", &months), "25 MM");
+        assert_eq!(format_date_pattern(TS, "dd ''dd''", &months), "25 '25'");
+        // Non-token letters are literal; an unterminated quote is a literal apostrophe and
+        // tokenization continues (reference naive-replace parity — the default pattern relies on it).
+        assert_eq!(format_date_pattern(TS, "yyyy/MM/dd", &months), "2018/06/25");
+        assert_eq!(format_date_pattern(TS, "dd 'MM", &months), "25 '06");
+        // Degenerate runs: single y is literal, long M runs cap at the long name.
+        assert_eq!(format_date_pattern(TS, "y", &months), "y");
+        assert_eq!(format_date_pattern(TS, "MMMMM", &months), "JuneM");
+    }
+
+    #[test]
+    fn locale_month_names_drive_tokens_and_ticks() {
+        let mut months = MonthNames::english();
+        months.short[5] = "Jun.".to_string();
+        months.long[5] = "Juni".to_string();
+        assert_eq!(
+            format_date_pattern(TS, "dd MMM yyyy", &months),
+            "25 Jun. 2018"
+        );
+        assert_eq!(format_date_pattern(TS, "MMMM", &months), "Juni");
+        assert_eq!(
+            format_tick_label_with(TS, TickMarkType::Month, &months),
+            "Jun."
+        );
+        // The default stays English.
+        assert_eq!(format_date_pattern(TS, "MMMM", english_months()), "June");
+    }
+
+    #[test]
+    fn every_language_has_complete_builtin_date_tables() {
+        for (index, language) in ChartLanguage::ALL.into_iter().enumerate() {
+            assert_eq!(language as usize, index, "{language:?}");
+            let months = language_months(language);
+            assert_eq!(*months, MonthNames::of(language));
+            assert!(
+                months
+                    .short
+                    .iter()
+                    .chain(&months.long)
+                    .all(|name| !name.is_empty()),
+                "{language:?}"
+            );
+            assert!(
+                weekday_initials(language).iter().all(|day| !day.is_empty()),
+                "{language:?}"
+            );
+            let weekdays = language_weekdays(language);
+            assert_eq!(*weekdays, WeekdayNames::of(language));
+            assert!(
+                weekdays.short.iter().all(|day| !day.is_empty()),
+                "{language:?}"
+            );
+        }
+        assert_eq!(language_months(ChartLanguage::Russian).short[0], "Янв");
+        assert_eq!(language_months(ChartLanguage::Russian).long[11], "Декабрь");
+        assert_eq!(language_months(ChartLanguage::German).long[2], "März");
+        assert_eq!(
+            language_months(ChartLanguage::ChineseSimplified).long[10],
+            "十一月"
+        );
+        assert_eq!(language_weekdays(ChartLanguage::English).short[1], "Mon");
+        assert_eq!(language_weekdays(ChartLanguage::German).short[1], "Mo");
+        assert_eq!(language_weekdays(ChartLanguage::Russian).short[1], "Пн");
+        assert_eq!(language_weekdays(ChartLanguage::Japanese).short[1], "月");
+        let tag = |language| {
+            format_date_pattern(
+                TS,
+                numeric_date_pattern(language),
+                language_months(language),
+            )
+        };
+        assert_eq!(tag(ChartLanguage::English), "6/25/2018");
+        assert_eq!(tag(ChartLanguage::German), "25.6.2018");
+        assert_eq!(tag(ChartLanguage::Russian), "25.6.2018");
+        assert_eq!(tag(ChartLanguage::French), "25/6/2018");
+        assert_eq!(tag(ChartLanguage::Japanese), "2018/6/25");
+        assert_eq!(tag(ChartLanguage::Korean), "2018. 6. 25.");
+        assert_eq!(
+            weekday_initials(ChartLanguage::Japanese),
+            ["日", "月", "火", "水", "木", "金", "土"]
+        );
+    }
+
+    #[test]
+    fn all_supported_date_formats_match_expected_samples() {
+        assert_eq!(
+            civil_from_timestamp(DATE_FORMAT_SAMPLE_TIMESTAMP),
+            (1997, 9, 29)
+        );
+        let expected = [
+            ("ddd qq 'yy", "Mon Q3 '97"),
+            ("ddd qq yyyy", "Mon Q3 1997"),
+            ("ddd dd MMM 'yy", "Mon 29 Sep '97"),
+            ("ddd MMM 'yy", "Mon Sep '97"),
+            ("ddd MMM dd, yyyy", "Mon Sep 29, 1997"),
+            ("ddd MMM d, yyyy", "Mon Sep 29, 1997"),
+            ("ddd MMM yyyy", "Mon Sep 1997"),
+            ("ddd MMM dd", "Mon Sep 29"),
+            ("ddd dd MMM", "Mon 29 Sep"),
+            ("ddd yyyy-MM-dd", "Mon 1997-09-29"),
+            ("ddd yy-MM-dd", "Mon 97-09-29"),
+            ("ddd yy/MM/dd", "Mon 97/09/29"),
+            ("ddd yyyy/MM/dd", "Mon 1997/09/29"),
+            ("ddd dd-MM-yyyy", "Mon 29-09-1997"),
+            ("ddd dd-MM-yy", "Mon 29-09-97"),
+            ("ddd dd/MM/yy", "Mon 29/09/97"),
+            ("ddd dd/MM/yyyy", "Mon 29/09/1997"),
+            ("ddd MM/dd/yy", "Mon 09/29/97"),
+            ("ddd MM/dd/yyyy", "Mon 09/29/1997"),
+        ];
+        assert_eq!(SUPPORTED_DATE_FORMATS.len(), expected.len());
+        for (&preset, &(pattern, expected_text)) in
+            SUPPORTED_DATE_FORMATS.iter().zip(expected.iter())
+        {
+            assert_eq!(preset, pattern);
+            assert_eq!(
+                format_date_preset_sample(pattern, english_months(), english_weekdays()),
+                expected_text,
+                "{pattern}"
+            );
+            let without_weekday = pattern.strip_prefix("ddd ").unwrap();
+            let expected_no_weekday = expected_text.strip_prefix("Mon ").unwrap();
+            assert_eq!(
+                format_date_preset_sample(without_weekday, english_months(), english_weekdays()),
+                expected_no_weekday,
+                "{without_weekday}"
+            );
+        }
+
+        // Single-digit day distinguishes `ddd MMM dd, yyyy` from `ddd MMM d, yyyy`.
+        let sep_5_1997 = days_from_civil(1997, 9, 5).unwrap() * 86_400;
+        assert_eq!(
+            format_date_pattern(sep_5_1997, "ddd MMM dd, yyyy", english_months()),
+            "Fri Sep 05, 1997"
+        );
+        assert_eq!(
+            format_date_pattern(sep_5_1997, "ddd MMM d, yyyy", english_months()),
+            "Fri Sep 5, 1997"
+        );
+    }
+
+    #[test]
+    fn quarter_tokens_cover_all_quarters_and_literals() {
+        let months = english_months();
+        for (month, expected) in [
+            (1, "Q1"),
+            (3, "Q1"),
+            (4, "Q2"),
+            (6, "Q2"),
+            (7, "Q3"),
+            (9, "Q3"),
+            (10, "Q4"),
+            (12, "Q4"),
+        ] {
+            let ts = days_from_civil(2026, month, 15).unwrap() * 86_400;
+            assert_eq!(
+                format_date_pattern(ts, "qq yyyy", months),
+                format!("{expected} 2026")
+            );
+            assert_eq!(
+                format_date_pattern(ts, "qq 'yy", months),
+                format!("{expected} '26")
+            );
+        }
+        assert_eq!(format_date_pattern(TS, "q 'qq' qqq", months), "q qq qqq");
+    }
+
+    #[test]
+    fn twelve_hour_and_weekday_formatting_respect_time_zone() {
+        assert_eq!(
+            TimeHoursFormat::parse("24-hours"),
+            Some(TimeHoursFormat::TwentyFourHours)
+        );
+        assert_eq!(
+            TimeHoursFormat::parse("12-hours"),
+            Some(TimeHoursFormat::TwelveHours)
+        );
+        assert_eq!(TimeHoursFormat::parse("invalid"), None);
+        assert_eq!(TimeHoursFormat::TwentyFourHours.as_str(), "24-hours");
+        assert_eq!(TimeHoursFormat::TwelveHours.as_str(), "12-hours");
+
+        assert_eq!(
+            format_clock(0, 0, None, TimeHoursFormat::TwelveHours),
+            "12:00 AM"
+        );
+        assert_eq!(
+            format_clock(0, 30, Some(5), TimeHoursFormat::TwelveHours),
+            "12:30:05 AM"
+        );
+        assert_eq!(
+            format_clock(7, 25, None, TimeHoursFormat::TwelveHours),
+            "07:25 AM"
+        );
+        assert_eq!(
+            format_clock(12, 0, None, TimeHoursFormat::TwelveHours),
+            "12:00 PM"
+        );
+        assert_eq!(
+            format_clock(13, 30, Some(45), TimeHoursFormat::TwelveHours),
+            "01:30:45 PM"
+        );
+        assert_eq!(
+            format_clock(23, 59, Some(59), TimeHoursFormat::TwelveHours),
+            "11:59:59 PM"
+        );
+
+        assert_eq!(
+            format_tick_label_with_options(
+                TS,
+                TickMarkType::Time,
+                english_months(),
+                ChartTimeZone::default(),
+                TimeHoursFormat::TwelveHours,
+            ),
+            "02:30 PM"
+        );
+        assert_eq!(
+            format_tick_label_with_options(
+                TS,
+                TickMarkType::TimeWithSeconds,
+                english_months(),
+                ChartTimeZone::default(),
+                TimeHoursFormat::TwelveHours,
+            ),
+            "02:30:45 PM"
+        );
+
+        // 2026-12-21 02:30 UTC (Monday) = 2026-12-20 21:30 EST (Sunday) in America/New_York.
+        let utc_monday = days_from_civil(2026, 12, 21).unwrap() * 86_400 + 2 * 3600 + 30 * 60;
+        let new_york = ChartTimeZone::parse("America/New_York").unwrap();
+        assert_eq!(
+            format_crosshair_time_with_options(
+                utc_monday,
+                true,
+                false,
+                "ddd dd/MM/yy",
+                TimeHoursFormat::TwentyFourHours,
+                english_months(),
+                english_weekdays(),
+                ChartTimeZone::default(),
+            ),
+            "Mon 21/12/26   02:30"
+        );
+        assert_eq!(
+            format_crosshair_time_with_options(
+                utc_monday,
+                true,
+                false,
+                "ddd dd/MM/yy",
+                TimeHoursFormat::TwelveHours,
+                english_months(),
+                english_weekdays(),
+                new_york,
+            ),
+            "Sun 20/12/26   09:30 PM"
+        );
+    }
+}

@@ -1,0 +1,13 @@
+# Titres d'indicateurs, générés dans la langue du graphique sauf si l'hôte définit son propre titre.
+# Les titres en acronyme peuvent garder l'acronyme dans toutes les langues.
+sma = SMA {period}
+ema = EMA {period}
+volume = Volume
+
+# Titres des séries de sortie individuelles.
+# `{average}` est l'acronyme SMA ou EMA.
+volume_average = Volume {average} {period}
+
+# Libellés de sortie dans les légendes et les paramètres de l'hôte.
+output_volume = Volume
+

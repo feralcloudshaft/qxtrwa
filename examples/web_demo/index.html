@@ -1,0 +1,3004 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Match the device width without disabling browser zoom; chart gestures use the chart's touch handlers. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Aeris Charts — aeris-charts demo</title>
+<link rel="stylesheet" href="./dist/aeris_charts.css" />
+<link rel="stylesheet" href="./general_dashboard.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--surface-primary); }
+  html { -webkit-font-smoothing: antialiased; }
+  body { color: var(--text-primary); font-family: system-ui, sans-serif; font-size: 13px; font-weight: 400; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { color: var(--text-tertiary); cursor: not-allowed; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: var(--border-width) solid var(--ring-primary); outline-offset: calc(var(--border-width) * -1); }
+  h1, h2 { text-wrap: balance; }
+  p, .hint { text-wrap: pretty; }
+  #wrap { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  #bar { z-index: 20; background: var(--surface-primary); border-bottom: var(--border-width) solid var(--border-primary); }
+  #app_bar { min-height: 64px; padding: 8px 16px; display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 176px; }
+  .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-df); background: var(--primary); color: var(--text-inverse); }
+  .brand-mark svg { width: 20px; height: 20px; }
+  .brand-copy { display: grid; line-height: 1.25; }
+  .brand { font-size: 13px; font-weight: 500; }
+  .mobile-heading { display: none; }
+  .lab-title { margin-top: 2px; color: var(--text-secondary); font-size: 11px; }
+  #demo_mode_switch { display: flex; gap: 2px; padding: 3px; background: var(--surface-secondary); border: var(--border-width) solid var(--border-primary); border-radius: var(--radius-df); }
+  #demo_mode_switch button { height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-df); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 500; transition: color 150ms, background-color 150ms; }
+  #demo_mode_switch button:hover:not(:disabled) { background: var(--hover-bg-secondary); color: var(--text-primary); }
+  #demo_mode_switch button[aria-pressed="true"] { background: var(--surface-primary); color: var(--text-primary); outline: var(--border-width) solid var(--border-primary); outline-offset: calc(var(--border-width) * -1); }
+  .market-summary { display: flex; align-items: center; gap: 10px; min-width: 0; padding-left: 16px; border-left: var(--border-width) solid var(--border-primary); }
+  .market-symbol { font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .market-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+  .market-price { min-width: 48px; padding-left: 6px; border-left: 2px solid var(--positive); color: var(--text-primary); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .market-price[data-direction="down"] { border-left-color: var(--negative); }
+  #comparison_controls { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+  #comparison_controls select, #comparison_controls button { height: 40px; color: var(--text-primary); background: var(--surface-secondary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); transition: color 150ms, background-color 150ms, border-color 150ms; }
+  #comparison_controls select { max-width: 148px; padding: 0 8px; font-size: 12px; }
+  #comparison_controls button { padding: 0 10px; font-size: 12px; font-weight: 500; }
+  #comparison_controls select:hover:not(:disabled), #comparison_controls button:hover:not(:disabled) { border-color: var(--border-secondary-hover); background: var(--hover-bg-secondary); }
+  #comparison_clear:disabled { color: var(--text-tertiary); }
+#comparison_list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+#comparison_list .comparison-row { display: flex; align-items: center; gap: 8px; }
+#comparison_list .comparison-name { min-width: 56px; font-weight: 500; }
+#comparison_list .comparison-swatch { width: 10px; height: 10px; border-radius: var(--radius-sm); flex: none; }
+#comparison_list select { flex: 1; }
+  #live_controls { display: flex; gap: 6px; align-items: center; }
+  #live_controls[hidden] { display: none; }
+  #live_controls button, #live_controls select { height: 40px; color: var(--text-primary); background: var(--surface-secondary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); font-size: 12px; transition: color 150ms, background-color 150ms, border-color 150ms; }
+  #live_controls button:hover:not(:disabled), #live_controls select:hover:not(:disabled) { border-color: var(--border-secondary-hover); background: var(--hover-bg-secondary); }
+  #live_toggle { display: inline-flex; gap: 6px; align-items: center; padding: 0 10px; font-weight: 500; }
+  #live_toggle .live-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-tertiary); }
+  #live_toggle[aria-pressed="true"] { color: var(--text-positive); border-color: var(--positive); background: var(--positive-subtle); }
+  #live_toggle[aria-pressed="true"] .live-dot { background: var(--positive); animation: live-pulse 1.6s ease-in-out infinite; }
+  @keyframes live-pulse { 50% { opacity: .3; } }
+  #live_speed { padding: 0 6px; font-variant-numeric: tabular-nums; }
+  #replay_toggle { display: inline-flex; gap: 6px; align-items: center; height: 40px; padding: 0 10px; color: var(--text-primary); background: var(--surface-secondary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); font-size: 12px; font-weight: 500; transition: color 150ms, background-color 150ms, border-color 150ms; }
+  #replay_toggle:hover:not(:disabled) { border-color: var(--border-secondary-hover); background: var(--hover-bg-secondary); }
+  #replay_toggle[aria-pressed="true"] { color: var(--text-primary); border-color: var(--primary); background: var(--primary-subtle); }
+  #replay_toggle svg { width: 18px; height: 18px; color: var(--text-secondary); }
+  #replay_toggle:hover:not(:disabled) svg, #replay_toggle[aria-pressed="true"] svg { color: currentColor; }
+  #replay_bar { position: absolute; left: 50%; bottom: 44px; z-index: 5; display: flex; gap: 4px; align-items: center; padding: 4px; transform: translateX(-50%); color: var(--text-primary); background: var(--surface-primary); border: var(--border-width) solid var(--border-primary); border-radius: var(--radius-df); font-size: 12px; white-space: nowrap; }
+  #replay_bar[hidden] { display: none; }
+  #replay_bar button { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border: var(--border-width) solid transparent; border-radius: var(--radius-df); background: transparent; color: var(--text-secondary); transition: color 150ms, background-color 150ms; }
+  #replay_bar button:hover:not(:disabled) { color: var(--text-primary); background: var(--hover-bg); }
+  #replay_bar button:disabled { color: var(--text-tertiary); opacity: 1; }
+  #replay_bar svg { width: 20px; height: 20px; }
+  #replay_bar select { height: 36px; padding: 0 6px; color: var(--text-primary); background: var(--surface-secondary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #replay_bar .replay-sep { width: var(--border-width); height: 24px; margin: 0 2px; background: var(--border-primary); }
+  #replay_hint { padding: 0 8px; color: var(--text-secondary); }
+  #replay_hint .replay-hint-touch { display: none; }
+  @media (pointer: coarse) { #replay_hint .replay-hint-fine { display: none; } #replay_hint .replay-hint-touch { display: inline; } }
+  #replay_clock { min-width: 128px; padding: 0 6px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: center; }
+  #replay_realtime { font-weight: 500; color: var(--text-primary) !important; }
+  #replay_bar[data-phase="selecting"] [data-replay-active],
+  #replay_bar:not([data-phase="selecting"]) #replay_hint { display: none; }
+  #replay_bar [data-icon="pause"], #replay_bar[data-phase="playing"] [data-icon="play"] { display: none; }
+  #replay_bar[data-phase="playing"] [data-icon="pause"] { display: inline-grid; }
+  #quick_actions { display: flex; gap: 2px; align-items: center; }
+  .icon-button, #quick_actions button, #tool_rail button { display: inline-grid; place-items: center; border: var(--border-width) solid transparent; background: transparent; color: var(--text-secondary); transition: color 150ms, background-color 150ms, border-color 150ms; }
+  .icon-button, #quick_actions button { flex-shrink: 0; width: 40px; height: 40px; padding: 0; border-radius: var(--radius-df); }
+  .icon-button:hover:not(:disabled), #quick_actions button:hover:not(:disabled), #tool_rail button:hover:not(:disabled) { color: var(--text-primary); background: var(--hover-bg); }
+  .icon-button:active:not(:disabled), #quick_actions button:active:not(:disabled), #tool_rail button:active:not(:disabled) { color: var(--text-primary); background: var(--active-bg); }
+  .icon-button svg, #quick_actions svg, #tool_rail svg { width: 20px; height: 20px; }
+  /* The header tools lay out inline on wide screens and collapse into the More menu on compact ones. */
+  #header_tools { display: contents; }
+  #more_toggle { display: none; }
+  #status { min-width: 0; max-width: 120px; overflow: hidden; color: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+  #theme_toggle { position: relative; }
+  #theme_toggle [data-theme-icon] { position: absolute; display: grid; place-items: center; inset: 0; transition: opacity 300ms cubic-bezier(.2,0,0,1), scale 300ms cubic-bezier(.2,0,0,1), filter 300ms cubic-bezier(.2,0,0,1); }
+  #theme_toggle [data-theme-icon="dark"], [data-theme="light"] #theme_toggle [data-theme-icon="light"] { opacity: 0; scale: .25; filter: blur(4px); }
+  #theme_toggle [data-theme-icon="light"], [data-theme="light"] #theme_toggle [data-theme-icon="dark"] { opacity: 1; scale: 1; filter: blur(0); }
+
+  #workspace { display: grid; grid-template-columns: 76px minmax(0, 1fr) 360px; min-width: 0; min-height: 0; }
+  #workspace[data-inspector-open="false"] { grid-template-columns: 76px minmax(0, 1fr); }
+  #workspace[data-demo-mode="general"] { grid-template-columns: minmax(0, 1fr); }
+  #workspace[data-demo-mode="general"] > #tool_rail,
+  #workspace[data-demo-mode="general"] > #inspector,
+  #workspace[data-demo-mode="general"] > #chart_wrap,
+  #workspace[data-demo-mode="general"] > #mobile_backdrop { display: none; }
+  #workspace[data-demo-mode="general"] > #general_workspace { display: block; }
+  [data-demo-mode="general"] .market-summary,
+  [data-demo-mode="general"] #comparison_controls,
+  [data-demo-mode="general"] #quick_actions,
+  [data-demo-mode="general"] #live_controls,
+  [data-demo-mode="general"] #replay_toggle,
+  [data-demo-mode="general"] #status,
+  [data-demo-mode="general"] #inspector_toggle,
+  [data-demo-mode="general"] #more_toggle { display: none; }
+  #tool_rail { z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; background: var(--surface-primary); border-right: var(--border-width) solid var(--border-primary); }
+  #tool_rail button { width: 60px; min-height: 56px; gap: 4px; padding: 8px 2px; border-radius: var(--radius-df); font-size: 10px; font-weight: 500; }
+  #tool_rail button[aria-current="true"] { color: var(--text-primary); background: var(--primary-subtle); border-color: var(--primary); }
+  #tool_rail .rail-spacer { flex: 1; }
+  #inspector { z-index: 11; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--surface-primary); border-left: var(--border-width) solid var(--border-primary); }
+  #inspector[data-open="false"] { display: none; }
+  #inspector_header { padding: 18px 20px 16px; border-bottom: var(--border-width) solid var(--border-primary); }
+  #inspector_header h1 { margin: 0; font-size: 16px; font-weight: 500; }
+  #inspector_header p { margin: 6px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+  #control_jump_label { display: flex; gap: 12px; align-items: center; margin-top: 16px; color: var(--text-secondary); font-size: 12px; }
+  #control_jump { flex: 1; width: 0; }
+  #controls_strip { min-width: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px; scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surface-primary); }
+  #inspector .group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0; padding: 20px 0; border-bottom: var(--border-width) solid var(--border-primary); scroll-margin-top: 0; }
+  #inspector .group[hidden] { display: none; }
+  /* Only the active panel's groups show; `hidden` stays free for per-series style groups. */
+  #inspector .group[data-panel-hidden] { display: none !important; }
+  #inspector .tool-category { flex-basis: 100%; margin-top: 8px; }
+  #inspector .tool-category h3 { margin: 0 0 6px; color: var(--text-secondary); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  #inspector .indicator-category { display: grid; gap: 2px; padding-top: 6px; border-top: var(--border-width) solid var(--border-primary); }
+  #inspector .indicator-category:first-child { padding-top: 0; border-top: 0; }
+  #inspector .indicator-category[hidden] { display: none; }
+  #inspector .indicator-category h3 { margin: 0 0 4px; color: var(--text-secondary); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  #inspector .session-zone-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px; align-items: center; width: 100%; padding: 6px 0; border-top: var(--border-width) solid var(--border-primary); }
+  #inspector .session-zone-row label { min-height: 28px; flex: initial; }
+  #inspector .session-zone-row input[type="text"] { width: 58px; min-height: 30px; padding: 4px 6px; text-align: center; font-size: 11px; }
+  #inspector .tool-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+  #inspector .tool-buttons button[aria-pressed="true"] { color: var(--text-inverse); background: var(--primary); border-color: var(--primary); }
+  .icon_picker { display: grid; grid-template-columns: repeat(auto-fill, 32px); gap: 4px; flex: 1; min-width: 0; }
+  .icon_picker button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: var(--border-width) solid transparent; border-radius: var(--radius-df); background: transparent; color: var(--text-secondary); }
+  .icon_picker button:hover:not(:disabled) { color: var(--text-primary); background: var(--hover-bg); }
+  .icon_picker button[aria-pressed="true"] { color: var(--text-inverse); background: var(--primary); }
+  .icon_picker svg { width: 20px; height: 20px; }
+  #inspector .group h2 { flex-basis: 100%; margin: 0 0 6px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+  #inspector label { display: flex; flex: 1 1 100%; gap: 8px; align-items: center; min-width: 0; min-height: 40px; color: var(--text-secondary); font-size: 12px; }
+  #inspector label[hidden] { display: none; }
+  #inspector label:has(input[type="checkbox"]), #inspector label:has(input[type="radio"]) { flex: 1 1 44%; cursor: pointer; color: var(--text-primary); }
+  #inspector label > select, #inspector label > input:not([type="checkbox"]):not([type="radio"]), #inspector label > span:last-child { margin-left: auto; }
+  #inspector label > input[type="range"] + span { margin-left: 0; min-width: 20px; text-align: right; }
+  #inspector button, #inspector select, #inspector input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { min-height: 40px; max-width: 100%; background: var(--surface-secondary); color: var(--text-primary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); transition: color 150ms, background-color 150ms, border-color 150ms; }
+  #inspector select, #inspector input[type="text"], #inspector input[type="number"] { width: 160px; padding: 6px 8px; }
+  #inspector button { min-width: 40px; padding: 8px 12px; font-size: 12px; font-weight: 500; }
+  #inspector button:hover:not(:disabled) { border-color: var(--border-secondary-hover); background: var(--hover-bg-secondary); }
+  #inspector button:active:not(:disabled) { border-color: var(--border-secondary-hover); background: var(--active-bg-secondary); }
+  #inspector input[type="color"] { width: 44px; padding: 5px; cursor: pointer; }
+  #inspector input[type="range"] { width: 132px; min-height: 40px; accent-color: var(--primary); }
+  #inspector input[type="checkbox"], #inspector input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); flex-shrink: 0; }
+  #inspector .hint { flex-basis: 100%; color: var(--text-secondary); font-size: 11px; line-height: 1.6; }
+  #inspector input, #inspector label > span, #feature_active_count, #comparison_count { font-variant-numeric: tabular-nums; }
+
+  #feature_lab_group { display: block !important; }
+  .feature-lab-intro { margin: 0 0 16px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+  .feature-search-wrap { position: relative; display: block !important; width: 100%; }
+  .feature-search-wrap svg { position: absolute; top: 11px; left: 12px; width: 18px; height: 18px; color: var(--text-secondary); pointer-events: none; }
+  #feature_search { width: 100%; padding: 8px 12px 8px 38px; }
+  #feature_filters { display: flex; gap: 4px; width: 100%; margin: 12px 0 16px; padding: 4px; background: var(--surface-secondary); border: var(--border-width) solid var(--border-primary); border-radius: var(--radius-df); }
+  #feature_filters button { flex: 1; min-width: 0; padding: 6px; font-size: 11px; border-color: transparent; background: transparent; color: var(--text-secondary); }
+  #feature_filters button:hover:not(:disabled) { color: var(--text-primary); background: var(--hover-bg-secondary); border-color: transparent; }
+  #feature_filters button[aria-pressed="true"] { color: var(--text-primary); background: var(--surface-primary); border-color: var(--border-secondary); }
+  .scenario-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; }
+  .scenario-grid .feature-card { display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; gap: 3px 12px; min-height: 64px; padding: 10px 8px; text-align: left; background: transparent; border-color: transparent; border-radius: var(--radius-df); font-weight: 400; }
+  .scenario-grid .feature-card:hover:not(:disabled) { background: var(--hover-bg); border-color: var(--border-primary); }
+  .feature-card .feature-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 32px; height: 32px; margin-top: 2px; color: var(--text-secondary); }
+  .feature-card svg { width: 20px; height: 20px; }
+  .feature-card strong { font-size: 13px; font-weight: 500; white-space: normal; }
+  .feature-card small { color: var(--text-secondary); font-size: 11px; line-height: 1.4; white-space: normal; text-wrap: pretty; }
+  .scenario-grid .feature-card[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-subtle); }
+  .scenario-grid .feature-card[aria-pressed="true"] .feature-icon { color: var(--primary); }
+  .scenario-grid .feature-card[hidden] { display: none; }
+  #feature_empty { display: none; padding: 24px 8px; color: var(--text-secondary); font-size: 12px; text-align: center; }
+  #feature_empty[data-visible="true"] { display: block; }
+  #feature_lab_status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: var(--border-width) solid var(--border-primary); color: var(--text-secondary); font-size: 11px; }
+
+  #chart_wrap { grid-column: 2; grid-row: 1; position: relative; min-width: 0; min-height: 0; background: var(--surface-primary); }
+  #chart_container { position: absolute; inset: 0; touch-action: none; overscroll-behavior: none; }
+  #legend { position: absolute; top: 12px; left: 12px; z-index: 3; font-size: 12px; color: var(--text-primary); background: color-mix(in srgb, var(--surface-primary) 88%, transparent); padding: 5px 8px; border-radius: var(--radius-df); pointer-events: none; font-variant-numeric: tabular-nums; }
+  #mobile_backdrop { display: none; }
+  #drawing_settings { position: absolute; top: 12px; right: 96px; z-index: 6; width: 260px; max-height: calc(100% - 24px); overflow: auto; padding: 12px; color: var(--text-primary); background: var(--surface-secondary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); font-size: 12px; }
+  #drawing_settings header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 500; font-size: 13px; }
+  #drawing_settings h3 { margin: 10px 0 6px; font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--text-secondary); }
+  #drawing_settings label { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+  #drawing_settings input[type="number"], #drawing_settings select { width: 96px; }
+  [data-runtime-chrome="hidden"] #wrap { grid-template-rows: minmax(0, 1fr); }
+  [data-runtime-chrome="hidden"] #workspace { grid-template-columns: minmax(0, 1fr); }
+  [data-runtime-chrome="hidden"] #tool_rail, [data-runtime-chrome="hidden"] #inspector { display: none; }
+  [data-runtime-chrome="hidden"] #chart_wrap { grid-column: 1; }
+  [data-runtime-chrome="hidden"] #demo_mode_switch { display: none; }
+  @media (max-width: 1200px) { .market-meta, #status { display: none; } }
+  @media (max-width: 1440px) { #replay_toggle { padding: 0 10px; } #replay_toggle .replay-label { display: none; } }
+  @media (max-width: 1080px) {
+    #workspace { grid-template-columns: 76px minmax(0, 1fr) 320px; }
+    #workspace[data-inspector-open="false"] { grid-template-columns: 76px minmax(0, 1fr); }
+    .market-summary { display: none; }
+  }
+  /* Compact layout: tablets, narrow windows, and phones in landscape. */
+  @media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
+    #bar { position: relative; }
+    #app_bar { padding: 6px 10px; gap: 4px; min-height: 60px; }
+    html:not([data-demo-mode="general"]) .brand-lockup { margin-right: 0; }
+    #more_toggle { display: inline-grid; }
+    #more_toggle[aria-expanded="true"] { color: var(--text-primary); background: var(--active-bg); }
+    #header_tools { position: absolute; top: calc(100% + 4px); right: 8px; z-index: 30; display: none; flex-direction: column; gap: 10px; width: min(340px, calc(100vw - 16px)); max-height: calc(100dvh - var(--demo-header-height, 60px) - 16px); overflow-y: auto; padding: 12px; background: var(--surface-secondary); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df); }
+    #header_tools[data-open="true"] { display: flex; }
+    #header_tools #comparison_controls { flex-wrap: wrap; margin-left: 0; }
+    #header_tools #comparison_controls select { flex: 1 1 calc(50% - 3px); max-width: none; }
+    #header_tools #comparison_controls button { flex: 1 1 calc(50% - 3px); }
+    #header_tools #live_toggle { flex: 1; justify-content: center; }
+    #header_tools #replay_toggle { justify-content: center; }
+    #header_tools #replay_toggle .replay-label { display: inline; }
+    #header_tools #quick_actions { justify-content: space-between; }
+    #workspace, #workspace[data-inspector-open="false"] { grid-template-columns: 64px minmax(0, 1fr); }
+    #tool_rail { padding: 8px 4px; }
+    #tool_rail button { width: 56px; }
+    .icon-button, #quick_actions button { width: 44px; height: 44px; }
+    #inspector, #inspector[data-open="false"] { display: grid; position: fixed; top: var(--demo-header-height, 60px); right: 0; bottom: 0; width: min(360px, calc(100vw - 64px)); transform: translateX(100%); transition: transform 160ms ease-out; }
+    #inspector[data-open="true"] { transform: translateX(0); }
+    #inspector_header { padding: 16px; }
+    #controls_strip { padding: 0 16px; }
+    #inspector button, #inspector select, #inspector label, #inspector input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }
+    #inspector select, #inspector input[type="text"], #inspector input[type="number"] { width: 140px; }
+    #feature_filters button { padding: 4px; font-size: 10px; }
+    #mobile_backdrop { position: fixed; inset: var(--demo-header-height, 60px) 0 0 64px; z-index: 10; background: color-mix(in srgb, var(--surface-primary) 50%, transparent); }
+    #mobile_backdrop[data-open="true"] { display: block; }
+    .brand-lockup { min-width: auto; margin-right: auto; }
+    .brand-copy { display: none; }
+    html:not([data-demo-mode="general"]) .mobile-heading { display: block; margin: 0 auto 0 0; font-size: 16px; font-weight: 500; }
+    #comparison_controls select { max-width: 120px; }
+    #comparison_controls select, #comparison_controls button { height: 44px; }
+    #live_controls button, #live_controls select, #replay_toggle { height: 44px; }
+  }
+  /* Phones in portrait: one header row, a bottom tool bar, a full-width chart, and a bottom-sheet inspector. */
+  @media (max-width: 600px) {
+    :root { --demo-rail-height: calc(60px + env(safe-area-inset-bottom)); }
+    #app_bar { padding: 4px 8px; min-height: 52px; }
+    .brand-lockup { display: none; }
+    html:not([data-demo-mode="general"]) .mobile-heading { min-width: 0; margin: 0; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+    #demo_mode_switch { flex-shrink: 0; margin-right: auto; }
+    #demo_mode_switch button { height: 36px; padding: 0 8px; }
+    #workspace, #workspace[data-inspector-open="false"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+    #chart_wrap { grid-column: 1; grid-row: 1; }
+    #tool_rail { grid-column: 1; grid-row: 2; flex-direction: row; gap: 0; height: var(--demo-rail-height); padding: 4px 4px env(safe-area-inset-bottom); border-right: 0; border-top: var(--border-width) solid var(--border-primary); }
+    #tool_rail .rail-spacer { display: none; }
+    #tool_rail button { flex: 1 1 0; width: auto; min-width: 0; min-height: 52px; padding: 6px 0; }
+    #tool_rail button > span:not([data-icon]) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #inspector, #inspector[data-open="false"] { top: auto; left: 0; right: 0; bottom: var(--demo-rail-height); width: auto; height: min(64vh, calc(100% - var(--demo-header-height, 52px) - var(--demo-rail-height))); border-left: 0; border-top: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-df) var(--radius-df) 0 0; transform: translateY(calc(100% + var(--demo-rail-height))); }
+    #inspector[data-open="true"] { transform: translateY(0); }
+    #mobile_backdrop { inset: var(--demo-header-height, 52px) 0 var(--demo-rail-height) 0; }
+    #replay_bar { bottom: 36px; max-width: calc(100% - 16px); flex-wrap: wrap; justify-content: center; white-space: normal; }
+    #replay_clock { min-width: 0; }
+    #drawing_settings { right: 8px; left: 8px; width: auto; }
+  }
+  /* The narrowest phones keep the title for assistive tech only and tighten the bar labels. */
+  @media (max-width: 359px) {
+    html:not([data-demo-mode="general"]) .mobile-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #tool_rail button { font-size: 9px; }
+  }
+  /* Phones in landscape: the side rail drops its labels so every panel fits the short height. */
+  @media (max-height: 500px) and (pointer: coarse) {
+    #app_bar { min-height: 52px; padding: 4px 10px; }
+    #tool_rail { gap: 2px; padding: 4px; overflow-y: auto; }
+    #tool_rail button { min-height: 44px; padding: 4px 2px; }
+    #tool_rail button > span:not([data-icon]) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #inspector, #theme_toggle [data-theme-icon] { transition: none; }
+    #live_toggle .live-dot { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header id="bar">
+    <div id="app_bar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"><span data-icon="activity"></span></span>
+        <span class="brand-copy"><span class="brand">Aeris Charts</span><span class="lab-title">Market lab</span></span>
+      </div>
+      <h1 class="mobile-heading">Aeris Charts</h1>
+      <nav id="demo_mode_switch" aria-label="Demo workspace">
+        <button id="demo_mode_financial" type="button" aria-pressed="true">Financial</button>
+        <button id="demo_mode_general" type="button" aria-pressed="false">General</button>
+      </nav>
+      <div class="market-summary" role="group" aria-label="Demo instrument">
+        <span class="market-symbol" id="market_symbol">NCL · 1H</span>
+        <span class="market-price" id="market_price">—</span>
+        <span class="market-meta" id="market_meta">Synthetic market · 1,000 bars</span>
+      </div>
+      <div id="header_tools" role="group" aria-label="Chart actions" data-open="false">
+      <div id="comparison_controls" role="group" aria-label="Comparison series controls">
+        <select id="comparison_symbol" aria-label="Comparison symbol">
+          <option value="MOON">MOON</option>
+          <option value="ORBIT">ORBIT</option>
+        </select>
+        <select id="comparison_placement" aria-label="Comparison placement" title="Where a new comparison symbol is placed; move it later in Series › Comparisons">
+          <option value="same" selected>Main scale %</option>
+          <option value="left">Left scale</option>
+          <option value="right">Right scale</option>
+          <option value="pane">New pane</option>
+        </select>
+        <button id="comparison_add" type="button" title="Add the selected symbol, drawn like the active chart's series">Compare</button>
+        <button id="comparison_clear" type="button" title="Remove comparison symbols from the active chart" disabled>Clear <span id="comparison_count">0</span></button>
+      </div>
+      <div id="live_controls" role="group" aria-label="Live market feed">
+        <button id="live_toggle" type="button" aria-pressed="false" title="Stream a simulated live market: 1-minute bars, tick-by-tick trades, and a level-two book"><span class="live-dot" aria-hidden="true"></span>Live</button>
+        <select id="live_speed" aria-label="Live feed speed" title="Simulated clock speed (1x is wall-clock time)">
+          <option value="1" selected>1x</option>
+          <option value="10">10x</option>
+          <option value="60">60x</option>
+        </select>
+      </div>
+      <button id="replay_toggle" type="button" aria-pressed="false" aria-label="Bar replay" title="Bar replay: pick a start candle with the scissors cursor, then play the market forward"><span data-icon="scissors"></span><span class="replay-label">Replay</span></button>
+      <nav id="quick_actions" aria-label="Active chart actions">
+        <button id="undo_drawing_btn" type="button" aria-label="Undo drawing" title="Undo the last drawing change in the active chart"><span data-icon="undo"></span></button>
+        <button id="redo_drawing_btn" type="button" aria-label="Redo drawing" title="Redo the last drawing change in the active chart"><span data-icon="redo"></span></button>
+        <button id="reset_view_btn" type="button" aria-label="Reset chart view" title="Reset the active chart's time and price views"><span data-icon="refresh"></span></button>
+      </nav>
+      <span id="status"></span>
+      </div>
+      <button id="more_toggle" class="icon-button" type="button" aria-label="More chart actions" title="Compare, live feed, replay, undo, and reset" aria-expanded="false" aria-controls="header_tools"><span data-icon="more"></span></button>
+      <button id="theme_toggle" class="icon-button" type="button" aria-label="Switch to light theme" title="Toggle light and dark theme">
+        <span data-icon="moon" data-theme-icon="dark"></span><span data-icon="sun" data-theme-icon="light"></span>
+      </button>
+      <button id="inspector_toggle" class="icon-button" type="button" aria-label="Toggle chart controls" title="Toggle chart controls"><span data-icon="panel"></span></button>
+    </div>
+  </header>
+
+  <div id="workspace" data-inspector-open="true" data-demo-mode="financial">
+    <nav id="tool_rail" aria-label="Control panels">
+      <button type="button" data-panel-target="indicators" aria-label="Indicators" title="Indicators: built-in studies and volume" aria-current="true"><span data-icon="analysis"></span></button>
+      <button type="button" data-panel-target="drawings" aria-label="Drawings" title="Drawings: every drawing tool and its style"><span data-icon="draw"></span></button>
+      <button type="button" data-panel-target="series" aria-label="Series" title="Series: chart type and series style"><span data-icon="candles"></span></button>
+      <button type="button" data-panel-target="lab" aria-label="Lab" title="Feature lab: order flow, trading, primitives, and plugins"><span data-icon="lab"></span></button>
+      <button type="button" data-panel-target="workspace" aria-label="Workspace" title="Workspace: split into multiple charts"><span data-icon="grid"></span></button>
+      <span class="rail-spacer"></span>
+      <button type="button" data-panel-target="appearance" aria-label="Appearance" title="Appearance: theme, crosshair, axes, and interaction"><span data-icon="settings"></span></button>
+    </nav>
+
+    <aside id="inspector" aria-label="Chart controls" data-open="true">
+      <div id="inspector_header">
+        <h1 id="panel_title">Indicators</h1>
+        <p id="panel_hint">Add built-in studies and the volume histogram.</p>
+        <label id="control_jump_label">Panel
+          <select id="control_jump" aria-label="Choose a control panel">
+            <option value="indicators">Indicators</option>
+            <option value="drawings">Drawings</option>
+            <option value="series">Series</option>
+            <option value="lab">Feature lab</option>
+            <option value="workspace">Workspace</option>
+            <option value="appearance">Appearance</option>
+          </select>
+        </label>
+      </div>
+
+    <div id="controls_strip" role="region" aria-label="Chart training controls">
+
+    <section class="group" id="feature_lab_group" data-panel="lab" data-caption="Feature lab">
+      <h2>Feature lab</h2>
+      <p class="feature-lab-intro">Explore composable helpers, order-flow layers, and trading scenarios. Primary series and drawing tools live in their canonical sections.</p>
+      <label class="feature-search-wrap"><span data-icon="search"></span><input id="feature_search" type="search" placeholder="Search scenarios" aria-label="Search feature lab"></label>
+      <div id="feature_filters" role="group" aria-label="Filter features">
+        <button type="button" data-feature-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-feature-filter="primitive" aria-pressed="false">Primitives</button>
+        <button type="button" data-feature-filter="trading" aria-pressed="false">Trading</button>
+      </div>
+      <div id="feature_grid" class="scenario-grid" aria-live="polite"></div>
+      <div id="feature_empty">No matching features.</div>
+      <div id="feature_lab_status"><span id="feature_active_count">No features active</span><button id="feature_clear" type="button">Clear lab</button></div>
+    </section>
+
+    <!-- footprint presentation: engine-owned cell modes and the per-bar summary -->
+    <div class="group" id="footprint_style" data-panel="series" data-caption="Footprint style" hidden>
+      <h2>Footprint style</h2>
+      <label>cells
+        <select id="footprint_cell_mode">
+          <option value="volume_profile">Volume Profile</option>
+          <option value="bid_ask_profile" selected>Bid / Ask Profile</option>
+          <option value="delta_profile">Delta Profile</option>
+          <option value="delta_volume_split">Delta / Volume Split</option>
+          <option value="bid_ask_box">Bid / Ask Box</option>
+          <option value="volume_box">Volume Box</option>
+        </select>
+      </label>
+      <label title="Delta and volume under every footprint cluster"><input type="checkbox" id="footprint_stats" checked> bar summary</label>
+      <label><input type="checkbox" id="footprint_show_poc" checked> POC</label>
+      <label><input type="checkbox" id="footprint_show_imbalances" checked> imbalances</label>
+      <label><input type="checkbox" id="footprint_show_range_strip" checked> candle</label>
+      <label title="Per-row volume histogram opacity">histogram <input type="range" id="footprint_histogram_opacity" min="0" max="1" step="0.01" value="0.5"><span id="footprint_histogram_opacity_val">0.5</span></label>
+      <label title="Single-imbalance tint opacity">imbalance tint <input type="range" id="footprint_imbalance_opacity" min="0" max="1" step="0.01" value="0.59"><span id="footprint_imbalance_opacity_val">0.59</span></label>
+      <label>weight
+        <select id="footprint_text_weight">
+          <option>300</option><option>400</option><option selected>500</option><option>600</option><option>700</option>
+        </select>
+      </label>
+      <label title="Imbalanced numbers and the summary delta">strong weight
+        <select id="footprint_strong_text_weight">
+          <option>500</option><option>600</option><option selected>700</option><option>800</option><option>900</option>
+        </select>
+      </label>
+      <label>font
+        <select id="footprint_font_family">
+          <option value="" selected>Chart font</option>
+          <option value="monospace">Monospace</option>
+          <option value="Georgia, serif">Serif</option>
+        </select>
+      </label>
+      <label>POC width
+        <select id="footprint_poc_width">
+          <option selected>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </label>
+      <label>cell <input type="color" id="footprint_cell_color" value="#f0f0f0"></label>
+      <label>candle up <input type="color" id="footprint_range_up_color" value="#089981"></label>
+      <label>candle down <input type="color" id="footprint_range_down_color" value="#f7525f"></label>
+      <label title="Volume line of the bar summary">summary V <input type="color" id="footprint_summary_text_color" value="#717171"></label>
+      <label title="Volume rows with no net delta">unclassified <input type="color" id="footprint_unclassified_color" value="#717171"></label>
+      <button id="footprint_colors_reset" title="Return the colors above to the theme defaults">theme colors</button>
+    </div>
+
+    <div class="group" id="type_group" data-panel="series" data-caption="Series">
+      <h2>Series</h2>
+      <label><input type="radio" name="series" value="candlestick" checked> candles</label>
+      <label><input type="radio" name="series" value="hollow_candlestick"> hollow candles</label>
+      <label><input type="radio" name="series" value="bar"> bars</label>
+      <label><input type="radio" name="series" value="line"> line</label>
+      <label><input type="radio" name="series" value="line_markers"> line + markers</label>
+      <label><input type="radio" name="series" value="area"> area</label>
+      <label><input type="radio" name="series" value="histogram"> histogram</label>
+      <label><input type="radio" name="series" value="baseline"> baseline</label>
+      <p class="feature-lab-intro">Advanced engine-owned series</p>
+      <div id="series_grid" class="scenario-grid" role="group" aria-label="Advanced series"></div>
+    </div>
+
+    <div class="group" id="comparisons_group" data-panel="series" data-caption="Comparisons">
+      <h2>Comparisons</h2>
+      <span class="hint" id="comparison_hint">Add a symbol with Compare in the header. It is drawn like the main series; move it between the main scale (percent), its own left or right scale, and its own pane here.</span>
+      <div id="comparison_list" role="list" aria-label="Comparison symbols"></div>
+    </div>
+
+    <!-- candle/bar colors: body, wick, and border per direction + part visibility -->
+    <div class="group" id="candle_style" data-panel="series" data-caption="Candle style">
+      <h2>Candle style</h2>
+      <label>up <input type="color" id="up_color" value="#089981"></label>
+      <label>down <input type="color" id="down_color" value="#f7525f"></label>
+      <label>wick up <input type="color" id="wick_up_color" value="#089981"></label>
+      <label>wick dn <input type="color" id="wick_down_color" value="#f7525f"></label>
+      <label>border up <input type="color" id="border_up_color" value="#089981"></label>
+      <label>border dn <input type="color" id="border_down_color" value="#f7525f"></label>
+      <label><input type="checkbox" id="wick_visible" checked> wicks</label>
+      <label><input type="checkbox" id="border_visible" checked> borders</label>
+      <label title="Engine-owned Heikin Ashi projection; the canonical bars stay raw"><input type="checkbox" id="heikin_ashi_toggle"> heikin ashi</label>
+      <button id="candle_parts_reset" type="button" title="Reset wick/border colors to follow the body colors">reset parts</button>
+    </div>
+
+    <!-- line/area stroke -->
+    <div class="group" id="line_style" data-panel="series" data-caption="Line style" hidden>
+      <h2>Line style</h2>
+      <label id="line_color_label">color <input type="color" id="line_color" value="#2196f3"></label>
+      <label>width <input type="range" id="line_width" min="1" max="8" step="1" value="2"><span id="line_width_val">2</span></label>
+      <label><input type="checkbox" id="point_markers_toggle"> point markers</label>
+      <label><input type="checkbox" id="last_price_pulse_toggle" checked> last-price pulse</label>
+    </div>
+
+    <!-- area fill -->
+    <div class="group" id="area_style" data-panel="series" data-caption="Area style" hidden>
+      <h2>Area style</h2>
+      <label>color <input type="color" id="area_top" value="#089981"></label>
+    </div>
+
+    <div class="group" id="overlays_group" data-panel="indicators" data-caption="Indicators">
+      <h2>Indicators</h2>
+      <label>Find an indicator <input type="search" id="indicator_search" placeholder="Name, category, or abbreviation"></label>
+      <span class="hint">33 curated indicators · select to add, clear to remove</span>
+      <div id="indicator_catalog" style="display:grid;gap:8px;width:100%"></div>
+      <span id="indicator_empty" class="hint" hidden>No matching indicators</span>
+      <span id="indicator_error" role="alert"></span>
+    </div>
+    <div class="group" id="session_zones_group" data-panel="indicators" data-caption="Sessions / Killzones">
+      <h2>Sessions / Killzones</h2>
+      <label><input type="checkbox" id="session_zones_toggle"> Show session killzones</label>
+      <label>Time zone
+        <select id="session_zones_tz"></select>
+      </label>
+      <label>Custom IANA
+        <input type="text" id="session_zones_custom_tz" placeholder="e.g. Asia/Kolkata" aria-label="Custom IANA time zone">
+      </label>
+      <button id="session_zones_apply_tz" type="button">Apply zone</button>
+      <button id="session_zones_reset" type="button">Defaults</button>
+      <span class="hint">Edit start/end times (HH:MM, supports overnight wrap) in any IANA time zone</span>
+      <div id="session_zones_rows" style="display:grid;width:100%"></div>
+      <span id="session_zones_error" role="alert"></span>
+    </div>
+    <div class="group" id="volume_group" data-panel="indicators" data-caption="Volume">
+      <h2>Volume</h2>
+      <label><input type="checkbox" id="vol_toggle"> Volume histogram</label>
+      <span class="hint">Synthetic demo volume</span>
+    </div>
+
+    <div class="group" id="multi_chart_group" data-panel="workspace" data-caption="Multi-chart" title="Split into independent charts (engine workspace): each cell is a full chart with its own scales, type, and data. Click a chart to make it active — split/close, series type, and style then act on it; drag the divider to resize.">
+      <h2>Multi-chart</h2>
+      <button id="split_h" type="button" title="Split the active chart side by side">split ↔</button>
+      <button id="split_v" type="button" title="Split the active chart stacked">split ↕</button>
+      <button id="close_cell" type="button" title="Close the active chart (not the primary one)">close</button>
+      <label title="Paywall-style cap on live charts (the workspace's usage signal reports every change)">max
+        <select id="max_charts">
+          <option value="0" selected>∞</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <span class="hint" id="grid_usage"></span>
+    </div>
+
+    <div class="group" id="plugins_group" data-panel="lab" data-caption="Plugins">
+      <h2>Plugins</h2>
+      <label title="Pane primitive (plugin platform): alternating day shading behind the series"><input type="checkbox" id="bands_toggle"> day bands</label>
+      <label title="Series primitive (plugin platform): position band with a price-axis tag on the main series"><input type="checkbox" id="pos_band_toggle"> position band</label>
+      <label title="Series primitive (plugin platform): autoscale-expanding band beyond the data"><input type="checkbox" id="scale_band_toggle"> scale band</label>
+      <label title="Custom series (plugin platform): an OHLC renderer drawn by the plugin"><input type="checkbox" id="custom_toggle"> custom OHLC</label>
+      <label title="Built-in plugin (reference createSeriesMarkers): the markers fixture drawn by the plugin platform — A/B against ?feature=markers (engine markers)"><input type="checkbox" id="plugin_markers_toggle"> plugin markers</label>
+      <label title="Canvas primitive (plugin platform C-e): the reference vertical-line plugin example, painted with raw Canvas2D calls on the plugin overlay"><input type="checkbox" id="vertline_toggle"> canvas v-line plugin</label>
+    </div>
+
+    <div class="group" id="drawings_group" data-panel="drawings" data-caption="Drawing tools" title="Engine-owned drawing tools (industry-standard): click a tool, then click the chart to place it. Long/Short Position creates its complete position on one click; trend/rect use two anchors; Path finishes on double-click or Enter and Backspace removes its latest pending vertex. Click a drawing to select it — drag its tool-specific controls or body to edit it; Delete/Backspace removes the selection, Escape deselects/cancels. Hold Ctrl to magnet-snap the crosshair and drawing controls to the nearest bar's OHLC; hold Shift to straighten supported tools or constrain a body move to one axis.">
+      <h2>Drawing tools</h2>
+      <span class="hint">Pick a tool, then click the chart. Esc cancels. Double-click a drawing for its settings.</span>
+      <div class="tool-category" role="group" aria-label="Lines"><h3>Lines</h3><div class="tool-buttons">
+          <button type="button" data-tool="trend_line" title="Trend line: two-anchor segment">trend line</button>
+          <button type="button" data-tool="ray">ray</button>
+          <button type="button" data-tool="extended_line">extended line</button>
+          <button type="button" data-tool="info_line">info line</button>
+          <button type="button" data-tool="trend_angle">trend angle</button>
+          <button type="button" data-tool="arrow_line">arrow line</button>
+          <button type="button" data-tool="horizontal_line" title="Horizontal line across the pane at a price">horizontal line</button>
+          <button type="button" data-tool="horizontal_ray" title="Horizontal ray from the anchor to the right edge">horizontal ray</button>
+          <button type="button" data-tool="vertical_line" title="Vertical line spanning the pane at a bar">vertical line</button>
+          <button type="button" data-tool="cross_line">cross line</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Channels"><h3>Channels</h3><div class="tool-buttons">
+          <button type="button" data-tool="parallel_channel">parallel channel</button>
+          <button type="button" data-tool="regression_trend">regression trend</button>
+          <button type="button" data-tool="flat_top_channel">flat top channel</button>
+          <button type="button" data-tool="flat_bottom_channel">flat bottom channel</button>
+          <button type="button" data-tool="disjoint_channel">disjoint channel</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Shapes and freehand"><h3>Shapes and freehand</h3><div class="tool-buttons">
+          <button type="button" data-tool="rectangle" title="Rectangle between two corners">rectangle</button>
+          <button type="button" data-tool="rotated_rectangle">rotated rectangle</button>
+          <button type="button" data-tool="ellipse">ellipse</button>
+          <button type="button" data-tool="circle">circle</button>
+          <button type="button" data-tool="triangle">triangle</button>
+          <button type="button" data-tool="arc">arc</button>
+          <button type="button" data-tool="curve">curve</button>
+          <button type="button" data-tool="double_curve">double curve</button>
+          <button type="button" data-tool="polyline">polyline</button>
+          <button type="button" data-tool="path" title="Arrow-ended path: click straight-segment vertices; double-click or Enter to finish, Backspace to remove the latest vertex">path</button>
+          <button type="button" data-tool="brush" title="Freehand brush: drag to draw a smooth stroke; when selected its two end anchors re-anchor, the body moves">brush</button>
+          <button type="button" data-tool="highlighter">highlighter</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Measure"><h3>Measure</h3><div class="tool-buttons">
+          <button type="button" data-tool="price_range" title="Price range: click start and end; shows the signed price change, percentage, and ticks">price range</button>
+          <button type="button" data-tool="date_range" title="Date range: click start and end; shows the signed bar count and elapsed time">date range</button>
+          <button type="button" data-tool="date_price_range" title="Date and price range: click start and end; shows price and time statistics. Shift+click (or Shift+drag) anywhere measures without a tool; click again to finish, then click or Escape to dismiss">date &amp; price range</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Positions"><h3>Positions</h3><div class="tool-buttons">
+          <button type="button" data-tool="long_position" title="Long Position: one click places entry, target, stop, and width">long position</button>
+          <button type="button" data-tool="short_position" title="Short Position: one click places entry, target, stop, and width">short position</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Volume profile"><h3>Volume profile</h3><div class="tool-buttons">
+          <button type="button" data-tool="fixed_range_volume_profile">fixed range VP</button>
+          <button type="button" data-tool="anchored_volume_profile">anchored VP</button>
+          <button type="button" data-tool="anchored_vwap">anchored VWAP</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Fibonacci"><h3>Fibonacci</h3><div class="tool-buttons">
+          <button type="button" data-tool="fibonacci_retracement">retracement</button>
+          <button type="button" data-tool="fibonacci_extension">extension</button>
+          <button type="button" data-tool="fibonacci_channel">channel</button>
+          <button type="button" data-tool="fibonacci_time_zones">time zones</button>
+          <button type="button" data-tool="fibonacci_trend_time">trend time</button>
+          <button type="button" data-tool="fibonacci_speed_fan">speed fan</button>
+          <button type="button" data-tool="fibonacci_speed_arcs">speed arcs</button>
+          <button type="button" data-tool="fibonacci_circles">circles</button>
+          <button type="button" data-tool="fibonacci_spiral">spiral</button>
+          <button type="button" data-tool="fibonacci_wedge">wedge</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Gann"><h3>Gann</h3><div class="tool-buttons">
+          <button type="button" data-tool="gann_box">gann box</button>
+          <button type="button" data-tool="gann_square">gann square</button>
+          <button type="button" data-tool="gann_square_fixed">gann square fixed</button>
+          <button type="button" data-tool="gann_fan">gann fan</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Pitchforks"><h3>Pitchforks</h3><div class="tool-buttons">
+          <button type="button" data-tool="andrews_pitchfork">andrews</button>
+          <button type="button" data-tool="schiff_pitchfork">schiff</button>
+          <button type="button" data-tool="modified_schiff_pitchfork">modified schiff</button>
+          <button type="button" data-tool="inside_pitchfork">inside</button>
+          <button type="button" data-tool="pitchfan">pitchfan</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Chart patterns"><h3>Chart patterns</h3><div class="tool-buttons">
+          <button type="button" data-tool="pattern_xabcd">xabcd</button>
+          <button type="button" data-tool="pattern_cypher">cypher</button>
+          <button type="button" data-tool="pattern_abcd">abcd</button>
+          <button type="button" data-tool="pattern_head_shoulders">head &amp; shoulders</button>
+          <button type="button" data-tool="pattern_triangle">triangle pattern</button>
+          <button type="button" data-tool="pattern_three_drives">three drives</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Elliott waves"><h3>Elliott waves</h3><div class="tool-buttons">
+          <button type="button" data-tool="elliott_impulse">impulse</button>
+          <button type="button" data-tool="elliott_correction">correction</button>
+          <button type="button" data-tool="elliott_triangle">triangle wave</button>
+          <button type="button" data-tool="elliott_double_combination">double combo</button>
+          <button type="button" data-tool="elliott_triple_combination">triple combo</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Cycles"><h3>Cycles</h3><div class="tool-buttons">
+          <button type="button" data-tool="cyclic_lines">cyclic lines</button>
+          <button type="button" data-tool="time_cycles">time cycles</button>
+          <button type="button" data-tool="sine_line">sine line</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Projection"><h3>Projection</h3><div class="tool-buttons">
+          <button type="button" data-tool="projection">projection</button>
+          <button type="button" data-tool="forecast">forecast</button>
+          <button type="button" data-tool="bars_pattern">bars pattern</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Text and notes"><h3>Text and notes</h3><div class="tool-buttons">
+          <button type="button" data-tool="text" title="Text label at a point (uses the label text below)">text</button>
+          <button type="button" data-tool="note">note</button>
+          <button type="button" data-tool="comment">comment</button>
+          <button type="button" data-tool="callout">callout</button>
+          <button type="button" data-tool="price_note">price note</button>
+          <button type="button" data-tool="price_label">price label</button>
+          <button type="button" data-tool="anchored_text">anchored text</button>
+          <button type="button" data-tool="signpost">signpost</button>
+          <button type="button" data-tool="flag_mark">flag</button>
+      </div></div>
+      <div class="tool-category" role="group" aria-label="Markers"><h3>Markers</h3><div class="tool-buttons">
+          <button type="button" data-tool="arrow_marker_up">arrow up</button>
+          <button type="button" data-tool="arrow_marker_down">arrow down</button>
+          <button type="button" data-tool="arrow_marker_left">arrow left</button>
+          <button type="button" data-tool="arrow_marker_right">arrow right</button>
+          <button type="button" data-tool="icon_stamp">icon</button>
+          <div id="icon_picker" class="icon_picker" role="group" aria-label="Built-in icons"></div>
+      </div></div>
+    </div>
+
+    <div class="group" id="drawing_style_group" data-panel="drawings" data-caption="Drawing style">
+      <h2>Drawing style</h2>
+      <span class="hint">Applies to new drawings and live to the selected one.</span>
+      <label title="Stroke/border color — templates new drawings and applies live to the selected one">color <input type="color" id="drawing_color" value="#2563eb"></label>
+      <label title="Stroke style (solid/dotted/dashed) — templates new drawings and applies live to the selected one">style
+        <select id="drawing_style">
+          <option value="solid" selected>solid</option>
+          <option value="dotted">dotted</option>
+          <option value="dashed">dashed</option>
+        </select>
+      </label>
+      <label title="Stroke width in CSS px — templates new drawings and applies live to the selected one">w <input type="range" id="drawing_width" min="1" max="8" step="1" value="1"><span id="drawing_width_val">1</span></label>
+      <label title="Rectangle middle line through the vertical center — templates new rectangles and applies live to the selected one"><input type="checkbox" id="drawing_middle_line"> mid line</label>
+      <label title="Rectangle middle-line color (follows the border color until changed)">mid <input type="color" id="drawing_middle_line_color" value="#2563eb"></label>
+      <label title="Rectangle middle-line style">mid style
+        <select id="drawing_middle_line_style">
+          <option value="solid">solid</option>
+          <option value="dotted">dotted</option>
+          <option value="dashed" selected>dashed</option>
+        </select>
+      </label>
+      <label title="Rectangle middle-line width in CSS px">mid w <input type="number" id="drawing_middle_line_width" min="1" max="8" step="1" value="1"></label>
+      <label title="Standalone Text tool content; trend-line labels are edited in place">text tool <input type="text" id="drawing_text" size="8"></label>
+      <label title="Label text color — new rectangles start with their fill color">text <input type="color" id="drawing_text_color" value="#2563eb"></label>
+      <label title="Label font size in CSS px — templates new drawings and applies live to the selected one">size <input type="number" id="drawing_text_size" min="8" max="72" step="1" value="14"></label>
+      <label title="Label font weight — templates new drawings and applies live to the selected one">weight
+        <select id="drawing_weight">
+          <option value="300">300</option>
+          <option value="400" selected>400</option>
+          <option value="500">500</option>
+          <option value="600">600</option>
+          <option value="700">700</option>
+          <option value="800">800</option>
+          <option value="900">900</option>
+        </select>
+      </label>
+      <label title="Italic label glyphs — templates new drawings and applies live to the selected one"><input type="checkbox" id="drawing_italic"> italic</label>
+      <label title="Trend-label position along the readable segment">label h
+        <select id="drawing_text_h_align">
+          <option value="left">left</option>
+          <option value="center">center</option>
+          <option value="right" selected>right</option>
+        </select>
+      </label>
+      <label title="Trend-label position perpendicular to the readable segment">label v
+        <select id="drawing_text_v_align">
+          <option value="top" selected>top</option>
+          <option value="middle">middle</option>
+          <option value="bottom">bottom</option>
+        </select>
+      </label>
+      <button id="open_drawing_settings" type="button" title="Open settings for the selected drawing (or double-click a drawing)">settings</button>
+      <button id="clear_drawings" type="button" title="Remove every drawing">clear all</button>
+      <span class="hint">Ctrl = snap (while drawing) · Alt+click chart = fullscreen · Ctrl+H/V = split ↔/↕ · Shift = straighten</span>
+    </div>
+
+    <div class="group" id="position_tool_group" data-panel="drawings" data-caption="Position tool">
+      <h2>Long / short position</h2>
+      <label title="Hypothetical balance used by position drawing statistics">balance <input type="number" id="position_account_size" min="0.01" max="1000000000000000" step="any" value="1000"></label>
+      <label title="Percentage of the hypothetical balance risked at the stop">risk % <input type="number" id="position_risk_percent" min="0" max="100" step="any" value="25"></label>
+      <label title="Host-supplied quantity for placing the selected Long/Short Position drawing">order qty <input type="number" id="position_order_quantity" min="0.00000001" step="any" value="1"></label>
+      <button id="place_position_order" type="button" disabled title="Place one host-authoritative bracket order from the selected Long/Short Position drawing">place order</button>
+    </div>
+
+    <div class="group" id="crosshair_group" data-panel="appearance" data-caption="Crosshair">
+      <h2>Crosshair</h2>
+      <label>mode
+        <select id="cross_mode">
+          <option value="0" selected>normal</option>
+          <option value="1">magnet</option>
+          <option value="3">magnet OHLC</option>
+          <option value="2">hidden</option>
+        </select>
+      </label>
+      <label>color <input type="color" id="cross_color" value="#141414"></label>
+      <label>w <input type="range" id="cross_width" min="1" max="4" step="1" value="1"><span id="cross_width_val">1</span></label>
+      <label>style
+        <select id="cross_style">
+          <option value="0">solid</option>
+          <option value="1">dotted</option>
+          <option value="2" selected>dashed</option>
+        </select>
+      </label>
+      <label>label bg <input type="color" id="cross_label_bg" value="#141414"></label>
+      <label><input type="checkbox" id="cross_label_visible" checked> labels</label>
+    </div>
+
+    <div class="group" id="chart_group" data-panel="appearance" data-caption="Chart">
+      <h2>Chart</h2>
+      <label>theme
+        <select id="theme_select">
+          <option value="light" selected>light</option>
+          <option value="dark">dark</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="grid_toggle"> grid</label>
+      <label>grid color <input type="color" id="grid_color" value="#f1f1f1"></label>
+      <label>grid style
+        <select id="grid_style">
+          <option value="0">solid</option>
+          <option value="1">dotted</option>
+          <option value="2" selected>dashed</option>
+        </select>
+      </label>
+      <label>font
+        <select id="font_family">
+          <option value="system-ui, sans-serif" selected>system</option>
+          <option value="monospace">mono</option>
+          <option value="Georgia, serif">serif</option>
+        </select>
+      </label>
+      <label>size <input type="range" id="font_size" min="8" max="20" step="1" value="12"><span id="font_size_val">12</span></label>
+    </div>
+
+    <div class="group" id="series_chrome_group" data-panel="series" data-caption="Series chrome" title="Built-in live-price line and last-value axis label. Aeris defaults the line to the tracked value → right edge; full width remains available explicitly.">
+      <h2>Series chrome</h2>
+      <label><input type="checkbox" id="price_line_toggle" checked> price line</label>
+      <label title="Live price line extent (price_line_extent)">extent
+        <select id="price_line_extent">
+          <option value="partial" selected>partial</option>
+          <option value="full">full</option>
+        </select>
+      </label>
+      <label title="Live price line style (price_line_style)">style
+        <select id="price_line_style">
+          <option value="0">solid</option>
+          <option value="1" selected>dotted</option>
+          <option value="2">dashed</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="last_value_toggle" checked> last value</label>
+      <label title="industry-standard title chip in the last-value cluster (darker shade of the label color, left of the price)"><input type="checkbox" id="title_chip_toggle" checked> title chip</label>
+      <label>title <input type="text" id="series_title" value="" size="6"></label>
+      <label title="industry-standard candle-close countdown stacked below the price in the last-value cluster"><input type="checkbox" id="countdown_toggle" checked> countdown</label>
+      <label title="industry-standard bid/ask lines + Bid/Ask axis chips (default off). Enable to stream synthetic quotes around the last price so the lines and chips move live"><input type="checkbox" id="bid_ask_toggle"> bid/ask</label>
+    </div>
+
+    <!-- price/time axis cosmetics: border (reference borderColor/borderVisible) + text (textColor) -->
+    <div class="group" id="axes_group" data-panel="appearance" data-caption="Axes">
+      <h2>Axes</h2>
+      <label>border <input type="color" id="axis_border_color" value="#f1f1f1"></label>
+      <label><input type="checkbox" id="axis_border_visible" checked> borders</label>
+      <label>text <input type="color" id="axis_text_color" value="#333333"></label>
+      <label>separator <input type="color" id="pane_separator_color" value="#f1f1f1" title="Pane divider color — follows the axis border color (theme-aware) until you pin an explicit one"></label>
+    </div>
+
+    <div class="group" id="time_scale_format_group" data-panel="appearance" data-caption="Time Scale">
+      <h2>Time Scale</h2>
+      <label>Date format
+        <select id="date_format_select"></select>
+      </label>
+      <label>Time hours format
+        <select id="time_hours_format_select">
+          <option value="24-hours" selected>24-hours</option>
+          <option value="12-hours">12-hours</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="time_visible_toggle" checked> Show time</label>
+      <label><input type="checkbox" id="seconds_visible_toggle"> Show seconds</label>
+      <label>Locale
+        <select id="time_locale_select">
+          <option value="en-US" selected>English (en-US)</option>
+          <option value="de-DE">Deutsch (de-DE)</option>
+          <option value="es-ES">Español (es-ES)</option>
+          <option value="fr-FR">Français (fr-FR)</option>
+          <option value="pt-BR">Português (pt-BR)</option>
+          <option value="ru-RU">Русский (ru-RU)</option>
+          <option value="hi-IN">हिन्दी (hi-IN)</option>
+          <option value="zh-CN">中文 (zh-CN)</option>
+          <option value="ja-JP">日本語 (ja-JP)</option>
+          <option value="ko-KR">한국어 (ko-KR)</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- watermark (reference v4 shape) -->
+    <div class="group" id="watermark_group" data-panel="appearance" data-caption="Watermark">
+      <h2>Watermark</h2>
+      <label><input type="checkbox" id="wm_visible"> show</label>
+      <label>text <input type="text" id="wm_text" value="Aeris" size="6"></label>
+      <label>color <input type="color" id="wm_color" value="#b0b8c4"></label>
+      <label>size <input type="range" id="wm_size" min="16" max="160" step="4" value="72"><span id="wm_size_val">72</span></label>
+    </div>
+
+    <!-- interaction toggles: axis drag-to-scale, mouse kinetic (off by default, reference parity) -->
+    <div class="group" id="interaction_group" data-panel="appearance" data-caption="Interaction" title="Drag a price/time axis to scale it; keyboard: arrows pan (Ctrl = fast), +/- zoom, Home fit, Esc clear">
+      <h2>Interaction</h2>
+      <label><input type="checkbox" id="axis_scale_toggle" checked> axis drag-scale</label>
+      <label><input type="checkbox" id="kinetic_toggle"> mouse kinetic</label>
+      <span class="hint">drag axes · Ctrl+←→ fast scroll · flick coasts on touch</span>
+    </div>
+    </div>
+    </aside>
+    <main id="chart_wrap">
+      <div id="chart_container"></div>
+      <div id="legend">O — H — L — C —</div>
+      <div id="replay_bar" role="toolbar" aria-label="Bar replay" data-phase="off" hidden>
+        <span id="replay_hint"><span class="replay-hint-fine">Click a candle to start replay · Esc cancels</span><span class="replay-hint-touch">Tap a candle to start replay</span></span>
+        <button id="replay_reselect" type="button" data-replay-active aria-label="Select a new start bar" title="Select a new start bar"><span data-icon="scissors"></span></button>
+        <span class="replay-sep" data-replay-active></span>
+        <button id="replay_back" type="button" data-replay-active aria-label="Step back" title="Step back (Shift+←)"><span data-icon="previous"></span></button>
+        <button id="replay_play" type="button" data-replay-active aria-label="Play or pause" title="Play / pause (Shift+↓)"><span data-icon="play"></span><span data-icon="pause"></span></button>
+        <button id="replay_forward" type="button" data-replay-active aria-label="Step forward" title="Step forward (Shift+→)"><span data-icon="next"></span></button>
+        <select id="replay_speed" data-replay-active aria-label="Replay speed" title="Playback steps per second">
+          <option value="0.5">0.5x</option>
+          <option value="1" selected>1x</option>
+          <option value="2">2x</option>
+          <option value="3">3x</option>
+          <option value="5">5x</option>
+          <option value="10">10x</option>
+        </select>
+        <select id="replay_step" data-replay-active aria-label="Replay step" title="How far one step moves">
+          <option value="bar" selected>1 bar</option>
+          <option value="60">1 min</option>
+          <option value="300">5 min</option>
+          <option value="900">15 min</option>
+          <option value="3600">1 hour</option>
+          <option value="14400">4 hours</option>
+        </select>
+        <span id="replay_clock" data-replay-active>—</span>
+        <span class="replay-sep" data-replay-active></span>
+        <button id="replay_realtime" type="button" data-replay-active title="Leave replay and show all data">Jump to real time</button>
+        <button id="replay_exit" type="button" aria-label="Exit replay" title="Exit replay"><span data-icon="close"></span></button>
+      </div>
+<section id="drawing_settings" role="dialog" aria-label="Drawing settings" hidden>
+  <header><span id="drawing_settings_title">Settings</span><button type="button" id="drawing_settings_close" aria-label="Close settings">×</button></header>
+  <div id="drawing_settings_fields"></div>
+</section>
+    </main>
+    <main id="general_workspace" aria-label="General charts workspace">
+      <div class="general-error" id="general_dashboard_error" role="alert"></div>
+      <div class="general-toolbar" role="group" aria-label="General chart filters">
+        <h1>General charts</h1>
+        <button type="button" data-general-filter="all" aria-pressed="true">All</button>
+        <span class="general-spacer"></span>
+        <div class="general-runtime-badge" id="general_runtime_badge">Waiting for viewport…</div>
+      </div>
+      <section class="general-chart-grid" id="general_chart_grid" aria-label="General chart examples"></section>
+    </main>
+    <div id="mobile_backdrop" aria-hidden="true"></div>
+  </div>
+</div>
+<script type="module" src="./demo_icons.js"></script>
+<script type="module">
+// Built from the real package distribution. The demo build copies aeris-charts's published
+// artifacts; it does not compile or wire an engine of its own.
+import { create_chart, create_chart_grid, create_series_markers, default_theme_name, theme_palette } from "./dist/aeris_charts_financial.js";
+import { generate_fixture_data } from "./fixture_data.js";
+import { FIXTURE_FONT_FAMILY, fixture_theme } from "./fixture_styles.js";
+import { marker_fixture, volume_fixture } from "./fixture_features.js";
+import { custom_ohlc_pane_view } from "./fixture_custom_series.js";
+import { vert_line_canvas_primitive } from "./fixture_canvas_plugin.js";
+import { install_demo_catalogs } from "./demo_catalogs.js";
+import { install_general_dashboard } from "./general_dashboard.js";
+import { create_live_market } from "./live_market.js";
+
+const container = document.getElementById("chart_container");
+const status = document.getElementById("status");
+const controls_strip = document.getElementById("controls_strip");
+
+// Deterministic random-walk OHLC data, as the array-of-objects the public API accepts — the
+// library packs it into typed arrays at the boundary. Runtime fixtures pin the final timestamp so
+// golden output cannot change at an hour boundary while two backends are being captured.
+function generate_data(n, fixture = {}) {
+  if (fixture.seed !== undefined) return generate_fixture_data({ ...fixture, bar_count: n });
+  const out = [];
+  let seed = fixture.seed ?? 42;
+  // Integer-safe LCG: Math.imul gives the same wrapping-u32 sequence used by the native fixture.
+  const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 0xffffffff;
+  let price = fixture.start_price ?? 100;
+  const hour = 3600;
+  const end = fixture.end_time ?? Math.floor(Date.now() / 1000 / hour) * hour;
+  const close_span = fixture.close_span ?? 2.4;
+  const wick_span = fixture.wick_span ?? 1.2;
+  const start = end - (n - 1) * hour;
+  for (let i = 0; i < n; i++) {
+    const o = price;
+    const c = Math.max(1, o + (rnd() - 0.5) * close_span);
+    out.push({ time: start + i * hour, open: o, high: Math.max(o, c) + rnd() * wick_span, low: Math.min(o, c) - rnd() * wick_span, close: c });
+    price = c;
+  }
+  return out;
+}
+
+const query = new URLSearchParams(location.search);
+const requested_backend = query.get("backend");
+const runtime_test = query.get("runtimeTest");
+const requested_spacing = Number.parseFloat(query.get("spacing") ?? "");
+const requested_dpr = Number.parseFloat(query.get("dpr") ?? "");
+const theme_param = query.get("theme");
+const requested_demo_mode = query.get("demo") === "general" ? "general" : "financial";
+const THEME_STORAGE_KEY = "aeris_charts.demo.theme";
+function stored_demo_theme() {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === "light" || stored === "dark" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+function persist_demo_theme(theme) {
+  if (runtime_test !== null) return;
+  try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* storage can be unavailable */ }
+}
+// Explicit fixture URLs remain deterministic. Normal demo loads restore the user's last choice,
+// falling back to the package default only when no valid preference has been saved.
+const requested_theme = theme_param === "light" || theme_param === "dark"
+  ? theme_param
+  : runtime_test === null ? stored_demo_theme() ?? default_theme_name : "light";
+sync_page_theme(requested_theme);
+const requested_feature = query.get("feature");
+const requested_left_scale = query.get("leftScale") === "1";
+const parity_fixture = runtime_test === null
+  ? null
+  : await fetch("./fixtures/d1/candles.json", { cache: "no-store" }).then((response) => response.json());
+// External browser runners cannot read a presented WebGPU canvas from page JavaScript. This mode
+// removes all non-chart UI so an ordinary viewport screenshot is a stable full-frame artifact.
+// backendParity also hides it: its two captures happen on opposite sides of the status-line
+// update, and a taller/wrapped toolbar would change the container height between them.
+if (runtime_test === "presentedFrame" || runtime_test === "backendParity") {
+  document.documentElement.dataset.runtimeChrome = "hidden";
+  document.getElementById("bar").style.display = "none";
+  document.getElementById("legend").style.display = "none";
+}
+const chart_options = {
+  autoSize: parity_fixture === null,
+  // The backend-parity gate must begin on the ordinary automatic path; the second chart is forced
+  // to Canvas2D by the separate runtime-test consumer.
+  backend: runtime_test === "backendParity" ? "auto" : requested_backend === "canvas2d" ? "canvas2d" : "auto",
+};
+// A query/theme, runtime fixture, or restored preference must seed the chart itself as well as the
+// page chrome. Omitting the option is safe only for an untouched default-theme startup.
+if (requested_theme !== default_theme_name || theme_param === "light" || theme_param === "dark" || runtime_test !== null) {
+  chart_options.theme = requested_theme;
+}
+if (requested_left_scale) {
+  chart_options.leftPriceScale = { visible: true };
+  chart_options.rightPriceScale = { visible: false };
+}
+if (parity_fixture !== null) {
+  const palette = fixture_theme(requested_theme);
+  chart_options.layout = {
+    background: { type: "solid", color: palette.background },
+    textColor: palette.text,
+    fontFamily: FIXTURE_FONT_FAMILY,
+  };
+  chart_options.grid = {
+    vertLines: { color: palette.grid, visible: true },
+    horzLines: { color: palette.grid, visible: true },
+  };
+  // Keep the cross-library fidelity gate pinned to the reference's axis-border default; the package
+  // theme palette (theme.ts) must not leak into the comparison. `boldRoundLabels` is a Aeris-only
+  // extension (default on) with no reference counterpart, so the comparison disables it too.
+  chart_options.timeScale = { borderColor: "#2B2B43" };
+  chart_options.leftPriceScale = { ...(chart_options.leftPriceScale ?? {}), borderColor: "#2B2B43", textColor: palette.text, boldRoundLabels: false };
+  chart_options.rightPriceScale = { ...(chart_options.rightPriceScale ?? {}), borderColor: "#2B2B43", textColor: palette.text, boldRoundLabels: false };
+}
+if (runtime_test === "adapterFailure") chart_options.__simulate_webgpu_adapter_failure = true;
+if (query.get("forceFallbackAdapter") === "1") chart_options.__force_webgpu_fallback_adapter = true;
+
+// The interactive demo is grid-native (the engine workspace): the main chart is the first
+// cell, and the Multi-chart toolbar splits/closes further independent charts from there.
+// Runtime/parity fixtures keep the exact single-chart path (their manual resize must not race
+// a cell auto-resize observer).
+let grid = null;
+let chart;
+if (parity_fixture === null) {
+  grid = await create_chart_grid(container, {
+    chart_options,
+    // Split shortcuts: Ctrl/Cmd+H splits the active cell horizontally, Ctrl/Cmd+V vertically.
+    shortcuts: true,
+    // Every split-created cell (button OR shortcut) is seeded as a distinct asset — this is
+    // what keeps shortcut splits from coming up blank.
+    on_cell_added: (cell) => seed_split_cell(cell),
+    // The split dividers follow the axis border color (default): same token, theme-aware.
+    on_usage: (u) => {
+      document.getElementById("grid_usage").textContent =
+        `${u.chart_count} chart${u.chart_count === 1 ? "" : "s"} · ${u.split_count} splits`;
+    },
+  });
+  chart = grid.cells()[0].chart;
+  window.__grid = grid; // debug/test handle
+} else {
+  chart = await create_chart(container, chart_options);
+}
+if (parity_fixture !== null) {
+  chart.resize(
+    parity_fixture.css_width,
+    parity_fixture.css_height,
+    Number.isFinite(requested_dpr) ? requested_dpr : parity_fixture.pixel_ratio,
+  );
+}
+window.__chart = chart; // debug/test handle
+
+const workspace = document.getElementById("workspace");
+const financial_mode_button = document.getElementById("demo_mode_financial");
+const general_mode_button = document.getElementById("demo_mode_general");
+const lab_title = document.querySelector(".lab-title");
+let general_dashboard = null;
+
+function ensure_general_dashboard() {
+  if (general_dashboard !== null) return general_dashboard;
+  general_dashboard = install_general_dashboard({
+    root: document.getElementById("general_workspace"),
+    backend: requested_backend,
+    theme: document.documentElement.dataset.theme ?? requested_theme,
+    active: false,
+  });
+  return general_dashboard;
+}
+
+function set_demo_mode(mode) {
+  const general = mode === "general";
+  document.documentElement.dataset.demoMode = general ? "general" : "financial";
+  workspace.dataset.demoMode = general ? "general" : "financial";
+  financial_mode_button.setAttribute("aria-pressed", String(!general));
+  general_mode_button.setAttribute("aria-pressed", String(general));
+  lab_title.textContent = general ? "General lab" : "Market lab";
+  if (general) {
+    const dashboard = ensure_general_dashboard();
+    dashboard.set_theme(document.documentElement.dataset.theme ?? requested_theme);
+    dashboard.set_active(true);
+  } else {
+    general_dashboard?.set_active(false);
+  }
+}
+
+financial_mode_button.addEventListener("click", () => set_demo_mode("financial"));
+general_mode_button.addEventListener("click", () => set_demo_mode("general"));
+set_demo_mode(runtime_test === null ? requested_demo_mode : "financial");
+
+const data = generate_data(parity_fixture?.bar_count ?? 1000, parity_fixture ?? {});
+const last_bar = data[data.length - 1];
+if (last_bar !== undefined) {
+  const market_price = document.getElementById("market_price");
+  market_price.textContent = last_bar.close.toFixed(2);
+  market_price.dataset.direction = last_bar.close >= last_bar.open ? "up" : "down";
+}
+const main = chart.add_series("candlestick", {
+  ...(requested_left_scale ? { priceScaleId: "left" } : {}),
+  ...(parity_fixture !== null ? {
+    countdown_visible: false,
+    up_color: "#0b9981",
+    down_color: "#f23645",
+    wick_up_color: "#0b9981",
+    wick_down_color: "#f23645",
+    border_up_color: "#0b9981",
+    border_down_color: "#f23645",
+  } : {}),
+});
+main.set_data(data);
+if (grid !== null) {
+  // The root cell's primary series under the same handle the split cells get, so the toolbar's
+  // series controls (type + style) resolve the ACTIVE cell's series uniformly.
+  chart.__seed_series = main;
+}
+if (parity_fixture !== null) chart.time_scale().fit_content();
+if (Number.isFinite(requested_spacing)) {
+  chart.time_scale().apply_options({ bar_spacing: requested_spacing, right_offset: 0 });
+}
+document.documentElement.dataset.barSpacing = String(chart.time_scale().options().bar_spacing);
+document.documentElement.dataset.visibleLogicalRange = JSON.stringify(chart.time_scale().get_visible_logical_range());
+const visible_price_axis = requested_left_scale ? chart.price_scale("left") : chart.price_scale("right");
+document.documentElement.dataset.priceAxisWidth = String(visible_price_axis.width());
+container.dataset.priceAxisWidth = String(visible_price_axis.width());
+window.__main = main; // debug/test handle
+window.__data = data;
+
+
+// volume: single-value histogram on the SAME pane, pinned to the bottom band via the overlay
+// price scale (industry-standard — no separate pane / divider), colored green/red by bar direction.
+// Per-bar colors stay only on the reference parity fixture; otherwise histogram_updown paints the
+// theme market colors.
+const volume_data = parity_fixture !== null
+  ? volume_fixture(data)
+  : volume_fixture(data).map(({ time, value }) => ({ time, value }));
+// Live mode replaces the main series' data; every volume mirror then takes the live volumes.
+let live_market = null;
+const current_volume_data = () => live_market?.volume_data() ?? volume_data;
+let vol_series = null;
+// Profile drawings aggregate the registered candle volume. Arming a profile tool without the
+// visible histogram registers a hidden copy so the tool works immediately.
+let profile_volume = null;
+const register_profile_volume = () => {
+  if (["candlestick", "bar"].includes(main.series_type())) chart.set_series_volume_source(main, vol_series ?? profile_volume);
+};
+const ensure_profile_volume = () => {
+  if (vol_series !== null || profile_volume !== null) return;
+  profile_volume = chart.add_series("histogram", {
+    overlay: true, visible: false, price_line_visible: false, last_value_visible: false,
+  });
+  profile_volume.set_data(current_volume_data());
+  register_profile_volume();
+};
+window.__demo_catalogs = install_demo_catalogs({
+  chart,
+  series: main,
+  data,
+  on_series_change: (kind) => {
+    sync_style_visibility(kind);
+    sync_live_countdowns();
+  },
+  live_source: () => live_market?.source() ?? null,
+});
+if (requested_feature === "trading") window.__demo_catalogs.lab.activate("trading-bracket");
+if (requested_feature === "limits") {
+  const center = data[Math.floor(data.length * 0.62)].close;
+  chart.trading().apply_snapshot({
+    instrument: { tick_size: 0.01, price_precision: 2 },
+    orders: ["buy", "sell"].map((side) => ({
+      id: "demo-limit-" + side, side, kind: "limit", status: "working", quantity: 2,
+      price: Number((center + (side === "buy" ? -1.1 : 1.1)).toFixed(2)),
+    })),
+  });
+}
+if (requested_feature === "executions") window.__demo_catalogs.lab.activate("execution-marks");
+if (requested_feature === "footprint") window.__demo_catalogs.series.activate("footprint");
+
+// Fidelity fixtures use only the package's public handles. The demo supplies data and options;
+// all scale, layout, and rendering behavior remains inside the headless engine.
+if (requested_feature === "markers") {
+  main.set_markers(marker_fixture(data));
+} else if (requested_feature === "volume") {
+  vol_series = chart.add_series("histogram", {
+    overlay: true,
+    scale_margins: { top: 0.82, bottom: 0 },
+    histogram_updown: true,
+    // matches the reference fixture (priceLineVisible/lastValueVisible: false)
+    price_line_visible: false,
+    last_value_visible: false,
+  });
+  vol_series.set_data(volume_data);
+  register_profile_volume();
+}
+
+// ---- pane primitive demo (plugin platform Phase C-a) -----------------------------------------
+// Alternating day-shading bands behind the series (reference zOrder "bottom"), attached to pane 0 via
+// the public pane_api.attach_primitive. The renderer records Prim draw commands (no raw canvas),
+// so the bands are identical on the WebGPU and Canvas2D backends. Off by default so the fidelity
+// fixtures don't shift; `?feature=primitive` enables it for fixtures/tests.
+function session_bands_primitive() {
+  const day_seconds = 86400;
+  return {
+    pane_views() {
+      return [{
+        z_order: "bottom",
+        renderer(ctx) {
+          // Renderers run while the chart is mid-render, so they must not call chart APIs back
+          // (the draw context is the read path). Draw every day band instead of querying the
+          // visible range — the pane scissor clips the offscreen ones.
+          if (data.length === 0) return;
+          let start = 0;
+          for (let i = 1; i <= data.length; i += 1) {
+            const same_day = i < data.length
+              && Math.floor(data[i].time / day_seconds) === Math.floor(data[start].time / day_seconds);
+            if (same_day) continue;
+            const day_index = Math.floor(data[start].time / day_seconds);
+            if (day_index % 2 === 0) {
+              const x0 = ctx.logical_to_x(start - 0.5);
+              const x1 = ctx.logical_to_x(i - 1 + 0.5);
+              if (x0 !== null && x1 !== null && x1 > x0
+                && x1 > ctx.pane_left && x0 < ctx.pane_left + ctx.pane_width) {
+                ctx.rect(x0, ctx.pane_top, x1 - x0, ctx.pane_height, "rgba(41, 98, 255, 0.08)");
+              }
+            }
+            start = i;
+          }
+        },
+      }];
+    },
+  };
+}
+let bands_handle = null;
+function set_day_bands(on) {
+  if (on && bands_handle === null) {
+    bands_handle = chart.panes()[0].attach_primitive(session_bands_primitive());
+  } else if (!on && bands_handle !== null) {
+    bands_handle.detach();
+    bands_handle = null;
+  }
+  document.getElementById("bands_toggle").checked = on;
+}
+document.getElementById("bands_toggle").addEventListener("change", (e) => set_day_bands(e.target.checked));
+if (requested_feature === "primitive") set_day_bands(true);
+window.__set_day_bands = set_day_bands; // test hook
+window.__day_bands_active = () => bands_handle !== null; // test hook
+
+// ---- series primitive demos (plugin platform Phase C-b) ----------------------------------
+// Position band: a horizontal ±2% band around a fixed entry price on the main series
+// (z_order "top") with a price-axis tag at the entry — the tag uses the `price` descriptor
+// form, converted on the series' own scale by the host. Scale band: two dashed lines beyond
+// the data whose `autoscale_info` expands the right scale while enabled. Both off by default
+// so the fidelity fixtures don't shift; `?feature=series_primitive` enables the position band.
+function position_band_primitive(entry_price) {
+  const top = entry_price * 1.02;
+  const bottom = entry_price * 0.98;
+  // The band's last drawn geometry in absolute bitmap px, cached from the renderer so the
+  // hit test (which runs on hover, outside any render) can test against it — the draw
+  // context's coordinate space is the hit test's coordinate space.
+  let band = null;
+  return {
+    pane_views() {
+      return [{
+        z_order: "top",
+        renderer(ctx) {
+          const y_top = ctx.price_to_y(top);
+          const y_bottom = ctx.price_to_y(bottom);
+          band = y_top === null || y_bottom === null
+            ? null
+            : { y_top, y_bottom, x0: ctx.pane_left, x1: ctx.pane_left + ctx.pane_width };
+          if (band === null) return;
+          ctx.rect(ctx.pane_left, y_top, ctx.pane_width, y_bottom - y_top, "rgba(255, 152, 0, 0.15)");
+          ctx.hline(y_top, ctx.pane_left, ctx.pane_left + ctx.pane_width, "#ff9800", 2, 2);
+          ctx.hline(y_bottom, ctx.pane_left, ctx.pane_left + ctx.pane_width, "#ff9800", 2, 2);
+        },
+      }];
+    },
+    // Hovering the band shows a move cursor and flows "position-band" into the mouse-event
+    // params' hovered_object_id (plus hovered_series, since a series primitive's source IS
+    // the series — reference parity).
+    hit_test(x, y) {
+      if (band !== null && x >= band.x0 && x <= band.x1 && y >= band.y_top && y <= band.y_bottom) {
+        return { external_id: "position-band", cursor_style: "move", z_order: "top" };
+      }
+      return null;
+    },
+    price_axis_views() {
+      return [{ text: `POS ${entry_price.toFixed(2)}`, price: entry_price, color: "#ff9800" }];
+    },
+  };
+}
+function scale_band_primitive(lo, hi) {
+  return {
+    pane_views() {
+      return [{
+        z_order: "top",
+        renderer(ctx) {
+          // Off-scale prices convert to null — the scissor would clip them anyway once the
+          // autoscale contribution below brings them into view.
+          const y_hi = ctx.price_to_y(hi);
+          const y_lo = ctx.price_to_y(lo);
+          if (y_hi !== null) ctx.hline(y_hi, ctx.pane_left, ctx.pane_left + ctx.pane_width, "#9c27b0", 2, 2);
+          if (y_lo !== null) ctx.hline(y_lo, ctx.pane_left, ctx.pane_left + ctx.pane_width, "#9c27b0", 2, 2);
+        },
+      }];
+    },
+    autoscale_info() {
+      return { min: lo, max: hi };
+    },
+  };
+}
+const position_entry = data.length > 0 ? data[Math.floor(data.length / 2)].close : 100;
+const scale_band_bounds = data.length > 0
+  ? {
+      lo: Math.min(...data.map((bar) => bar.low)) - 10,
+      hi: Math.max(...data.map((bar) => bar.high)) + 10,
+    }
+  : { lo: 90, hi: 110 };
+let position_band_handle = null;
+function set_position_band(on) {
+  if (on && position_band_handle === null) {
+    position_band_handle = main.attach_primitive(position_band_primitive(position_entry));
+  } else if (!on && position_band_handle !== null) {
+    position_band_handle.detach();
+    position_band_handle = null;
+  }
+  document.getElementById("pos_band_toggle").checked = on;
+}
+let scale_band_handle = null;
+function set_scale_band(on) {
+  if (on && scale_band_handle === null) {
+    scale_band_handle = main.attach_primitive(scale_band_primitive(scale_band_bounds.lo, scale_band_bounds.hi));
+  } else if (!on && scale_band_handle !== null) {
+    scale_band_handle.detach();
+    scale_band_handle = null;
+  }
+  document.getElementById("scale_band_toggle").checked = on;
+}
+document.getElementById("pos_band_toggle").addEventListener("change", (e) => set_position_band(e.target.checked));
+document.getElementById("scale_band_toggle").addEventListener("change", (e) => set_scale_band(e.target.checked));
+if (requested_feature === "series_primitive") set_position_band(true);
+window.__set_position_band = set_position_band; // test hook
+window.__position_band_active = () => position_band_handle !== null; // test hook
+window.__set_scale_band = set_scale_band; // test hook
+window.__scale_band_active = () => scale_band_handle !== null; // test hook
+
+// ---- custom series demo (plugin platform Phase C-c) -----------------------------------------
+// An OHLC fixture implemented through the custom-series contract
+// (fixture_custom_series.js): the engine owns the time mapping/autoscale, the plugin draws
+// each bar through the command-recording render context — identical on both backends. Off by
+// default so the fidelity fixtures don't shift; `?feature=custom_series` enables it.
+let custom_series = null;
+let custom_destroy_count = 0;
+function set_custom_series(on) {
+  if (on && custom_series === null) {
+    custom_series = chart.add_custom_series(
+      custom_ohlc_pane_view({}, {
+        on_render: (items) => {
+          // Test observability: each frame's visible (x, time) pairs the plugin received.
+          window.__custom_render_items = items.map(({ x, item }) => ({ x, time: item.time }));
+        },
+        on_destroy: () => { custom_destroy_count += 1; },
+      }),
+      { countdown_visible: false },
+    );
+    // The demo's candle data transformed into the plugin's OHLC item shape.
+    custom_series.set_data(data.map((bar) => ({
+      time: bar.time, open: bar.open, high: bar.high, low: bar.low, close: bar.close,
+    })));
+    window.__custom = custom_series; // test handle
+  } else if (!on && custom_series !== null) {
+    chart.remove_series(custom_series);
+    custom_series = null;
+    window.__custom = null;
+  }
+  document.getElementById("custom_toggle").checked = on;
+}
+document.getElementById("custom_toggle").addEventListener("change", (e) => set_custom_series(e.target.checked));
+if (requested_feature === "custom_series") set_custom_series(true);
+window.__set_custom_series = set_custom_series; // test hook
+window.__custom_series_active = () => custom_series !== null; // test hook
+window.__custom_destroy_count = () => custom_destroy_count; // test hook
+
+// ---- built-in plugins (plugin platform Phase 3.5: the reference's own plugin surface) ----------------
+// Plugin markers: the same markers fixture the engine-markers path (`?feature=markers`) uses,
+// drawn by `create_series_markers` on the primitive platform — a visual A/B against the
+// engine's built-in markers. Watermark APIs are intentionally demonstrated only through the
+// canonical Watermark section so the demo does not give one product concept multiple identities.
+let plugin_markers_handle = null;
+function set_plugin_markers(on, options, markers) {
+  if (on && plugin_markers_handle === null) {
+    plugin_markers_handle = create_series_markers(main, markers ?? marker_fixture(data), options);
+  } else if (!on && plugin_markers_handle !== null) {
+    plugin_markers_handle.detach();
+    plugin_markers_handle = null;
+  }
+  document.getElementById("plugin_markers_toggle").checked = on;
+}
+document.getElementById("plugin_markers_toggle").addEventListener("change", (e) => set_plugin_markers(e.target.checked));
+window.__set_plugin_markers = set_plugin_markers; // test hook
+window.__plugin_markers_active = () => plugin_markers_handle !== null; // test hook
+window.__plugin_markers_handle = () => plugin_markers_handle; // test hook
+// Engine markers with the same fixture (the parity A/B counterpart); `?feature=markers` keeps
+// its default-options form for the reference fidelity fixture.
+window.__set_engine_markers = (on, options) => main.set_markers(on ? marker_fixture(data) : [], options); // test hook
+
+// ---- canvas primitive demo (plugin platform Phase C-e) ----------------------------------------
+// The reference plugin-examples vertical-line plugin, ported near-verbatim to the canvas-primitive
+// escape hatch (fixture_canvas_plugin.js): the renderer draws with raw Canvas2D calls through the
+// CanvasRenderingTarget2D mirror on the plugin overlay (above the pane, below the axis chrome).
+// Off by default so the fidelity fixtures don't shift; `?feature=canvas_primitive` enables it.
+let vert_line_handle = null;
+function set_vert_line(on) {
+  if (on && vert_line_handle === null) {
+    vert_line_handle = chart.panes()[0].attach_canvas_primitive(
+      vert_line_canvas_primitive(chart, main, data[Math.floor(data.length / 2)].time, { color: "#e91e63", width: 3 }),
+    );
+  } else if (!on && vert_line_handle !== null) {
+    vert_line_handle.detach();
+    vert_line_handle = null;
+  }
+  document.getElementById("vertline_toggle").checked = on;
+}
+document.getElementById("vertline_toggle").addEventListener("change", (e) => set_vert_line(e.target.checked));
+if (requested_feature === "canvas_primitive") set_vert_line(true);
+window.__set_vert_line = set_vert_line; // test hook
+window.__vert_line_active = () => vert_line_handle !== null; // test hook
+// Test hook: the package-owned plugin overlay canvas (gpu pane, fallback pane, plugin, overlay).
+window.__plugin_canvas = () => container.querySelectorAll("canvas")[2]; // test hook
+
+// ---- drawing tools (engine-owned drawing objects) ----------------------------------------------
+// Toolbar over the package's drawing API: a tool button arms interactive creation on the chart
+// (clicks place anchors, moves preview, Path finishes on double-click/Enter, Escape cancels), "clear all"
+// empties the store. Selection, anchor/body dragging, and Delete/Backspace live in the engine
+// and gesture layer, not here.
+const drawing_tool_buttons = [...document.querySelectorAll("#drawings_group [data-tool]")];
+const active_chart_router = grid ?? chart;
+const active_chart = () => grid?.active_cell().chart ?? chart;
+
+// Header comparison controls add real symbols drawn like the chart's own series. Each one lives on
+// the main scale (switched to percentage so different price levels compare), its own pane-local
+// named scale on either side (ordinary full-pane autoscale), or its own pane.
+const comparison_configs = {
+  MOON: {
+    scale_id: "demo-comparison-moon",
+    seed: 871,
+    start_price: 58,
+    close_span: 1.8,
+    wick_span: 0.75,
+    up_color: "#ff9800",
+    down_color: "#ab47bc",
+  },
+  ORBIT: {
+    scale_id: "demo-comparison-orbit",
+    seed: 1499,
+    start_price: 184,
+    close_span: 3.6,
+    wick_span: 1.25,
+    up_color: "#00bfa5",
+    down_color: "#e91e63",
+  },
+};
+
+const COMPARISON_PLACEMENTS = {
+  same: "Main scale %",
+  left: "Left scale",
+  right: "Right scale",
+  pane: "Own pane",
+};
+const PERCENTAGE_MODE = 2;
+
+function comparison_entries(target = active_chart()) {
+  target.__demo_comparisons ??= new Map();
+  return target.__demo_comparisons;
+}
+
+// The primary series of a chart: the root chart's main series or a split cell's seeded series.
+function primary_series(target) {
+  return target === chart ? main : target.__seed_series ?? null;
+}
+
+// The radio-level presentation of a series (hollow candles and line + markers are presentations
+// of the candlestick and line kinds).
+function presented_series_kind(series) {
+  const kind = series.series_type();
+  const options = series.options();
+  if (kind === "candlestick" && options.up_color === "transparent" && options.down_color === "transparent") {
+    return "hollow_candlestick";
+  }
+  if (kind === "line" && options.point_markers) return "line_markers";
+  return kind;
+}
+
+// Engine kind and options that draw a comparison symbol like `presented` in its own colors.
+function comparison_presentation(config, presented) {
+  const up = config.up_color;
+  const down = config.down_color;
+  switch (presented) {
+    case "hollow_candlestick":
+      return ["candlestick", {
+        up_color: "transparent", down_color: "transparent", border_visible: true,
+        border_up_color: up, border_down_color: down, wick_up_color: up, wick_down_color: down,
+      }];
+    case "bar":
+      return ["bar", { up_color: up, down_color: down }];
+    case "line":
+    case "line_markers":
+      return ["line", { color: up, line_width: 2, point_markers: presented === "line_markers" }];
+    case "area":
+    case "histogram":
+      return [presented, { color: up }];
+    case "baseline":
+      return ["baseline", { top_line_color: up, bottom_line_color: down }];
+    default:
+      return ["candlestick", {
+        up_color: up, down_color: down,
+        border_up_color: up, border_down_color: down, wick_up_color: up, wick_down_color: down,
+      }];
+  }
+}
+
+function comparison_kind_for(target) {
+  const primary = primary_series(target);
+  return primary === null ? "candlestick" : presented_series_kind(primary);
+}
+
+// Re-draw every comparison on `target` like its primary series after a type change.
+function sync_comparison_kinds(target = active_chart()) {
+  const presented = comparison_kind_for(target);
+  for (const [symbol, entry] of comparison_entries(target)) {
+    const [kind, options] = comparison_presentation(comparison_configs[symbol], presented);
+    if (entry.series.series_type() !== kind) entry.series.set_type(kind);
+    entry.series.apply_options(options);
+  }
+}
+
+function show_comparison_scale(target, config, side) {
+  const scale_options = { visible: true, minimum_width: 0, scale_margins: { top: 0, bottom: 0 } };
+  const info = target.price_scales(0).find((scale) => scale.id === config.scale_id);
+  if (info === undefined) {
+    target.add_price_scale({ id: config.scale_id, side, ...scale_options }, 0);
+    return;
+  }
+  if (info.side !== side) {
+    const outermost = target.price_scales(0)
+      .filter((scale) => scale.side === side && !scale.built_in && scale.id !== config.scale_id).length;
+    target.move_price_scale(config.scale_id, side, outermost, 0);
+  }
+  target.price_scale(config.scale_id, 0).apply_options(scale_options);
+}
+
+// Empty named scales intentionally retain their configuration; hide them so a later placement can
+// reuse the stable scale identity without leaving an empty axis strip.
+function hide_comparison_scale(target, config) {
+  if (target.price_scales(0).some((scale) => scale.id === config.scale_id)) {
+    target.price_scale(config.scale_id, 0).apply_options({ visible: false });
+  }
+}
+
+// The main scale is in percentage mode exactly while a comparison shares it, and returns to the
+// mode it had before the first one joined.
+function sync_main_scale_mode(target) {
+  const primary = primary_series(target);
+  if (primary === null) return;
+  const scale = target.price_scale(primary.price_scale_id(), 0);
+  const sharing = [...comparison_entries(target).values()].some((entry) => entry.placement === "same");
+  if (sharing && target.__demo_comparison_restore_mode === undefined) {
+    target.__demo_comparison_restore_mode = scale.options().mode;
+    scale.apply_options({ mode: PERCENTAGE_MODE });
+  } else if (!sharing && target.__demo_comparison_restore_mode !== undefined) {
+    scale.apply_options({ mode: target.__demo_comparison_restore_mode });
+    target.__demo_comparison_restore_mode = undefined;
+  }
+}
+
+function place_comparison(target, symbol, placement) {
+  const entry = comparison_entries(target).get(symbol);
+  const config = comparison_configs[symbol];
+  const primary = primary_series(target);
+  if (entry === undefined || !(placement in COMPARISON_PLACEMENTS)) return false;
+  const main_scale = primary?.price_scale_id() ?? "right";
+  if (placement === "pane") {
+    if (entry.series.pane_index() === 0) {
+      // A pane-local named scale does not exist in the new pane; leave on the pane's built-in.
+      entry.series.move_to_price_scale(main_scale);
+      entry.series.move_to_pane(target.panes().length);
+    }
+    hide_comparison_scale(target, config);
+  } else {
+    if (entry.series.pane_index() !== 0) entry.series.move_to_pane(0);
+    if (placement === "same") {
+      entry.series.move_to_price_scale(main_scale);
+      hide_comparison_scale(target, config);
+    } else {
+      show_comparison_scale(target, config, placement);
+      entry.series.move_to_price_scale(config.scale_id);
+    }
+  }
+  entry.placement = placement;
+  sync_main_scale_mode(target);
+  sync_comparison_controls();
+  sync_legend_inset();
+  status.textContent = `${symbol} moved to ${COMPARISON_PLACEMENTS[placement].toLowerCase()}`;
+  return true;
+}
+
+function remove_comparison(target, symbol) {
+  const entries = comparison_entries(target);
+  const entry = entries.get(symbol);
+  if (entry === undefined) return;
+  target.remove_series(entry.series);
+  hide_comparison_scale(target, comparison_configs[symbol]);
+  entries.delete(symbol);
+  sync_main_scale_mode(target);
+  sync_comparison_controls();
+  sync_legend_inset();
+}
+
+function sync_comparison_controls() {
+  const target = active_chart();
+  const entries = comparison_entries(target);
+  document.getElementById("comparison_count").textContent = String(entries.size);
+  document.getElementById("comparison_clear").disabled = entries.size === 0;
+  const list = document.getElementById("comparison_list");
+  list.replaceChildren(...[...entries].map(([symbol, entry]) => {
+    const row = document.createElement("div");
+    row.className = "comparison-row";
+    row.setAttribute("role", "listitem");
+    row.dataset.symbol = symbol;
+    const swatch = document.createElement("span");
+    swatch.className = "comparison-swatch";
+    swatch.style.background = comparison_configs[symbol].up_color;
+    const name = document.createElement("span");
+    name.className = "comparison-name";
+    name.textContent = symbol;
+    const placement = document.createElement("select");
+    placement.setAttribute("aria-label", `${symbol} placement`);
+    placement.dataset.comparisonPlacement = symbol;
+    for (const [value, label] of Object.entries(COMPARISON_PLACEMENTS)) {
+      placement.add(new Option(label, value, false, value === entry.placement));
+    }
+    placement.addEventListener("change", () => place_comparison(target, symbol, placement.value));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${symbol}`);
+    remove.addEventListener("click", () => remove_comparison(target, symbol));
+    row.append(swatch, name, placement, remove);
+    return row;
+  }));
+  document.getElementById("comparison_hint").hidden = entries.size > 0;
+}
+
+function add_demo_comparison(symbol, target = active_chart(), placement = document.getElementById("comparison_placement").value) {
+  const config = comparison_configs[symbol];
+  if (config === undefined) return null;
+  const entries = comparison_entries(target);
+  if (entries.has(symbol)) {
+    status.textContent = `${symbol} is already on the active chart`;
+    return entries.get(symbol).series;
+  }
+  const [kind, options] = comparison_presentation(config, comparison_kind_for(target));
+  const series = target.add_series(kind, { ...options, title: symbol });
+  series.set_data(generate_data(data.length, {
+    seed: config.seed,
+    start_price: config.start_price,
+    close_span: config.close_span,
+    wick_span: config.wick_span,
+    end_time: data_end_time(),
+  }));
+  entries.set(symbol, { series, placement: "same" });
+  place_comparison(target, symbol, placement in COMPARISON_PLACEMENTS ? placement : "same");
+  target.time_scale().fit_content();
+  status.textContent = `${symbol} added on the ${COMPARISON_PLACEMENTS[entries.get(symbol).placement].toLowerCase()}`;
+  return series;
+}
+
+function clear_demo_comparisons(target = active_chart()) {
+  for (const symbol of [...comparison_entries(target).keys()]) remove_comparison(target, symbol);
+  sync_comparison_controls();
+  status.textContent = "Comparison symbols cleared";
+}
+
+document.getElementById("comparison_add").addEventListener("click", () => {
+  add_demo_comparison(document.getElementById("comparison_symbol").value);
+});
+document.getElementById("comparison_clear").addEventListener("click", () => clear_demo_comparisons());
+window.__add_demo_comparison = add_demo_comparison;
+window.__clear_demo_comparisons = clear_demo_comparisons;
+window.__place_demo_comparison = (symbol, placement, target = active_chart()) => place_comparison(target, symbol, placement);
+
+function sync_drawing_tool_buttons(tool) {
+  for (const button of drawing_tool_buttons) {
+    const active = button.dataset.tool === tool;
+    button.style.background = active ? "var(--primary)" : "";
+    button.style.color = active ? "var(--text-inverse)" : "";
+  }
+}
+// The customization inputs template newly created drawings AND apply live to the selected one
+// (the public reference's floating settings, toolbar form).
+// An unset label color follows the engine default. The color input still displays the
+// resolved color, but it is serialized only after the user explicitly changes that control.
+let drawing_text_color_explicit = false;
+// Color, width, and stroke style template new drawings only after the user changes them, so each
+// tool keeps its engine catalog default (`--primary` #2563eb, 1 px lines, the wide highlighter,
+// dashed Fibonacci tools) until then.
+let drawing_color_explicit = false;
+let drawing_width_explicit = false;
+let drawing_style_explicit = false;
+// Rectangle middle-line options template only after the user touches them; its color keeps
+// following the border color until the color input itself changes.
+let drawing_middle_line_explicit = false;
+let drawing_middle_line_color_explicit = false;
+function drawing_options_from_inputs(kind = null) {
+  const options = {
+    position_account_size: Number(document.getElementById("position_account_size").value),
+    position_risk_percent: Number(document.getElementById("position_risk_percent").value),
+    text_size: Number(document.getElementById("drawing_text_size").value),
+    text_weight: Number(document.getElementById("drawing_weight").value),
+    text_italic: document.getElementById("drawing_italic").checked,
+    text_h_align: document.getElementById("drawing_text_h_align").value,
+    text_v_align: document.getElementById("drawing_text_v_align").value,
+  };
+  if (drawing_color_explicit) {
+    options.color = document.getElementById("drawing_color").value;
+  }
+  if (drawing_text_color_explicit) {
+    options.text_color = document.getElementById("drawing_text_color").value;
+  }
+  if (drawing_width_explicit) {
+    options.width = Number(document.getElementById("drawing_width").value);
+  }
+  if (drawing_style_explicit) {
+    options.style = document.getElementById("drawing_style").value;
+  }
+  if (drawing_middle_line_explicit) {
+    options.middle_line_visible = document.getElementById("drawing_middle_line").checked;
+    options.middle_line_style = document.getElementById("drawing_middle_line_style").value;
+    options.middle_line_width = Number(document.getElementById("drawing_middle_line_width").value);
+  }
+  if (drawing_middle_line_color_explicit) {
+    options.middle_line_color = document.getElementById("drawing_middle_line_color").value;
+  }
+  if (kind === "text") options.text = document.getElementById("drawing_text").value;
+  return options;
+}
+const profile_tools = new Set(["fixed_range_volume_profile", "anchored_volume_profile", "anchored_vwap"]);
+function arm_drawing_tool(kind) {
+  const tool = active_chart_router.active_drawing_tool() === kind ? null : kind;
+  if (tool === "rectangle") {
+    // A selected drawing's label override belongs to that drawing alone.
+    drawing_text_color_explicit = false;
+    document.getElementById("drawing_text_color").value = document.getElementById("drawing_color").value;
+  }
+  if (profile_tools.has(tool) && active_chart() === chart) ensure_profile_volume();
+  active_chart_router.set_drawing_tool(tool, drawing_options_from_inputs(tool));
+}
+for (const button of drawing_tool_buttons) {
+  button.addEventListener("click", () => arm_drawing_tool(button.dataset.tool));
+}
+// Icon picker: the chart's built-in solid icons. Their SVG comes from the engine, so the picker
+// shows exactly what the chart paints. Picking one arms an icon stamp carrying that name.
+const icon_picker_buttons = [];
+let picked_icon_name = null;
+function sync_icon_picker(tool) {
+  if (tool !== "icon_stamp") picked_icon_name = null;
+  for (const button of icon_picker_buttons) {
+    button.setAttribute("aria-pressed", String(button.dataset.iconName === picked_icon_name));
+  }
+}
+function add_icon_picker_button(container, name, label, svg) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.iconName = name;
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-pressed", "false");
+  button.innerHTML = svg;
+  button.addEventListener("click", () => {
+    const disarm = picked_icon_name === name && active_chart_router.active_drawing_tool() === "icon_stamp";
+    picked_icon_name = disarm ? null : name;
+    active_chart_router.set_drawing_tool(disarm ? null : "icon_stamp", {
+      ...drawing_options_from_inputs("icon_stamp"),
+      icon_name: name,
+      icon_size: 32,
+    });
+    sync_icon_picker(disarm ? null : "icon_stamp");
+  });
+  icon_picker_buttons.push(button);
+  container.append(button);
+}
+for (const icon of chart.builtin_drawing_icons()) {
+  add_icon_picker_button(document.getElementById("icon_picker"), icon.name, icon.name.replaceAll("-", " "), icon.svg);
+}
+active_chart_router.set_drawing_tool_listener((tool) => {
+  sync_drawing_tool_buttons(tool);
+  sync_icon_picker(tool);
+});
+// The toolbar follows the common selection-settings model: clicking a drawing loads
+// its style into the inputs, so a later change applies on top of the drawing's current style
+// instead of resetting the rest. (#rrggbb needed for the color inputs; other CSS forms skip.)
+function css_to_hex(css) {
+  if (!css) return null;
+  if (css[0] === "#") return css.length <= 7 ? css : css.slice(0, 7);
+  const m = css.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  if (!m) return null;
+  return "#" + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+}
+// Settings dialog generated from the engine's per-kind property schema, so every tool gets its
+// own inputs and style options without demo code per tool.
+const drawing_settings = document.getElementById("drawing_settings");
+const drawing_settings_fields = document.getElementById("drawing_settings_fields");
+const drawing_settings_types = new Set(["boolean", "number", "integer", "color", "enum"]);
+const drawing_settings_groups = [["inputs", "Inputs"], ["style", "Style"], ["text", "Text"]];
+let drawing_settings_target = null;
+function close_drawing_settings() {
+  drawing_settings.hidden = true;
+  drawing_settings_target = null;
+}
+function open_drawing_settings() {
+  const selected = active_chart().selected_drawing();
+  if (selected === null) {
+    status.textContent = "Select a drawing first";
+    close_drawing_settings();
+    return;
+  }
+  drawing_settings_target = selected;
+  render_drawing_settings();
+}
+function render_drawing_settings() {
+  const drawing = drawing_settings_target;
+  drawing_settings_fields.replaceChildren();
+  if (drawing === null) return;
+  let schema;
+  let options;
+  try {
+    schema = active_chart().drawing_property_schema(drawing);
+    options = drawing.options();
+    const painted = active_chart().drawing_painted_colors(drawing);
+    for (const [name, color] of Object.entries(painted)) options[name] ||= color;
+  } catch {
+    close_drawing_settings();
+    return;
+  }
+  document.getElementById("drawing_settings_title").textContent = drawing.kind().replaceAll("_", " ");
+  for (const [group, title] of drawing_settings_groups) {
+    const properties = schema.properties.filter((p) => p.group === group && drawing_settings_types.has(p.property_type));
+    if (properties.length === 0) continue;
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    drawing_settings_fields.append(heading);
+    for (const property of properties) drawing_settings_fields.append(drawing_setting_field(drawing, property, options[property.name] ?? property.default));
+  }
+  drawing_settings.hidden = false;
+}
+function drawing_setting_field(drawing, property, value) {
+  const label = document.createElement("label");
+  label.append(property.label || property.name);
+  let input;
+  if (property.property_type === "enum") {
+    input = document.createElement("select");
+    for (const choice of property.enum_values) input.add(new Option(choice.replaceAll("_", " "), choice));
+    input.value = value;
+  } else {
+    input = document.createElement("input");
+    if (property.property_type === "boolean") {
+      input.type = "checkbox";
+      input.checked = Boolean(value);
+    } else if (property.property_type === "color") {
+      input.type = "color";
+      input.value = css_to_hex(value) ?? "#000000";
+    } else {
+      input.type = "number";
+      input.step = property.property_type === "integer" ? "1" : "any";
+      if (property.min !== undefined) input.min = String(property.min);
+      if (property.max !== undefined) input.max = String(property.max);
+      input.value = String(value);
+    }
+  }
+  input.dataset.property = property.name;
+  input.addEventListener("change", () => {
+    const next = input.type === "checkbox" ? input.checked
+      : input.type === "number" ? Number(input.value)
+      : input.value;
+    try {
+      drawing.apply_options({ [property.name]: next });
+      status.textContent = `${property.label || property.name} updated`;
+    } catch {
+      status.textContent = `${property.label || property.name}: value rejected`;
+    }
+    sync_drawing_inputs_from_selection();
+  });
+  label.append(input);
+  return label;
+}
+document.getElementById("drawing_settings_close").addEventListener("click", close_drawing_settings);
+document.getElementById("open_drawing_settings").addEventListener("click", open_drawing_settings);
+chart.subscribe_dbl_click(() => {
+  // A double-click that opened inline text editing keeps focus in the editor; leave it alone.
+  setTimeout(() => {
+    if (document.activeElement?.matches?.("input, textarea, [contenteditable='true']")) return;
+    if (active_chart().selected_drawing() !== null) open_drawing_settings();
+  }, 0);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !drawing_settings.hidden) close_drawing_settings();
+});
+function sync_drawing_settings_with_selection() {
+  if (drawing_settings_target === null) return;
+  const selected = active_chart().selected_drawing();
+  if (selected === null || selected.id !== drawing_settings_target.id) close_drawing_settings();
+  else render_drawing_settings();
+}
+function sync_drawing_inputs_from_selection() {
+  sync_drawing_settings_with_selection();
+  const selected = active_chart().selected_drawing();
+  const position_order_button = document.getElementById("place_position_order");
+  const position_selected = selected !== null && ["long_position", "short_position"].includes(selected.kind());
+  position_order_button.disabled = !position_selected;
+  position_order_button.textContent = position_selected
+    ? `place ${selected.kind() === "long_position" ? "long" : "short"} order`
+    : "place order";
+  if (selected === null) return;
+  const o = selected.options();
+  const set = (id, value) => { if (value !== null && value !== undefined) document.getElementById(id).value = value; };
+  set("position_account_size", o.position_account_size);
+  set("position_risk_percent", o.position_risk_percent);
+  set("drawing_color", css_to_hex(o.color));
+  set("drawing_style", o.style);
+  document.getElementById("drawing_width").value = String(o.width);
+  document.getElementById("drawing_width_val").textContent = String(o.width);
+  if (selected.kind() === "text") set("drawing_text", o.text);
+  const explicit_text_color = css_to_hex(o.text_color);
+  drawing_text_color_explicit = explicit_text_color !== null;
+  const inherited_text_color = css_to_hex(active_chart().drawing_painted_colors(selected).text_color)
+    ?? css_to_hex(active_chart().options().layout.textColor);
+  set("drawing_text_color", explicit_text_color ?? inherited_text_color);
+  set("drawing_text_size", String(o.text_size ?? 14));
+  set("drawing_weight", String(o.text_weight ?? 400));
+  document.getElementById("drawing_italic").checked = o.text_italic;
+  set("drawing_text_h_align", o.text_h_align);
+  set("drawing_text_v_align", o.text_v_align);
+  if (selected.kind() === "rectangle") {
+    document.getElementById("drawing_middle_line").checked = o.middle_line_visible;
+    set("drawing_middle_line_style", o.middle_line_style);
+    set("drawing_middle_line_width", String(o.middle_line_width));
+    drawing_middle_line_color_explicit = o.middle_line_color !== "";
+    set("drawing_middle_line_color", css_to_hex(o.middle_line_color) ?? css_to_hex(o.color));
+  }
+}
+document.getElementById("chart_container").addEventListener("pointerup", () => setTimeout(sync_drawing_inputs_from_selection, 0));
+for (const id of ["position_account_size", "position_risk_percent", "drawing_color", "drawing_style", "drawing_width", "drawing_middle_line", "drawing_middle_line_color", "drawing_middle_line_style", "drawing_middle_line_width", "drawing_text_color", "drawing_text_size", "drawing_weight", "drawing_italic", "drawing_text_h_align", "drawing_text_v_align"]) {
+  document.getElementById(id).addEventListener("change", () => {
+    if (id === "drawing_color") drawing_color_explicit = true;
+    if (id.startsWith("drawing_middle_line")) drawing_middle_line_explicit = true;
+    if (id === "drawing_middle_line_color") drawing_middle_line_color_explicit = true;
+    if (id === "drawing_color" && !drawing_middle_line_color_explicit) {
+      document.getElementById("drawing_middle_line_color").value = document.getElementById("drawing_color").value;
+    }
+    if (id === "drawing_text_color") drawing_text_color_explicit = true;
+    if (id === "drawing_width") drawing_width_explicit = true;
+    if (id === "drawing_style") drawing_style_explicit = true;
+    if (id === "drawing_color" && !drawing_text_color_explicit) {
+      document.getElementById("drawing_text_color").value = document.getElementById("drawing_color").value;
+    }
+    const tool = active_chart_router.active_drawing_tool();
+    const options = drawing_options_from_inputs(tool);
+    // Re-template the armed tool (the next drawing picks the new settings up).
+    if (tool !== null) active_chart_router.set_drawing_tool(tool, options);
+    // Apply live to the selected drawing, if any — but NEVER write an empty template label
+    // over a drawing's real text (an empty `text` would wipe it back to the placeholder).
+    const selected = active_chart().selected_drawing();
+    if (selected !== null) {
+      const { text: _template_text, ...style } = options;
+      // Never bake a displayed inherited color (or a rounded alpha) into the label.
+      if (id !== "drawing_text_color") delete style.text_color;
+      selected.apply_options(style);
+      if (id === "drawing_color" && !drawing_text_color_explicit) sync_drawing_inputs_from_selection();
+    }
+  });
+}
+document.getElementById("drawing_width").addEventListener("input", (e) => {
+  document.getElementById("drawing_width_val").textContent = e.target.value;
+});
+document.getElementById("place_position_order").addEventListener("click", () => {
+  const selected = active_chart().selected_drawing();
+  if (selected === null || !["long_position", "short_position"].includes(selected.kind())) {
+    status.textContent = "Select a Long Position or Short Position drawing first";
+    sync_drawing_inputs_from_selection();
+    return;
+  }
+  const quantity = Number(document.getElementById("position_order_quantity").value);
+  try {
+    active_chart().trading().place_bracket_order(selected.id, quantity);
+    status.textContent = `${selected.kind() === "long_position" ? "Long" : "Short"} bracket requested · qty ${quantity}`;
+  } catch (error) {
+    status.textContent = error instanceof Error ? error.message : String(error);
+  }
+});
+document.getElementById("clear_drawings").addEventListener("click", () => {
+  active_chart().clear_drawings();
+  sync_drawing_inputs_from_selection();
+});
+document.getElementById("undo_drawing_btn").addEventListener("click", () => active_chart_router.undo_drawing());
+document.getElementById("redo_drawing_btn").addEventListener("click", () => active_chart_router.redo_drawing());
+sync_drawing_tool_buttons(null);
+
+status.textContent = `1000 bars · ${chart.backend()} · dpr ${(window.devicePixelRatio || 1).toFixed(3)}`;
+
+// Browser-matrix instrumentation, present only when explicitly requested. It drives the package's
+// hidden WASM fault hook and then uses the normal public render/backend surface for verification;
+// no chart model or rendering logic lives in this demo.
+if (runtime_test === "deviceLoss" || runtime_test === "1") {
+  const loss_button = document.createElement("button");
+  loss_button.id = "simulate_device_loss";
+  loss_button.textContent = "simulate WebGPU loss";
+  loss_button.addEventListener("click", () => {
+    chart.wasm.simulate_device_loss_for_test();
+    // The package's backend-loss event schedules recovery first; this later microtask only reports
+    // the result. The demo does not manually repaint or rebuild the chart.
+    queueMicrotask(() => {
+      status.textContent = `1000 bars · ${chart.backend()} · recovered`;
+      loss_button.disabled = true;
+    });
+  });
+  status.before(loss_button);
+}
+if (runtime_test === "screenshot") {
+  const snapshot = chart.take_screenshot();
+  snapshot.id = "chart_screenshot";
+  snapshot.style.width = "100%";
+  snapshot.style.height = "100%";
+  snapshot.style.display = "block";
+  chart.remove();
+  container.appendChild(snapshot);
+  status.textContent = `1000 bars · screenshot · ${snapshot.width}×${snapshot.height}`;
+}
+
+// ---- styling controls ----------------------------------------------------------------------
+// Show only the style group(s) relevant to the current series kind.
+function sync_style_visibility(kind) {
+  if (kind === "hollow_candlestick") kind = "candlestick";
+  document.getElementById("candle_style").hidden = !(kind === "candlestick" || kind === "bar");
+  document.getElementById("line_style").hidden = !(kind === "line" || kind === "area" || kind === "baseline");
+  document.getElementById("line_color_label").hidden = kind === "area";
+  document.getElementById("area_style").hidden = kind !== "area";
+  document.getElementById("footprint_style").hidden = kind !== "footprint";
+}
+document.getElementById("footprint_cell_mode").addEventListener("change", (e) => {
+  window.__demo_catalogs.series.set_footprint_style({ cell_mode: e.target.value });
+});
+document.getElementById("footprint_stats").addEventListener("change", (e) => {
+  window.__demo_catalogs.series.set_footprint_style({ show_bar_summary: e.target.checked });
+});
+const footprint_style_controls = [
+  ["footprint_show_poc", "show_poc", (input) => input.checked],
+  ["footprint_show_imbalances", "show_imbalances", (input) => input.checked],
+  ["footprint_show_range_strip", "show_range_strip", (input) => input.checked],
+  ["footprint_histogram_opacity", "histogram_opacity", (input) => Number(input.value)],
+  ["footprint_imbalance_opacity", "imbalance_opacity", (input) => Number(input.value)],
+  ["footprint_text_weight", "text_weight", (input) => Number(input.value)],
+  ["footprint_strong_text_weight", "strong_text_weight", (input) => Number(input.value)],
+  ["footprint_font_family", "font_family", (input) => input.value || null],
+  ["footprint_poc_width", "poc_width", (input) => Number(input.value)],
+  ["footprint_cell_color", "cell_color", (input) => input.value],
+  ["footprint_range_up_color", "range_up_color", (input) => input.value],
+  ["footprint_range_down_color", "range_down_color", (input) => input.value],
+  ["footprint_summary_text_color", "summary_text_color", (input) => input.value],
+  ["footprint_unclassified_color", "unclassified_color", (input) => input.value],
+];
+for (const [id, key, read] of footprint_style_controls) {
+  const input = document.getElementById(id);
+  input.addEventListener(input.type === "checkbox" || input.tagName === "SELECT" ? "change" : "input", () => {
+    const label = document.getElementById(`${id}_val`);
+    if (label !== null) label.textContent = input.value;
+    window.__demo_catalogs.series.set_footprint_style({ [key]: read(input) });
+  });
+}
+document.getElementById("footprint_colors_reset").addEventListener("click", () => {
+  window.__demo_catalogs.series.set_footprint_style({
+    cell_color: null,
+    range_up_color: null,
+    range_down_color: null,
+    summary_text_color: null,
+    unclassified_color: null,
+  });
+});
+
+// Wick/border pickers pin an explicit color only once touched; until then the engine's
+// reference parity fallback keeps each wick/border following its direction's body color, so the
+// body pickers alone recolor the whole candle.
+const candle_part_touched = { wick_up: false, wick_down: false, border_up: false, border_down: false };
+
+// ---- hollow candles ---------------------------------------------------------------------------
+// A conventional hollow candle needs no dedicated series: the body is just a separate channel from the
+// border frame, so a transparent body leaves the outline and wick behind. Ours works the same way.
+// The catch is the follow-or-pin default above — an unpinned wick/border tracks its direction's BODY
+// color, so a transparent body would take the whole candle with it. A hollow direction therefore
+// pins its border and wick to that direction's picker, which becomes the outline color.
+let candle_body_mode = "solid";
+const hollow_up = () => candle_body_mode === "hollow";
+const hollow_down = () => candle_body_mode === "hollow";
+// Parts pinned by hollow mode rather than by the user, so going solid again can hand them back to
+// the follow-the-body default instead of stranding them on a pinned color.
+const hollow_pinned = { up: false, down: false };
+
+// Body/border/wick options for the current mode and picker values. Both directions are always sent
+// together: the body pair is one engine call, and naming only one would clear the other.
+function candle_body_options() {
+  const up = document.getElementById("up_color").value;
+  const down = document.getElementById("down_color").value;
+  const options = {
+    up_color: hollow_up() ? "transparent" : up,
+    down_color: hollow_down() ? "transparent" : down,
+  };
+  for (const [dir, is_hollow, color] of [["up", hollow_up(), up], ["down", hollow_down(), down]]) {
+    if (is_hollow) {
+      options[`border_${dir}_color`] = color;
+      options[`wick_${dir}_color`] = color;
+      hollow_pinned[dir] = true;
+    } else if (hollow_pinned[dir]) {
+      // Release the pins this mode installed, unless the user has since picked their own.
+      if (!candle_part_touched[`border_${dir}`]) options[`border_${dir}_color`] = "";
+      if (!candle_part_touched[`wick_${dir}`]) options[`wick_${dir}_color`] = "";
+      hollow_pinned[dir] = false;
+    }
+  }
+  // The outline IS the candle when the body is gone.
+  if (hollow_up() || hollow_down()) {
+    options.border_visible = true;
+    document.getElementById("border_visible").checked = true;
+  }
+  return options;
+}
+
+// Re-apply the current control values to the active cell's series (used after a type change).
+function apply_main_style() {
+  const kind = active_series().series_type();
+  const options = {
+    ...candle_body_options(),
+    wick_visible: document.getElementById("wick_visible").checked,
+    border_visible: document.getElementById("border_visible").checked,
+    heikin_ashi: document.getElementById("heikin_ashi_toggle").checked,
+    color: kind === "area" ? document.getElementById("area_top").value : document.getElementById("line_color").value,
+    line_width: Number(document.getElementById("line_width").value),
+    // No explicit area fill: the engine derives it from the series color at the canonical fill
+    // strength shared by area, baseline, and brushable area.
+    point_markers: document.getElementById("point_markers_toggle").checked,
+  };
+  // The engine turns the pulse on for line and area by default; the toggle only carries a
+  // user's opt-out for those kinds and never forces the pulse onto other kinds.
+  if (kind === "line" || kind === "area") {
+    options.last_price_animation = document.getElementById("last_price_pulse_toggle").checked;
+  }
+  if (candle_part_touched.wick_up && !hollow_up()) options.wick_up_color = document.getElementById("wick_up_color").value;
+  if (candle_part_touched.wick_down && !hollow_down()) options.wick_down_color = document.getElementById("wick_down_color").value;
+  if (candle_part_touched.border_up && !hollow_up()) options.border_up_color = document.getElementById("border_up_color").value;
+  if (candle_part_touched.border_down && !hollow_down()) options.border_down_color = document.getElementById("border_down_color").value;
+  active_series().apply_options(options);
+}
+
+// The toolbar's series controls (type + style) act on the ACTIVE grid cell's primary series —
+// the root chart's `main` or a split cell's seeded series — never always the primary chart.
+function active_series() {
+  return (grid?.active_cell().chart.__seed_series ?? main);
+}
+
+// The shared engine deliberately refuses to guess which price scale an empty-pane vertical drag
+// should move when several series/scales coexist. The demo does know which series it is presenting,
+// so while that series' scale is manual it supplies that target for the duration of the press. This
+// keeps demo panning natural after an axis drag unlocks the scale without weakening the package's
+// multi-scale arbitration or leaving selection anchors behind.
+let transient_price_pan_selection = null;
+container.addEventListener("pointerdown", () => {
+  const target = active_chart();
+  const series = target === chart
+    ? window.__demo_catalogs?.series.interaction_series?.() ?? main
+    : target.__seed_series ?? null;
+  if (series === null || target.price_scale(series.price_scale_id()).options().auto_scale !== false) return;
+  const had_selection = JSON.parse(target.wasm.selection_anchor_identities_json()).length > 0;
+  if (had_selection) return;
+  target.wasm.set_selected_series(series.id);
+  transient_price_pan_selection = target;
+}, true);
+const clear_transient_price_pan_selection = () => {
+  if (transient_price_pan_selection === null) return;
+  transient_price_pan_selection.wasm.set_selected_series(undefined);
+  transient_price_pan_selection.render();
+  transient_price_pan_selection = null;
+};
+container.addEventListener("pointerup", clear_transient_price_pan_selection);
+container.addEventListener("pointercancel", clear_transient_price_pan_selection);
+
+// Reflect the active chart in the toolbar: its series type selects the matching radio and
+// shows that type's style groups (called whenever the active cell changes).
+function sync_active_toolbar() {
+  const catalog_series = active_chart() === chart ? window.__demo_catalogs?.series : null;
+  const advanced_active = catalog_series?.active_id?.() !== null && catalog_series?.active_id?.() !== undefined;
+  const current = advanced_active ? catalog_series.interaction_series() : active_series();
+  const kind = current.series_type();
+  const options = current.options();
+  const presented_kind = advanced_active ? null : presented_series_kind(current);
+  document.getElementById("point_markers_toggle").checked = options.point_markers === true;
+  document.getElementById("heikin_ashi_toggle").checked = options.heikin_ashi === true;
+  document.getElementById("last_price_pulse_toggle").checked = options.last_price_animation === true;
+  const radio = presented_kind === null ? null : document.querySelector(`input[name="series"][value="${presented_kind}"]`);
+  for (const peer of document.querySelectorAll('input[name="series"]')) peer.checked = peer === radio;
+  document.getElementById("price_line_toggle").checked = options.price_line_visible ?? true;
+  document.getElementById("price_line_extent").value = options.price_line_extent ?? "partial";
+  document.getElementById("price_line_style").value = String(options.price_line_style ?? 1);
+  document.getElementById("last_value_toggle").checked = options.last_value_visible ?? true;
+  document.getElementById("title_chip_toggle").checked = options.title_visible ?? true;
+  document.getElementById("series_title").value = options.title ?? "";
+  document.getElementById("countdown_toggle").checked = options.countdown_visible ?? true;
+  sync_style_visibility(kind);
+  sync_comparison_controls();
+}
+
+// Grid controls drive both families (vert + horz) at once; the engine stores them separately,
+// so a package consumer can style each family independently. Style set: 0 solid, 1 dotted
+// (renders sparse), 2 dashed (renders large) — the reference's normal dot/dash patterns are
+// intentionally absent.
+function apply_grid_style() {
+  const color = document.getElementById("grid_color").value;
+  const style = Number(document.getElementById("grid_style").value);
+  const visible = document.getElementById("grid_toggle").checked;
+  chart.apply_options({ grid: { vertLines: { color, style, visible }, horzLines: { color, style, visible } } });
+}
+document.getElementById("grid_toggle").addEventListener("change", apply_grid_style);
+document.getElementById("grid_color").addEventListener("input", apply_grid_style);
+document.getElementById("grid_style").addEventListener("change", apply_grid_style);
+
+// Built-in last-price line + last-value label toggles (active cell's series).
+document.getElementById("price_line_toggle").addEventListener("change", (e) => active_series().apply_options({ price_line_visible: e.target.checked }));
+document.getElementById("price_line_extent").addEventListener("change", (e) => active_series().apply_options({ price_line_extent: e.target.value }));
+document.getElementById("price_line_style").addEventListener("change", (e) => active_series().apply_options({ price_line_style: Number(e.target.value) }));
+document.getElementById("reset_view_btn").addEventListener("click", () => active_chart_router.reset_view());
+document.getElementById("last_value_toggle").addEventListener("change", (e) => active_series().apply_options({ last_value_visible: e.target.checked }));
+// industry-standard last-value cluster: title chip (darker shade, left of the price) and a
+// candle-close countdown row below. Typing a title or toggling either control applies the trio;
+// nothing is applied on load so the fidelity fixtures stay untouched.
+function apply_series_chrome() {
+  active_series().apply_options({
+    title: document.getElementById("series_title").value,
+    title_visible: document.getElementById("title_chip_toggle").checked,
+    countdown_visible: document.getElementById("countdown_toggle").checked,
+  });
+}
+document.getElementById("title_chip_toggle").addEventListener("change", apply_series_chrome);
+document.getElementById("series_title").addEventListener("input", apply_series_chrome);
+document.getElementById("countdown_toggle").addEventListener("change", apply_series_chrome);
+
+// industry-standard bid/ask (engine default off): enabling streams synthetic quotes around the
+// last price (a small random-walk mid with a fixed spread) so the Bid/Ask chips and lines move.
+let bid_ask_timer = null;
+let bid_ask_mid = null;
+let live_quote_shown = null;
+function push_bid_ask_quote() {
+  // While the live feed runs, the root chart's quotes come from its simulated book every frame.
+  if (live_market?.running() && active_series() === main) return;
+  const last = active_series().last_value_data(true);
+  const base = last?.value ?? last?.close ?? bid_ask_mid ?? 100;
+  if (bid_ask_mid === null) bid_ask_mid = base;
+  bid_ask_mid += bid_ask_mid * (Math.random() - 0.5) * 0.001; // ±0.05% walk
+  const spread = Math.max(bid_ask_mid * 0.0004, 0.01); // 4 bps
+  active_series().set_bid_ask(bid_ask_mid - spread / 2, bid_ask_mid + spread / 2);
+}
+document.getElementById("bid_ask_toggle").addEventListener("change", (e) => {
+  live_quote_shown = null;
+  if (e.target.checked) {
+    active_series().apply_options({ bid_ask_visible: true });
+    show_live_quote(live_market?.quote() ?? null);
+    push_bid_ask_quote();
+    bid_ask_timer = setInterval(push_bid_ask_quote, 600);
+  } else {
+    clearInterval(bid_ask_timer);
+    bid_ask_timer = null;
+    bid_ask_mid = null;
+    active_series().apply_options({ bid_ask_visible: false });
+  }
+});
+
+const apply_candle_body = () => active_series().apply_options(candle_body_options());
+document.getElementById("up_color").addEventListener("input", apply_candle_body);
+document.getElementById("down_color").addEventListener("input", apply_candle_body);
+document.getElementById("wick_up_color").addEventListener("input", (e) => { candle_part_touched.wick_up = true; active_series().apply_options({ wick_up_color: e.target.value }); });
+document.getElementById("wick_down_color").addEventListener("input", (e) => { candle_part_touched.wick_down = true; active_series().apply_options({ wick_down_color: e.target.value }); });
+document.getElementById("border_up_color").addEventListener("input", (e) => { candle_part_touched.border_up = true; active_series().apply_options({ border_up_color: e.target.value }); });
+document.getElementById("border_down_color").addEventListener("input", (e) => { candle_part_touched.border_down = true; active_series().apply_options({ border_down_color: e.target.value }); });
+document.getElementById("wick_visible").addEventListener("change", (e) => active_series().apply_options({ wick_visible: e.target.checked }));
+document.getElementById("heikin_ashi_toggle").addEventListener("change", (e) => active_series().apply_options({ heikin_ashi: e.target.checked }));
+document.getElementById("border_visible").addEventListener("change", (e) => active_series().apply_options({ border_visible: e.target.checked }));
+// Unpin every part override ("" = clear back to follow-body) and re-sync pickers to the body
+// colors the parts now follow.
+document.getElementById("candle_parts_reset").addEventListener("click", () => {
+  candle_part_touched.wick_up = candle_part_touched.wick_down = candle_part_touched.border_up = candle_part_touched.border_down = false;
+  // Hollow mode owns the border/wick pins, so clearing them means returning to solid bodies.
+  candle_body_mode = "solid";
+  hollow_pinned.up = hollow_pinned.down = false;
+  if (active_series().series_type() === "candlestick") {
+    const solid_candles = document.querySelector('input[name="series"][value="candlestick"]');
+    solid_candles.checked = true;
+    if (active_chart() === chart) window.__demo_catalogs?.series.select_base("candlestick");
+  }
+  active_series().apply_options({
+    ...candle_body_options(),
+    wick_up_color: "", wick_down_color: "", border_up_color: "", border_down_color: "",
+  });
+  const up = document.getElementById("up_color").value;
+  const down = document.getElementById("down_color").value;
+  document.getElementById("wick_up_color").value = up;
+  document.getElementById("border_up_color").value = up;
+  document.getElementById("wick_down_color").value = down;
+  document.getElementById("border_down_color").value = down;
+});
+document.getElementById("line_color").addEventListener("input", () => active_series().apply_options({ color: document.getElementById("line_color").value }));
+document.getElementById("line_width").addEventListener("input", (e) => {
+  document.getElementById("line_width_val").textContent = e.target.value;
+  active_series().apply_options({ line_width: Number(e.target.value) });
+});
+document.getElementById("point_markers_toggle").addEventListener("change", (e) => {
+  const series = active_series();
+  series.apply_options({ point_markers: e.target.checked });
+  // Keep the Series radio in step: a line with markers is presented as "line + markers".
+  if (series.series_type() === "line") {
+    const value = e.target.checked ? "line_markers" : "line";
+    for (const radio of document.querySelectorAll('input[name="series"]')) radio.checked = radio.value === value;
+  }
+});
+document.getElementById("last_price_pulse_toggle").addEventListener("change", (e) => {
+  active_series().apply_options({ last_price_animation: e.target.checked });
+});
+document.getElementById("area_top").addEventListener("input", (e) => {
+  active_series().apply_options({ color: e.target.value });
+});
+
+document.getElementById("vol_toggle").addEventListener("change", (e) => {
+  if (e.target.checked && vol_series === null) {
+    // Reference-informed volume presentation: overlay on the price pane's bottom band, green/red by bar direction,
+    // with the title chip + volume-formatted last value (581.54K) on the axis — no countdown.
+    vol_series = chart.add_series("histogram", {
+      overlay: true,
+      scale_margins: { top: 0.82, bottom: 0 },
+      histogram_updown: true,
+      price_line_visible: false,
+      title: "Volume",
+      title_visible: true,
+      price_format: { type: "volume" },
+      countdown_visible: false,
+    });
+    vol_series.set_data(current_volume_data());
+    register_profile_volume();
+  } else if (!e.target.checked && vol_series !== null) {
+    // Exercises the real remove_series API (tombstones the engine slot, not just clears data).
+    chart.remove_series(vol_series);
+    vol_series = null;
+    register_profile_volume();
+  }
+});
+
+// Every catalog entry invokes the package's built-in indicator API, organized by terminal category.
+const indicator_categories = [
+  {
+    name: "Moving Averages",
+    items: [
+      ["sma", "SMA · Simple moving average (20)", false, () => chart.add_sma(main, 20)],
+      ["ema", "EMA · Exponential moving average (20)", false, () => chart.add_ema(main, 20)],
+      ["mtf_ema_4h", "MTF EMA · 4H non-repainting stepped (20)", false, () => chart.add_mtf_indicator(main, 14400, "ema", 20)],
+    ],
+  },
+  {
+    name: "Volume",
+    items: [
+      ["volume", "Volume · Separate-pane histogram + EMA (20)", true, (volume) => chart.add_volume(main, 20, volume)],
+      ["volume_profile", "Volume Profile · Visible range / POC / 70%", true, (volume) => chart.add_volume_profile(main, volume)],
+    ],
+  },
+];
+const indicator_catalog = document.getElementById("indicator_catalog");
+const indicator_handles = new Map();
+// Hidden volume copies feeding volume-dependent indicators; Live mode streams into them too.
+const indicator_volumes = new Set();
+window.__demo_indicators = indicator_handles;
+for (const category of indicator_categories) {
+  const section = document.createElement("div");
+  section.className = "indicator-category";
+  section.dataset.category = category.name.toLowerCase();
+  const heading = document.createElement("h3");
+  heading.textContent = category.name;
+  section.append(heading);
+  for (const [id, title, needs_volume, create] of category.items) {
+    const label = document.createElement("label");
+    label.dataset.searchText = `${category.name} ${title}`.toLowerCase();
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = `${id}_toggle`;
+    label.append(checkbox, document.createTextNode(title));
+    section.append(label);
+    checkbox.addEventListener("change", () => {
+      const error = document.getElementById("indicator_error");
+      error.textContent = "";
+      if (!checkbox.checked) {
+        indicator_handles.get(id)?.remove();
+        indicator_handles.delete(id);
+        return;
+      }
+      let volume;
+      try {
+        if (needs_volume) {
+          volume = chart.add_series("histogram", { visible: false, title: "Synthetic demo volume" });
+          volume.set_data(current_volume_data());
+          indicator_volumes.add(volume);
+        }
+        const result = create(volume);
+        const outputs = Array.isArray(result) ? result : [result];
+        indicator_handles.set(id, {
+          outputs,
+          remove() {
+            if (id === "volume_profile") result.remove();
+            else for (const output of outputs) chart.remove_series(output);
+            if (volume) {
+              indicator_volumes.delete(volume);
+              chart.remove_series(volume);
+            }
+          },
+        });
+      } catch (cause) {
+        if (volume) {
+          indicator_volumes.delete(volume);
+          chart.remove_series(volume);
+        }
+        checkbox.checked = false;
+        error.textContent = cause.message;
+      }
+    });
+  }
+  indicator_catalog.append(section);
+}
+document.getElementById("indicator_search").addEventListener("input", (event) => {
+  const query = event.target.value.trim().toLowerCase();
+  let matches = 0;
+  for (const section of indicator_catalog.children) {
+    let section_matches = 0;
+    for (const label of section.querySelectorAll("label")) {
+      const visible = label.dataset.searchText.includes(query);
+      label.hidden = !visible;
+      if (visible) section_matches++;
+    }
+    section.hidden = section_matches === 0;
+    matches += section_matches;
+  }
+  document.getElementById("indicator_empty").hidden = matches !== 0;
+});
+
+// ---- Customizable Sessions / Killzones (any IANA timezone + editable HH:MM ranges) ----
+const session_zones_toggle = document.getElementById("session_zones_toggle");
+const session_zones_tz = document.getElementById("session_zones_tz");
+const session_zones_custom_tz = document.getElementById("session_zones_custom_tz");
+const session_zones_rows = document.getElementById("session_zones_rows");
+const session_zones_error = document.getElementById("session_zones_error");
+const format_hhmm = (minute) => {
+  const m = Math.max(0, Math.min(1439, Math.floor(minute)));
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+};
+let session_zones_draft = chart.default_session_zones();
+
+for (const tz of chart.supported_time_zones()) {
+  session_zones_tz.add(new Option(tz, tz, false, tz === session_zones_draft.time_zone));
+}
+
+function apply_session_zones_draft() {
+  session_zones_error.textContent = "";
+  if (!session_zones_toggle.checked) {
+    chart.clear_session_zones();
+    return;
+  }
+  try {
+    chart.set_session_zones(session_zones_draft);
+    session_zones_draft = chart.session_zones() ?? session_zones_draft;
+  } catch (cause) {
+    session_zones_error.textContent = cause.message;
+  }
+}
+
+function render_session_zones_rows() {
+  session_zones_rows.replaceChildren(...session_zones_draft.sessions.map((zone, index) => {
+    const row = document.createElement("div");
+    row.className = "session-zone-row";
+    row.dataset.zoneId = zone.id;
+
+    const enable_label = document.createElement("label");
+    const enable_cb = document.createElement("input");
+    enable_cb.type = "checkbox";
+    enable_cb.checked = zone.enabled;
+    enable_cb.dataset.zoneEnabled = zone.id;
+    enable_cb.addEventListener("change", () => {
+      session_zones_draft.sessions[index] = { ...session_zones_draft.sessions[index], enabled: enable_cb.checked };
+      apply_session_zones_draft();
+    });
+    enable_label.append(enable_cb, document.createTextNode(zone.name));
+
+    const start_input = document.createElement("input");
+    start_input.type = "text";
+    start_input.value = zone.start ?? format_hhmm(zone.start_minute);
+    start_input.title = `${zone.name} start (HH:MM)`;
+    start_input.setAttribute("aria-label", `${zone.name} start time`);
+    start_input.dataset.zoneStart = zone.id;
+    start_input.addEventListener("change", () => {
+      const { start_minute: _ignored, ...rest } = session_zones_draft.sessions[index];
+      session_zones_draft.sessions[index] = { ...rest, start: start_input.value.trim() };
+      apply_session_zones_draft();
+    });
+
+    const end_input = document.createElement("input");
+    end_input.type = "text";
+    end_input.value = zone.end ?? format_hhmm(zone.end_minute);
+    end_input.title = `${zone.name} end (HH:MM)`;
+    end_input.setAttribute("aria-label", `${zone.name} end time`);
+    end_input.dataset.zoneEnd = zone.id;
+    end_input.addEventListener("change", () => {
+      const { end_minute: _ignored, ...rest } = session_zones_draft.sessions[index];
+      session_zones_draft.sessions[index] = { ...rest, end: end_input.value.trim() };
+      apply_session_zones_draft();
+    });
+
+    const box_label = document.createElement("label");
+    box_label.title = "Show session High/Low range box";
+    const box_cb = document.createElement("input");
+    box_cb.type = "checkbox";
+    box_cb.checked = zone.show_range_box;
+    box_cb.dataset.zoneRange = zone.id;
+    box_cb.addEventListener("change", () => {
+      session_zones_draft.sessions[index] = { ...session_zones_draft.sessions[index], show_range_box: box_cb.checked };
+      apply_session_zones_draft();
+    });
+    box_label.append(box_cb, document.createTextNode("Box"));
+
+    row.append(enable_label, start_input, end_input, box_label);
+    return row;
+  }));
+}
+
+render_session_zones_rows();
+session_zones_toggle.addEventListener("change", apply_session_zones_draft);
+session_zones_tz.addEventListener("change", () => {
+  session_zones_draft = { ...session_zones_draft, time_zone: session_zones_tz.value };
+  session_zones_custom_tz.value = "";
+  apply_session_zones_draft();
+});
+document.getElementById("session_zones_apply_tz").addEventListener("click", () => {
+  const custom = session_zones_custom_tz.value.trim();
+  if (!custom) return;
+  const previous = session_zones_draft.time_zone;
+  session_zones_draft = { ...session_zones_draft, time_zone: custom };
+  session_zones_error.textContent = "";
+  if (session_zones_toggle.checked) {
+    try {
+      chart.set_session_zones(session_zones_draft);
+      session_zones_draft = chart.session_zones() ?? session_zones_draft;
+      if ([...session_zones_tz.options].some((opt) => opt.value === custom)) session_zones_tz.value = custom;
+    } catch (cause) {
+      session_zones_draft = { ...session_zones_draft, time_zone: previous };
+      session_zones_error.textContent = cause.message;
+    }
+  } else if ([...session_zones_tz.options].some((opt) => opt.value === custom)) {
+    session_zones_tz.value = custom;
+  }
+});
+document.getElementById("session_zones_reset").addEventListener("click", () => {
+  session_zones_draft = chart.default_session_zones();
+  session_zones_tz.value = session_zones_draft.time_zone;
+  session_zones_custom_tz.value = "";
+  render_session_zones_rows();
+  apply_session_zones_draft();
+});
+
+// ---- Multi-chart (engine workspace): the main chart is the first cell; the toolbar acts on
+// the ACTIVE cell (last clicked) — split/close from the Multi-chart group, series type and
+// style from the rest of the toolbar. New cells are seeded as distinct assets and follow the theme.
+let split_asset_seq = 0;
+function seed_split_cell(cell) {
+  split_asset_seq += 1;
+  const data = generate_data(300, {
+    seed: 42 + split_asset_seq * 977,
+    start_price: 40 + split_asset_seq * 25,
+    close_span: 2.2,
+    wick_span: 0.9,
+    end_time: data_end_time(),
+  });
+  const selected_theme = document.getElementById("theme_select").value;
+  const series = cell.chart.add_series("candlestick");
+  series.set_data(data);
+  if (selected_theme !== default_theme_name) cell.chart.apply_options({ theme: selected_theme });
+  cell.chart.__seed_series = series; // debug/test handle
+}
+function data_end_time() {
+  return data[data.length - 1].time;
+}
+if (grid !== null) {
+  container.addEventListener("pointerdown", () => setTimeout(sync_active_toolbar, 0), true);
+  const split_active = async (direction) => {
+    const active_cell = grid.active_cell();
+    // The grid's on_cell_added hook seeds the new cell (shared with the shortcut path).
+    const next = await active_cell.split(direction);
+    if (next) {
+      grid.set_active_cell(next);
+      sync_active_toolbar();
+    }
+  };
+  document.getElementById("split_h").addEventListener("click", () => split_active("horizontal"));
+  document.getElementById("split_v").addEventListener("click", () => split_active("vertical"));
+  document.getElementById("close_cell").addEventListener("click", () => {
+    // The primary cell hosts all the toolbar wiring — it cannot be closed from here.
+    const active_cell = grid.active_cell();
+    if (active_cell.id !== grid.cells()[0].id && active_cell.remove()) {
+      sync_active_toolbar();
+    }
+  });
+  document.getElementById("max_charts").addEventListener("change", (e) => {
+    grid.set_max_charts(Number(e.target.value) || null);
+  });
+}
+
+document.querySelectorAll('input[name="series"]').forEach((el) => {
+  el.addEventListener("change", () => {
+    if (active_chart() === chart) window.__demo_catalogs?.series.select_base(el.value);
+    const kind = el.value === "hollow_candlestick"
+      ? "candlestick"
+      : el.value === "line_markers" ? "line" : el.value;
+    candle_body_mode = el.value === "hollow_candlestick" ? "hollow" : "solid";
+    // "line + markers" is a line presentation, like hollow candles are a candlestick one.
+    document.getElementById("point_markers_toggle").checked = el.value === "line_markers";
+    active_series().set_type(kind);
+    // Show the engine's per-kind pulse default for the new type (or the user's retained opt-out).
+    document.getElementById("last_price_pulse_toggle").checked = active_series().options().last_price_animation === true;
+    sync_style_visibility(kind);
+    apply_main_style();
+    sync_comparison_kinds();
+  });
+});
+document.getElementById("cross_mode").addEventListener("change", (e) => {
+  chart.apply_options({ crosshair: { mode: Number(e.target.value) } });
+});
+
+// Crosshair cosmetics drive both lines at once; the engine stores them per line (reference parity).
+// The color picker has no alpha, so the line color is sent only when it is edited; the other
+// controls keep the theme's translucent crosshair line.
+function apply_crosshair_style(include_color = false) {
+  const line = {
+    width: Number(document.getElementById("cross_width").value),
+    style: Number(document.getElementById("cross_style").value),
+    labelBackgroundColor: document.getElementById("cross_label_bg").value,
+    labelVisible: document.getElementById("cross_label_visible").checked,
+  };
+  if (include_color) line.color = document.getElementById("cross_color").value;
+  chart.apply_options({ crosshair: { vertLine: line, horzLine: { ...line } } });
+}
+document.getElementById("cross_color").addEventListener("input", () => {
+  apply_crosshair_style(true);
+});
+document.getElementById("cross_width").addEventListener("input", (e) => {
+  document.getElementById("cross_width_val").textContent = e.target.value;
+  apply_crosshair_style();
+});
+document.getElementById("cross_style").addEventListener("change", () => apply_crosshair_style());
+document.getElementById("cross_label_bg").addEventListener("input", () => {
+  apply_crosshair_style();
+});
+document.getElementById("cross_label_visible").addEventListener("change", () => apply_crosshair_style());
+
+function apply_font() {
+  chart.apply_options({
+    layout: {
+      fontFamily: document.getElementById("font_family").value,
+      fontSize: Number(document.getElementById("font_size").value),
+    },
+  });
+  document.getElementById("font_size_val").textContent = document.getElementById("font_size").value;
+}
+document.getElementById("font_family").addEventListener("change", apply_font);
+document.getElementById("font_size").addEventListener("input", apply_font);
+
+document.getElementById("pane_separator_color").addEventListener("input", (e) => {
+  separator_color_pinned = true;
+  chart.apply_options({ layout: { panes: { separatorColor: e.target.value } } });
+});
+
+// One demo control drives all three axis strips (left/right price + time); the engine stores
+// them per strip, so a package consumer can also address each strip independently.
+function apply_axis_border() {
+  const borderColor = document.getElementById("axis_border_color").value;
+  const borderVisible = document.getElementById("axis_border_visible").checked;
+  chart.apply_options({
+    leftPriceScale: { borderColor, borderVisible },
+    rightPriceScale: { borderColor, borderVisible },
+    timeScale: { borderColor, borderVisible },
+  });
+  // The split dividers follow the axis border token — re-resolve on an explicit border change.
+  if (grid !== null) grid.set_divider_color(null);
+}
+document.getElementById("axis_border_color").addEventListener("input", apply_axis_border);
+document.getElementById("axis_border_visible").addEventListener("change", apply_axis_border);
+document.getElementById("axis_text_color").addEventListener("input", (e) => {
+  chart.apply_options({ layout: { textColor: e.target.value } });
+});
+
+// ---- Time Scale formatting: 19 built-in date formats (with weekday token), 12h/24h ----
+const date_format_select = document.getElementById("date_format_select");
+const time_hours_format_select = document.getElementById("time_hours_format_select");
+const time_visible_toggle = document.getElementById("time_visible_toggle");
+const seconds_visible_toggle = document.getElementById("seconds_visible_toggle");
+const time_locale_select = document.getElementById("time_locale_select");
+const supported_date_formats = chart.supported_date_formats();
+let current_date_format = "ddd MMM dd, yyyy";
+
+function refresh_date_format_options() {
+  date_format_select.replaceChildren();
+  for (const pattern of supported_date_formats) {
+    const label = chart.format_date_format_sample(pattern);
+    date_format_select.add(new Option(label, pattern, false, pattern === current_date_format));
+  }
+}
+refresh_date_format_options();
+
+date_format_select.addEventListener("change", () => {
+  current_date_format = date_format_select.value;
+  chart.apply_options({ localization: { date_format: current_date_format } });
+});
+time_hours_format_select.addEventListener("change", () => {
+  chart.time_scale().apply_options({ time_hours_format: time_hours_format_select.value });
+});
+time_visible_toggle.addEventListener("change", () => {
+  chart.time_scale().apply_options({ time_visible: time_visible_toggle.checked });
+});
+seconds_visible_toggle.addEventListener("change", () => {
+  chart.time_scale().apply_options({ seconds_visible: seconds_visible_toggle.checked });
+});
+time_locale_select.addEventListener("change", () => {
+  chart.apply_options({ localization: { locale: time_locale_select.value } });
+  refresh_date_format_options();
+});
+
+// ---- watermark (reference v4 shape) — drawn on the overlay above the series ----
+function apply_watermark() {
+  chart.apply_options({ watermark: {
+    visible: document.getElementById("wm_visible").checked,
+    text: document.getElementById("wm_text").value,
+    // append ~50% alpha so the watermark reads as a faint overlay rather than covering the candles
+    color: document.getElementById("wm_color").value + "80",
+    fontSize: Number(document.getElementById("wm_size").value),
+  } });
+}
+document.getElementById("wm_visible").addEventListener("change", apply_watermark);
+document.getElementById("wm_text").addEventListener("input", apply_watermark);
+document.getElementById("wm_color").addEventListener("input", apply_watermark);
+document.getElementById("wm_size").addEventListener("input", (e) => {
+  document.getElementById("wm_size_val").textContent = e.target.value;
+  apply_watermark();
+});
+
+// ---- interaction toggles: axis drag-to-scale + mouse kinetic. Reference-informed defaults:
+// coasting is a touch behavior (kineticScroll.mouse = false), so mouse kinetic is OFF here by
+// default; the checkbox exists to demo it. Touch kinetic stays on regardless (reference parity).
+function apply_interaction() {
+  const mouse_kinetic = document.getElementById("kinetic_toggle").checked;
+  chart.apply_options({
+    handle_scale: { axis_pressed_mouse_move: document.getElementById("axis_scale_toggle").checked },
+    kinetic_scroll: { touch: true, mouse: mouse_kinetic },
+  });
+}
+document.getElementById("axis_scale_toggle").addEventListener("change", apply_interaction);
+document.getElementById("kinetic_toggle").addEventListener("change", apply_interaction);
+
+// Theme presets come from the package's style settings file (theme.ts); applying one maps its
+// tokens onto the chart options live (background + axis borders + axis text), then the pickers
+// are synced so the controls reflect the active palette. The page chrome follows too.
+function sync_page_theme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.getElementById("theme_select").value = theme;
+}
+let separator_color_pinned = false;
+document.getElementById("theme_select").addEventListener("change", (e) => {
+  // Theme changes are explicit user actions. Apply only the theme itself; do not re-apply whatever
+  // values happen to be sitting in demo controls on top of it.
+  chart.apply_options({ theme: e.target.value });
+  if (grid !== null) {
+    for (const cell of grid.cells()) {
+      cell.chart.apply_options({ theme: e.target.value });
+    }
+    grid.set_divider_color(null);
+  }
+  if (separator_color_pinned) {
+    chart.apply_options({ layout: { panes: { separatorColor: document.getElementById("pane_separator_color").value } } });
+  }
+  sync_page_theme(e.target.value);
+  persist_demo_theme(e.target.value);
+  general_dashboard?.set_theme(e.target.value);
+  sync_chart_controls_from_engine();
+});
+function sync_chart_controls_from_engine() {
+  const options = chart.options();
+  const hex = (value, fallback) => css_to_hex(value) || fallback;
+  for (const id of ["up_color", "wick_up_color", "border_up_color"]) document.getElementById(id).value = hex(options.layout.bullishColor, "#7c8db0");
+  for (const id of ["down_color", "wick_down_color", "border_down_color"]) document.getElementById(id).value = hex(options.layout.bearishColor, "#98615c");
+  document.getElementById("axis_border_color").value = hex(options.rightPriceScale.borderColor, "#252525");
+  document.getElementById("axis_border_visible").checked = options.rightPriceScale.borderVisible !== false;
+  document.getElementById("axis_text_color").value = hex(options.layout.textColor, "#f0f0f0");
+  document.getElementById("pane_separator_color").value = hex(options.layout.panes.separatorColor, "#252525");
+  document.getElementById("grid_toggle").checked = options.grid.vertLines.visible === true && options.grid.horzLines.visible === true;
+  document.getElementById("grid_color").value = hex(options.grid.vertLines.color, "#252525");
+  document.getElementById("grid_style").value = String(options.grid.vertLines.style);
+  document.getElementById("cross_mode").value = String(options.crosshair.mode);
+  document.getElementById("cross_color").value = hex(options.crosshair.vertLine.color, "#252525");
+  document.getElementById("cross_width").value = String(options.crosshair.vertLine.width);
+  document.getElementById("cross_width_val").textContent = String(options.crosshair.vertLine.width);
+  document.getElementById("cross_style").value = String(options.crosshair.vertLine.style);
+  document.getElementById("cross_label_bg").value = hex(options.crosshair.vertLine.labelBackgroundColor, "#252525");
+  document.getElementById("cross_label_visible").checked = options.crosshair.vertLine.labelVisible !== false;
+  document.getElementById("font_family").value = options.layout.fontFamily;
+  document.getElementById("font_size").value = String(options.layout.fontSize);
+  document.getElementById("font_size_val").textContent = String(options.layout.fontSize);
+  if (!drawing_color_explicit) {
+    const primary = theme_palette(default_theme_name).primary;
+    document.getElementById("drawing_color").value = primary;
+    if (!drawing_middle_line_color_explicit) document.getElementById("drawing_middle_line_color").value = primary;
+  }
+  if (!drawing_text_color_explicit) {
+    document.getElementById("drawing_text_color").value = document.getElementById("drawing_color").value;
+  }
+}
+// Startup is read-only from here: reflect the engine into the controls without re-applying it.
+if (parity_fixture === null) sync_chart_controls_from_engine();
+// A URL-requested advanced series (?feature=footprint) is already active by now.
+sync_style_visibility(window.__demo_catalogs.series.interaction_series().series_type());
+
+// ---- Live market (off by default): a worker-simulated exchange drives the root chart's candles,
+// volume, trade tape, order book, and bid/ask. Runtime fixtures never start it.
+function show_live_quote(quote) {
+  if (quote === null || !document.getElementById("bid_ask_toggle").checked || active_series() !== main) return;
+  const key = `${quote.bid}/${quote.ask}`;
+  if (key === live_quote_shown) return;
+  live_quote_shown = key;
+  main.set_bid_ask(quote.bid, quote.ask);
+}
+// The package's countdown follows the wall clock, so it is hidden while the simulated clock runs
+// faster than real time and restored afterwards.
+const suppressed_countdowns = new Map();
+function sync_live_countdowns() {
+  if (live_market === null) return;
+  const present = new Map(chart.series_order().map((series) => [series.id, series]));
+  if (live_market.running() && live_market.speed() > 1) {
+    for (const series of present.values()) {
+      if (series.options().countdown_visible !== true) continue;
+      series.apply_options({ countdown_visible: false });
+      suppressed_countdowns.set(series.id, series);
+    }
+    return;
+  }
+  for (const id of suppressed_countdowns.keys()) present.get(id)?.apply_options({ countdown_visible: true });
+  suppressed_countdowns.clear();
+}
+const live_controls = document.getElementById("live_controls");
+if (grid !== null && runtime_test === null) {
+  const live_toggle = document.getElementById("live_toggle");
+  const live_speed = document.getElementById("live_speed");
+  const market_symbol = document.getElementById("market_symbol");
+  const market_meta = document.getElementById("market_meta");
+  const market_price_label = document.getElementById("market_price");
+  const live_seed = Number.parseInt(query.get("liveSeed") ?? "", 10);
+  live_market = create_live_market({
+    chart,
+    main,
+    catalogs: window.__demo_catalogs,
+    volume_series: () => [vol_series, profile_volume, ...indicator_volumes].filter((series) => series !== null),
+    seed: Number.isFinite(live_seed) ? live_seed >>> 0 : undefined,
+    on_state: ({ running, installed, speed }) => {
+      live_toggle.setAttribute("aria-pressed", String(running));
+      live_speed.value = String(speed);
+      if (installed) market_symbol.textContent = "NCL · 1m";
+      market_meta.textContent = running
+        ? `Live simulated market · 1m${speed > 1 ? ` · ${speed}x` : ""}`
+        : installed ? "Simulated market · 1m · paused" : "Synthetic market · 1,000 bars";
+      sync_live_countdowns();
+    },
+    on_frame: ({ bar, quote }) => {
+      if (bar !== undefined) {
+        market_price_label.textContent = bar.close.toFixed(2);
+        market_price_label.dataset.direction = bar.close >= bar.open ? "up" : "down";
+      }
+      show_live_quote(quote);
+    },
+  });
+  const start_live = () => {
+    // Comparison symbols are hourly synthetic sets; they cannot share the live 1-minute axis.
+    if (comparison_entries(chart).size > 0) clear_demo_comparisons(chart);
+    live_market.start();
+  };
+  live_toggle.addEventListener("click", () => (live_market.running() ? live_market.stop() : start_live()));
+  live_speed.addEventListener("change", () => live_market.set_speed(Number(live_speed.value)));
+  window.__live_market = live_market; // debug/test handle
+  if (query.get("live") === "1") start_live();
+} else {
+  live_controls.hidden = true;
+}
+
+// ---- bar replay (engine-owned) ----------------------------------------------------------------
+// A host toolbar over the replay API: the engine owns the trim cursor, the start click, stepping,
+// playback cadence, and the Shift+arrow keys. The toolbar only issues commands and renders the
+// active chart's replay state from its change subscription.
+const replay_toggle = document.getElementById("replay_toggle");
+const replay_bar = document.getElementById("replay_bar");
+const replay_play = document.getElementById("replay_play");
+const replay_back = document.getElementById("replay_back");
+const replay_forward = document.getElementById("replay_forward");
+const replay_speed = document.getElementById("replay_speed");
+const replay_step = document.getElementById("replay_step");
+const replay_clock = document.getElementById("replay_clock");
+const replay_bound = new WeakSet();
+
+function render_replay(state) {
+  const active = state.phase !== "off";
+  replay_toggle.setAttribute("aria-pressed", String(active));
+  replay_bar.hidden = !active;
+  replay_bar.dataset.phase = state.phase;
+  replay_back.disabled = !state.can_step_back;
+  replay_forward.disabled = !state.can_step_forward;
+  replay_play.disabled = state.phase === "paused" && !state.can_step_forward;
+  replay_speed.value = String(state.speed);
+  replay_step.value = state.step.kind === "bar" ? "bar" : String(state.step.micros / 1_000_000);
+  replay_clock.textContent = state.clock_micros === null
+    ? "—"
+    : new Date(state.clock_micros / 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+}
+
+function replay_target() {
+  const target = active_chart();
+  if (!replay_bound.has(target)) {
+    replay_bound.add(target);
+    target.subscribe_replay_change((state) => { if (target === active_chart()) render_replay(state); });
+  }
+  return target;
+}
+
+function replay_command(run) {
+  const target = replay_target();
+  try {
+    render_replay(run(target));
+  } catch (error) {
+    console.warn("bar replay:", error);
+    render_replay(target.replay_state());
+  }
+}
+
+replay_toggle.addEventListener("click", () => replay_command((target) => {
+  const phase = target.replay_state().phase;
+  return phase === "off" ? target.replay_select_start() : target.replay_exit();
+}));
+document.getElementById("replay_reselect").addEventListener("click", () => replay_command((target) => target.replay_select_start()));
+replay_back.addEventListener("click", () => replay_command((target) => target.replay_step_back()));
+replay_play.addEventListener("click", () => replay_command((target) => target.replay_toggle_play()));
+replay_forward.addEventListener("click", () => replay_command((target) => target.replay_step_forward()));
+replay_speed.addEventListener("change", () => replay_command((target) => target.set_replay_speed(Number(replay_speed.value))));
+replay_step.addEventListener("change", () => replay_command((target) => target.set_replay_step(
+  replay_step.value === "bar" ? { kind: "bar" } : { kind: "interval", micros: Number(replay_step.value) * 1_000_000 },
+)));
+document.getElementById("replay_realtime").addEventListener("click", () => replay_command((target) => target.replay_jump_to_realtime()));
+document.getElementById("replay_exit").addEventListener("click", () => replay_command((target) =>
+  target.replay_state().phase === "selecting" ? target.replay_cancel_selection() : target.replay_exit()));
+// A press can change the grid's active cell; show that chart's replay state afterwards.
+container.addEventListener("pointerup", () => render_replay(replay_target().replay_state()));
+render_replay(replay_target().replay_state());
+
+// crosshair-move subscription → OHLC legend (the public event API); a hovered primitive
+// object (e.g. the position band) shows its external id alongside.
+const legend = document.getElementById("legend");
+function sync_legend_inset() {
+  const el = document.getElementById("legend");
+  if (!el) return;
+  const pane_left = chart.panes()[0]?.get_geometry().left ?? 0;
+  el.style.left = `${Math.round(pane_left) + 12}px`;
+}
+sync_legend_inset();
+const fmt = (v) => (v === undefined ? "—" : v.toFixed(2));
+chart.subscribe_crosshair_move((params) => {
+  sync_legend_inset();
+  const bar = params.series_data.get(main);
+  const tag = params.hovered_object_id !== null ? `  [${params.hovered_object_id}]` : "";
+  if (!bar || params.point === null) { legend.textContent = "O — H — L — C —" + tag; return; }
+  legend.textContent = `O ${fmt(bar.open)}  H ${fmt(bar.high)}  L ${fmt(bar.low)}  C ${fmt(bar.close)}` + tag;
+});
+chart.subscribe_click((params) => {
+  if (params.time !== null) console.log("aeris_charts click @", new Date(params.time * 1000).toISOString());
+});
+
+if (runtime_test === "backendParity") {
+  const { run_backend_parity } = await import("./runtime_tests.js");
+  const result = await run_backend_parity({ create_chart, chart, container, data, fixture: parity_fixture, chart_options });
+  window.__backend_parity_result = result;
+  document.documentElement.dataset.backendParity = result.status;
+  status.textContent = result.status === "passed"
+    ? `screenshot API parity PASS · ${result.screenshot_api.different_pixels}/${result.screenshot_api.total_pixels} pixels differ · presented GPU readback ${result.presented_backend_capture}`
+    : `backend parity ${result.status.toUpperCase()} · ${result.reason || `${result.different_pixels}/${result.total_pixels} pixels differ · max Δ ${result.maximum_channel_delta} · mean Δ ${result.mean_absolute_channel_delta.toFixed(3)} · GPU ${result.sample_webgpu.corner.join(",")} · 2D ${result.sample_canvas2d.corner.join(",")}`}`;
+}
+</script>
+</body>
+</html>

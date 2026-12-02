@@ -1,0 +1,104 @@
+{
+  "name": "@aeristerminal/aeris-charts",
+  "version": "0.21.0",
+  "type": "module",
+  "description": "Aeris all-in-one financial and general charting SDK powered by Rust and WebAssembly.",
+  "license": "AGPL-3.0-only",
+  "author": "Aeris Terminal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AerisTerminal/aeris-charts.git",
+    "directory": "packages/charts"
+  },
+  "bugs": {
+    "url": "https://github.com/aeristerminal/aeris-charts/issues"
+  },
+  "homepage": "https://github.com/aeristerminal/aeris-charts#readme",
+  "keywords": [
+    "aeris_charts",
+    "charts",
+    "charting",
+    "trading",
+    "aeris-charts",
+    "candlestick",
+    "finance",
+    "market-data",
+    "webgpu",
+    "wasm",
+    "webassembly",
+    "rust"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./complete": {
+      "types": "./dist/complete.d.ts",
+      "import": "./dist/complete.js"
+    },
+    "./complete/react": {
+      "types": "./dist/complete_react.d.ts",
+      "import": "./dist/complete_react.js"
+    },
+    "./wasm": "./dist/aeris_charts_wasm_bg.wasm",
+    "./complete/wasm": "./dist/aeris_charts_wasm_complete_bg.wasm",
+    "./design.css": "./dist/aeris_charts.css"
+  },
+  "files": [
+    "dist",
+    "!dist/index.js.map",
+    "!dist/complete.js.map",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "./dist/aeris_charts.css"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check:namespace": "node scripts/namespace_guard.mjs",
+    "check:api": "node scripts/api_surface.mjs",
+    "update:api": "node scripts/api_surface.mjs --update",
+    "check:release-gates": "node scripts/release_gate_guard.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('pkg',{recursive:true,force:true});require('fs').rmSync('pkg_complete',{recursive:true,force:true})\"",
+    "build:wasm": "node scripts/build_wasm.mjs",
+    "build:js": "node scripts/build_js.mjs",
+    "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist --noEmit false",
+    "build:copy-wasm": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('pkg/aeris_charts_wasm_bg.wasm','dist/aeris_charts_wasm_bg.wasm');fs.copyFileSync('pkg_complete/aeris_charts_wasm_complete_bg.wasm','dist/aeris_charts_wasm_complete_bg.wasm')\"",
+    "build:copy-design": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src/aeris_charts.css','dist/aeris_charts.css')\"",
+    "build": "npm run build:wasm && npm run build:js && npm run build:types && npm run build:copy-wasm && npm run build:copy-design",
+    "lint": "oxlint src",
+    "test:react-ssr": "node -e \"Promise.all(['./dist/react.js','./dist/complete_react.js'].map(p=>import(p))).then(ms=>{if(ms.some(m=>typeof m.AerisChart!=='function'))process.exit(1)})\"",
+    "test:build-variant": "node scripts/build_variant_guard.mjs",
+    "test:pack": "node scripts/pack_smoke.mjs",
+    "prepublishOnly": "npm run clean && npm run build && npm run check:api && npm run check:namespace && npm run check:release-gates && npm run test:react-ssr && npm run test:build-variant && npm run test:pack"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.88.0",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

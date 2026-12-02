@@ -1,0 +1,4281 @@
+{
+  "categories": [
+    { "id": "trend", "label": "Lines & areas" },
+    { "id": "bar", "label": "Bars" },
+    { "id": "distribution", "label": "Distribution" },
+    { "id": "scale", "label": "Scales & axes" },
+    { "id": "polar", "label": "Polar" },
+    { "id": "layout", "label": "Layout" },
+    { "id": "statistics", "label": "Statistics" }
+  ],
+  "examples": [
+    {
+      "id": "revenue_trend", "title": "Revenue trend", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Revenue", "color": "#4c8bf5", "point_markers": true, "data": [
+          { "x": "Jan", "y": 42 }, { "x": "Feb", "y": 47 }, { "x": "Mar", "y": 45 }, { "x": "Apr", "y": 54 },
+          { "x": "May", "y": 58 }, { "x": "Jun", "y": 61 }, { "x": "Jul", "y": 66 }, { "x": "Aug", "y": 64 },
+          { "x": "Sep", "y": 72 }, { "x": "Oct", "y": 77 }, { "x": "Nov", "y": 81 }, { "x": "Dec", "y": 88 }
+        ] }
+      ]
+    },
+    {
+      "id": "interpolation_modes", "title": "Interpolation modes", "category": "trend",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Linear", "color": "#4c8bf5", "interpolation": "linear", "data": [
+          { "x": 0, "y": 12 }, { "x": 1, "y": 18 }, { "x": 2, "y": 15 }, { "x": 3, "y": 24 }, { "x": 4, "y": 21 },
+          { "x": 5, "y": 30 }, { "x": 6, "y": 26 }, { "x": 7, "y": 34 }, { "x": 8, "y": 31 }, { "x": 9, "y": 38 }
+        ] },
+        { "kind": "xy_line", "title": "Monotone", "color": "#28b7a4", "interpolation": "monotone", "data": [
+          { "x": 0, "y": 26 }, { "x": 1, "y": 32 }, { "x": 2, "y": 29 }, { "x": 3, "y": 38 }, { "x": 4, "y": 35 },
+          { "x": 5, "y": 44 }, { "x": 6, "y": 40 }, { "x": 7, "y": 48 }, { "x": 8, "y": 45 }, { "x": 9, "y": 52 }
+        ] },
+        { "kind": "xy_line", "title": "Natural", "color": "#8b6df6", "interpolation": "natural", "data": [
+          { "x": 0, "y": 40 }, { "x": 1, "y": 46 }, { "x": 2, "y": 43 }, { "x": 3, "y": 52 }, { "x": 4, "y": 49 },
+          { "x": 5, "y": 58 }, { "x": 6, "y": 54 }, { "x": 7, "y": 62 }, { "x": 8, "y": 59 }, { "x": 9, "y": 66 }
+        ] },
+        { "kind": "xy_line", "title": "Step after", "color": "#e4a11b", "interpolation": "step_after", "data": [
+          { "x": 0, "y": 54 }, { "x": 1, "y": 60 }, { "x": 2, "y": 57 }, { "x": 3, "y": 66 }, { "x": 4, "y": 63 },
+          { "x": 5, "y": 72 }, { "x": 6, "y": 68 }, { "x": 7, "y": 76 }, { "x": 8, "y": 73 }, { "x": 9, "y": 80 }
+        ] }
+      ]
+    },
+    {
+      "id": "line_styles", "title": "Line styles and point symbols", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Solid", "color": "#4c8bf5", "line_style": "solid", "point_markers": true, "point_symbol": "circle", "point_radius": 4, "data": [
+          { "x": "W1", "y": 62 }, { "x": "W2", "y": 66 }, { "x": "W3", "y": 64 }, { "x": "W4", "y": 71 }, { "x": "W5", "y": 74 }, { "x": "W6", "y": 79 }
+        ] },
+        { "kind": "xy_line", "title": "Dashed", "color": "#28b7a4", "line_style": "dashed", "point_markers": true, "point_symbol": "square", "point_radius": 4, "data": [
+          { "x": "W1", "y": 48 }, { "x": "W2", "y": 52 }, { "x": "W3", "y": 55 }, { "x": "W4", "y": 53 }, { "x": "W5", "y": 59 }, { "x": "W6", "y": 63 }
+        ] },
+        { "kind": "xy_line", "title": "Dotted", "color": "#8b6df6", "line_style": "dotted", "point_markers": true, "point_symbol": "diamond", "point_radius": 5, "data": [
+          { "x": "W1", "y": 34 }, { "x": "W2", "y": 37 }, { "x": "W3", "y": 41 }, { "x": "W4", "y": 39 }, { "x": "W5", "y": 44 }, { "x": "W6", "y": 47 }
+        ] },
+        { "kind": "xy_line", "title": "Thick", "color": "#e46f61", "line_width": 4, "point_markers": true, "point_symbol": "triangle", "point_radius": 5, "data": [
+          { "x": "W1", "y": 20 }, { "x": "W2", "y": 24 }, { "x": "W3", "y": 22 }, { "x": "W4", "y": 28 }, { "x": "W5", "y": 27 }, { "x": "W6", "y": 32 }
+        ] }
+      ]
+    },
+    {
+      "id": "missing_values", "title": "Missing values", "category": "trend",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Gaps kept", "color": "#4c8bf5", "point_markers": true, "data": [
+          { "x": 1, "y": 30 }, { "x": 2, "y": 34 }, { "x": 3, "y": null }, { "x": 4, "y": 41 }, { "x": 5, "y": 39 },
+          { "x": 6, "y": null }, { "x": 7, "y": null }, { "x": 8, "y": 50 }, { "x": 9, "y": 54 }, { "x": 10, "y": 57 }
+        ] },
+        { "kind": "xy_line", "title": "Gaps bridged", "color": "#e4a11b", "connect_missing": true, "line_style": "dashed", "point_markers": true, "data": [
+          { "x": 1, "y": 14 }, { "x": 2, "y": 19 }, { "x": 3, "y": null }, { "x": 4, "y": 25 }, { "x": 5, "y": 23 },
+          { "x": 6, "y": null }, { "x": 7, "y": null }, { "x": 8, "y": 33 }, { "x": 9, "y": 36 }, { "x": 10, "y": 40 }
+        ] }
+      ]
+    },
+    {
+      "id": "gradient_area", "title": "Gradient area", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Active users", "color": "#25a8c7", "interpolation": "monotone", "fill_opacity": 1,
+          "fill_gradient": ["rgba(37, 168, 199, 0.55)", "rgba(37, 168, 199, 0.02)"], "data": [
+          { "x": "Jan", "y": 22 }, { "x": "Feb", "y": 24 }, { "x": "Mar", "y": 23 }, { "x": "Apr", "y": 27 },
+          { "x": "May", "y": 29 }, { "x": "Jun", "y": 31 }, { "x": "Jul", "y": 33 }, { "x": "Aug", "y": 32 },
+          { "x": "Sep", "y": 35 }, { "x": "Oct", "y": 37 }, { "x": "Nov", "y": 39 }, { "x": "Dec", "y": 42 }
+        ] }
+      ]
+    },
+    {
+      "id": "area_baseline", "title": "Area against a baseline", "category": "trend",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Utilization vs 50% target", "color": "#8b6df6", "baseline_value": 50, "interpolation": "monotone", "data": [
+          { "x": 1, "y": 46 }, { "x": 2, "y": 49 }, { "x": 3, "y": 53 }, { "x": 4, "y": 57 }, { "x": 5, "y": 55 }, { "x": 6, "y": 51 },
+          { "x": 7, "y": 47 }, { "x": 8, "y": 44 }, { "x": 9, "y": 48 }, { "x": 10, "y": 54 }, { "x": 11, "y": 58 }, { "x": 12, "y": 60 }
+        ] }
+      ]
+    },
+    {
+      "id": "stacked_area", "title": "Stacked areas", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Search", "color": "#4c8bf5", "stack_id": "traffic", "data": [
+          { "x": "Mon", "y": 32 }, { "x": "Tue", "y": 36 }, { "x": "Wed", "y": 34 }, { "x": "Thu", "y": 39 }, { "x": "Fri", "y": 42 }, { "x": "Sat", "y": 28 }, { "x": "Sun", "y": 25 }
+        ] },
+        { "kind": "xy_area", "title": "Social", "color": "#28b7a4", "stack_id": "traffic", "data": [
+          { "x": "Mon", "y": 18 }, { "x": "Tue", "y": 21 }, { "x": "Wed", "y": 24 }, { "x": "Thu", "y": 22 }, { "x": "Fri", "y": 27 }, { "x": "Sat", "y": 31 }, { "x": "Sun", "y": 29 }
+        ] },
+        { "kind": "xy_area", "title": "Direct", "color": "#e4a11b", "stack_id": "traffic", "data": [
+          { "x": "Mon", "y": 12 }, { "x": "Tue", "y": 13 }, { "x": "Wed", "y": 12 }, { "x": "Thu", "y": 15 }, { "x": "Fri", "y": 16 }, { "x": "Sat", "y": 11 }, { "x": "Sun", "y": 10 }
+        ] }
+      ]
+    },
+    {
+      "id": "percent_area", "title": "Percent-stacked areas", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Core", "color": "#4c8bf5", "stack_id": "portfolio", "stack_mode": "percent", "data": [
+          { "x": "Q1", "y": 52 }, { "x": "Q2", "y": 49 }, { "x": "Q3", "y": 46 }, { "x": "Q4", "y": 43 }
+        ] },
+        { "kind": "xy_area", "title": "Growth", "color": "#28b7a4", "stack_id": "portfolio", "stack_mode": "percent", "data": [
+          { "x": "Q1", "y": 28 }, { "x": "Q2", "y": 31 }, { "x": "Q3", "y": 34 }, { "x": "Q4", "y": 36 }
+        ] },
+        { "kind": "xy_area", "title": "New", "color": "#e4a11b", "stack_id": "portfolio", "stack_mode": "percent", "data": [
+          { "x": "Q1", "y": 20 }, { "x": "Q2", "y": 20 }, { "x": "Q3", "y": 20 }, { "x": "Q4", "y": 21 }
+        ] }
+      ]
+    },
+    {
+      "id": "streamgraph", "title": "Streamgraph", "category": "trend",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear", "visible": false }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Rock", "color": "#4c8bf5", "stack_id": "genres", "stack_mode": "wiggle", "interpolation": "monotone", "data": [
+          { "x": 1, "y": 12 }, { "x": 2, "y": 15 }, { "x": 3, "y": 19 }, { "x": 4, "y": 17 }, { "x": 5, "y": 13 }, { "x": 6, "y": 10 }, { "x": 7, "y": 9 }, { "x": 8, "y": 11 }
+        ] },
+        { "kind": "xy_area", "title": "Pop", "color": "#8b6df6", "stack_id": "genres", "stack_mode": "wiggle", "interpolation": "monotone", "data": [
+          { "x": 1, "y": 8 }, { "x": 2, "y": 10 }, { "x": 3, "y": 13 }, { "x": 4, "y": 18 }, { "x": 5, "y": 22 }, { "x": 6, "y": 20 }, { "x": 7, "y": 17 }, { "x": 8, "y": 15 }
+        ] },
+        { "kind": "xy_area", "title": "Jazz", "color": "#28b7a4", "stack_id": "genres", "stack_mode": "wiggle", "interpolation": "monotone", "data": [
+          { "x": 1, "y": 6 }, { "x": 2, "y": 5 }, { "x": 3, "y": 6 }, { "x": 4, "y": 8 }, { "x": 5, "y": 9 }, { "x": 6, "y": 12 }, { "x": 7, "y": 14 }, { "x": 8, "y": 13 }
+        ] },
+        { "kind": "xy_area", "title": "Electronic", "color": "#e4a11b", "stack_id": "genres", "stack_mode": "wiggle", "interpolation": "monotone", "data": [
+          { "x": 1, "y": 3 }, { "x": 2, "y": 4 }, { "x": 3, "y": 6 }, { "x": 4, "y": 9 }, { "x": 5, "y": 14 }, { "x": 6, "y": 18 }, { "x": 7, "y": 21 }, { "x": 8, "y": 24 }
+        ] }
+      ]
+    },
+    {
+      "id": "forecast_band", "title": "Forecast with confidence band", "category": "trend",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "range_area", "title": "80% interval", "color": "#28b7a4", "interpolation": "monotone", "data": [
+          { "x": 1, "low": 42, "high": 57 }, { "x": 2, "low": 44, "high": 61 }, { "x": 3, "low": 48, "high": 66 }, { "x": 4, "low": 51, "high": 70 },
+          { "x": 5, "low": 55, "high": 75 }, { "x": 6, "low": 58, "high": 79 }, { "x": 7, "low": 62, "high": 84 }, { "x": 8, "low": 66, "high": 89 }
+        ] },
+        { "kind": "xy_line", "title": "Median forecast", "color": "#1f8f80", "line_style": "dashed", "interpolation": "monotone", "data": [
+          { "x": 1, "y": 49 }, { "x": 2, "y": 52 }, { "x": 3, "y": 57 }, { "x": 4, "y": 60 },
+          { "x": 5, "y": 65 }, { "x": 6, "y": 68 }, { "x": 7, "y": 73 }, { "x": 8, "y": 77 }
+        ] }
+      ]
+    },
+    {
+      "id": "slope_chart", "title": "Slope chart with end labels", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point", "band_padding_outer": 1 },
+        { "id": "y", "dimension": "y", "scale": "linear", "zero_line": false }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Search", "color": "#4c8bf5", "point_markers": true, "end_labels": "both", "data": [
+          { "x": "2024", "y": 48 }, { "x": "2025", "y": 61 }
+        ] },
+        { "kind": "xy_line", "title": "Social", "color": "#28b7a4", "point_markers": true, "end_labels": "both", "data": [
+          { "x": "2024", "y": 44 }, { "x": "2025", "y": 39 }
+        ] },
+        { "kind": "xy_line", "title": "Email", "color": "#e4a11b", "point_markers": true, "end_labels": "both", "data": [
+          { "x": "2024", "y": 31 }, { "x": "2025", "y": 42 }
+        ] },
+        { "kind": "xy_line", "title": "Direct", "color": "#e46f61", "point_markers": true, "end_labels": "both", "data": [
+          { "x": "2024", "y": 29 }, { "x": "2025", "y": 24 }
+        ] }
+      ]
+    },
+    {
+      "id": "bump_chart", "title": "Bump chart of ranks", "category": "trend",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point", "band_padding_outer": 0.3 },
+        { "id": "y", "dimension": "y", "scale": "linear", "ticks": [
+          { "type": "numeric", "value": 1 }, { "type": "numeric", "value": 2 }, { "type": "numeric", "value": 3 }, { "type": "numeric", "value": 4 }
+        ], "zero_line": false }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Aeris", "color": "#4c8bf5", "point_markers": true, "point_radius": 5, "rank": "dense", "data": [
+          { "x": "Q1", "y": 18 }, { "x": "Q2", "y": 24 }, { "x": "Q3", "y": 31 }, { "x": "Q4", "y": 36 }, { "x": "Q5", "y": 41 }
+        ] },
+        { "kind": "xy_line", "title": "Nimbus", "color": "#28b7a4", "point_markers": true, "point_radius": 5, "rank": "dense", "data": [
+          { "x": "Q1", "y": 26 }, { "x": "Q2", "y": 27 }, { "x": "Q3", "y": 25 }, { "x": "Q4", "y": 29 }, { "x": "Q5", "y": 33 }
+        ] },
+        { "kind": "xy_line", "title": "Vector", "color": "#e4a11b", "point_markers": true, "point_radius": 5, "rank": "dense", "data": [
+          { "x": "Q1", "y": 31 }, { "x": "Q2", "y": 22 }, { "x": "Q3", "y": 28 }, { "x": "Q4", "y": 24 }, { "x": "Q5", "y": 21 }
+        ] },
+        { "kind": "xy_line", "title": "Orbit", "color": "#e46f61", "point_markers": true, "point_radius": 5, "rank": "dense", "data": [
+          { "x": "Q1", "y": 12 }, { "x": "Q2", "y": 15 }, { "x": "Q3", "y": 19 }, { "x": "Q4", "y": 17 }, { "x": "Q5", "y": 26 }
+        ] }
+      ]
+    },
+    {
+      "id": "channel_columns", "title": "Columns with labels and rounded corners", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "Revenue", "color": "#4c8bf5", "data_labels": true, "bar_corner_radius": 6, "bar_max_width": 56, "data": [
+          { "x": "Direct", "y": 74 }, { "x": "Partner", "y": 51 }, { "x": "Market", "y": 38 }, { "x": "Retail", "y": 62 }, { "x": "API", "y": 83 }
+        ] }
+      ]
+    },
+    {
+      "id": "gradient_columns", "title": "Gradient columns with per-bar colors", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "Signups", "color": "#8b6df6", "bar_corner_radius": 4, "bar_gap": 8,
+          "fill_gradient": ["#8b6df6", "rgba(139, 109, 246, 0.25)"], "data": [
+          { "x": "Mon", "y": 34 }, { "x": "Tue", "y": 41 }, { "x": "Wed", "y": 39 }, { "x": "Thu", "y": 47 },
+          { "x": "Fri", "y": 52 }, { "x": "Sat", "y": 22, "color": "#e46f61" }, { "x": "Sun", "y": 18, "color": "#e46f61" }
+        ] }
+      ]
+    },
+    {
+      "id": "grouped_columns", "title": "Grouped columns", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "North", "color": "#4c8bf5", "group_id": "regions", "bar_corner_radius": 3, "data": [
+          { "x": "Q1", "y": 48 }, { "x": "Q2", "y": 57 }, { "x": "Q3", "y": 63 }, { "x": "Q4", "y": 71 }
+        ] },
+        { "kind": "column", "title": "South", "color": "#8b6df6", "group_id": "regions", "bar_corner_radius": 3, "data": [
+          { "x": "Q1", "y": 39 }, { "x": "Q2", "y": 46 }, { "x": "Q3", "y": 52 }, { "x": "Q4", "y": 65 }
+        ] },
+        { "kind": "column", "title": "West", "color": "#28b7a4", "group_id": "regions", "bar_corner_radius": 3, "data": [
+          { "x": "Q1", "y": 31 }, { "x": "Q2", "y": 35 }, { "x": "Q3", "y": 44 }, { "x": "Q4", "y": 49 }
+        ] }
+      ]
+    },
+    {
+      "id": "stacked_columns", "title": "Stacked columns", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "Core", "color": "#4c8bf5", "group_id": "mix", "stack_id": "revenue", "data": [
+          { "x": "Q1", "y": 34 }, { "x": "Q2", "y": 39 }, { "x": "Q3", "y": 43 }, { "x": "Q4", "y": 47 }
+        ] },
+        { "kind": "column", "title": "Growth", "color": "#28b7a4", "group_id": "mix", "stack_id": "revenue", "data": [
+          { "x": "Q1", "y": 13 }, { "x": "Q2", "y": 16 }, { "x": "Q3", "y": 21 }, { "x": "Q4", "y": 25 }
+        ] },
+        { "kind": "column", "title": "Services", "color": "#e4a11b", "group_id": "mix", "stack_id": "revenue", "data": [
+          { "x": "Q1", "y": 9 }, { "x": "Q2", "y": 11 }, { "x": "Q3", "y": 12 }, { "x": "Q4", "y": 14 }
+        ] }
+      ]
+    },
+    {
+      "id": "percent_columns", "title": "Percent-stacked columns", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "Mobile", "color": "#4c8bf5", "stack_id": "devices", "stack_mode": "percent", "data": [
+          { "x": "2021", "y": 41 }, { "x": "2022", "y": 48 }, { "x": "2023", "y": 55 }, { "x": "2024", "y": 61 }
+        ] },
+        { "kind": "column", "title": "Desktop", "color": "#8b6df6", "stack_id": "devices", "stack_mode": "percent", "data": [
+          { "x": "2021", "y": 49 }, { "x": "2022", "y": 44 }, { "x": "2023", "y": 38 }, { "x": "2024", "y": 33 }
+        ] },
+        { "kind": "column", "title": "Tablet", "color": "#e4a11b", "stack_id": "devices", "stack_mode": "percent", "data": [
+          { "x": "2021", "y": 10 }, { "x": "2022", "y": 8 }, { "x": "2023", "y": 7 }, { "x": "2024", "y": 6 }
+        ] }
+      ]
+    },
+    {
+      "id": "bull_bear_columns", "title": "Buy and sell volume side by side", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "Buy volume", "color": "#089981", "group_id": "flow", "bar_corner_radius": 3, "data": [
+          { "x": "Mon", "y": 42 }, { "x": "Tue", "y": 38 }, { "x": "Wed", "y": 51 }, { "x": "Thu", "y": 47 }, { "x": "Fri", "y": 55 }
+        ] },
+        { "kind": "column", "title": "Sell volume", "color": "#f23645", "group_id": "flow", "bar_corner_radius": 3, "data": [
+          { "x": "Mon", "y": 31 }, { "x": "Tue", "y": 44 }, { "x": "Wed", "y": 36 }, { "x": "Thu", "y": 29 }, { "x": "Fri", "y": 40 }
+        ] }
+      ]
+    },
+    {
+      "id": "pipeline_bars", "title": "Horizontal bars", "category": "bar",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "band" }
+      ],
+      "series": [
+        { "kind": "horizontal_bar", "title": "Pipeline", "color": "#8b6df6", "data_labels": true, "bar_corner_radius": 4, "data": [
+          { "x": "Qualified", "y": 82 }, { "x": "Discovery", "y": 67 }, { "x": "Proposal", "y": 49 }, { "x": "Security", "y": 36 }, { "x": "Contract", "y": 24 }
+        ] }
+      ]
+    },
+    {
+      "id": "stacked_bars", "title": "Stacked horizontal bars", "category": "bar",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "band" }
+      ],
+      "series": [
+        { "kind": "horizontal_bar", "title": "Agree", "color": "#28b7a4", "stack_id": "survey", "data": [
+          { "x": "Pricing", "y": 46 }, { "x": "Support", "y": 61 }, { "x": "Docs", "y": 38 }, { "x": "Speed", "y": 70 }
+        ] },
+        { "kind": "horizontal_bar", "title": "Neutral", "color": "#9aa4b2", "stack_id": "survey", "data": [
+          { "x": "Pricing", "y": 30 }, { "x": "Support", "y": 24 }, { "x": "Docs", "y": 35 }, { "x": "Speed", "y": 18 }
+        ] },
+        { "kind": "horizontal_bar", "title": "Disagree", "color": "#e46f61", "stack_id": "survey", "data": [
+          { "x": "Pricing", "y": 24 }, { "x": "Support", "y": 15 }, { "x": "Docs", "y": 27 }, { "x": "Speed", "y": 12 }
+        ] }
+      ]
+    },
+    {
+      "id": "delivery_windows", "title": "Range bars", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "range_bar", "title": "Delivery weeks", "color": "#e4a11b", "data": [
+          { "x": "Core", "low": 4, "high": 9 }, { "x": "Growth", "low": 7, "high": 13 },
+          { "x": "Platform", "low": 3, "high": 8 }, { "x": "Data", "low": 9, "high": 16 }
+        ] }
+      ]
+    },
+    {
+      "id": "profit_waterfall", "title": "Waterfall with subtotal and total", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "waterfall", "title": "Profit bridge", "color": "#4c8bf5", "data_labels": true, "data": [
+          { "x": "Revenue", "y": 420 }, { "x": "COGS", "y": -170 }, { "x": "Gross", "y": null, "step": "subtotal" },
+          { "x": "Opex", "y": -120 }, { "x": "Other", "y": 24 }, { "x": "Tax", "y": -38 }, { "x": "Net", "y": null, "step": "total" }
+        ] }
+      ]
+    },
+    {
+      "id": "cash_bridge", "title": "Horizontal waterfall", "category": "bar",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "band" }
+      ],
+      "series": [
+        { "kind": "waterfall", "title": "Cash", "color": "#8b6df6",
+          "waterfall": { "increase_color": "#28b7a4", "decrease_color": "#e46f61" }, "data": [
+          { "x": "Opening", "y": 120 }, { "x": "Operations", "y": 64 }, { "x": "Capex", "y": -48 },
+          { "x": "Financing", "y": -22 }, { "x": "Closing", "y": null, "step": "total" }
+        ] }
+      ]
+    },
+    {
+      "id": "kpi_bullets", "title": "Bullet charts", "category": "bar",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear", "domain": [0, 100] },
+        { "id": "y", "dimension": "y", "scale": "band" }
+      ],
+      "series": [
+        { "kind": "bullet", "title": "Attainment %", "color": "#4c8bf5", "data": [
+          { "x": "Revenue", "y": 82, "target": 90, "comparative": 74, "bands": [60, 85, 100] },
+          { "x": "Profit", "y": 64, "target": 70, "comparative": 58, "bands": [50, 75, 100] },
+          { "x": "Orders", "y": 91, "target": 85, "bands": [55, 80, 100] },
+          { "x": "Retention", "y": 72, "target": 80, "comparative": 76, "bands": [65, 85, 100] }
+        ] }
+      ]
+    },
+    {
+      "id": "lollipop", "title": "Lollipop", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "column", "title": "Net promoter score", "color": "#28b7a4", "bar_mark": "lollipop", "point_radius": 6, "data_labels": true, "data": [
+          { "x": "Search", "y": 42 }, { "x": "Billing", "y": 18 }, { "x": "Exports", "y": -6 },
+          { "x": "Alerts", "y": 31 }, { "x": "Sharing", "y": 24 }, { "x": "Mobile", "y": 12 }
+        ] }
+      ]
+    },
+    {
+      "id": "dumbbell", "title": "Dumbbell", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "range_bar", "title": "Life expectancy 1990 to 2020", "color": "#e4a11b", "bar_mark": "dumbbell", "point_radius": 6, "data": [
+          { "x": "Brazil", "low": 66, "high": 76 }, { "x": "China", "low": 69, "high": 78 },
+          { "x": "India", "low": 58, "high": 70 }, { "x": "Nigeria", "low": 46, "high": 55 }, { "x": "Peru", "low": 66, "high": 77 }
+        ] }
+      ]
+    },
+    {
+      "id": "dual_axis", "title": "Columns and line on two Y axes", "category": "bar",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear", "position": "left", "title": "Revenue" },
+        { "id": "y2", "dimension": "y", "scale": "linear", "position": "right", "title": "Margin %", "grid_visible": false, "zero_line": false }
+      ],
+      "series": [
+        { "kind": "column", "title": "Revenue", "color": "#4c8bf5", "bar_corner_radius": 3, "data": [
+          { "x": "Q1", "y": 120 }, { "x": "Q2", "y": 138 }, { "x": "Q3", "y": 151 }, { "x": "Q4", "y": 176 }
+        ] },
+        { "kind": "xy_line", "title": "Margin %", "color": "#e4a11b", "y_axis_id": "y2", "point_markers": true, "data": [
+          { "x": "Q1", "y": 18.5 }, { "x": "Q2", "y": 21.2 }, { "x": "Q3", "y": 19.8 }, { "x": "Q4", "y": 24.1 }
+        ] }
+      ]
+    },
+    {
+      "id": "scatter_symbols", "title": "Scatter with symbols", "category": "distribution",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "scatter", "title": "Search", "color": "#25a8c7", "point_radius": 5, "point_symbol": "circle", "data": [
+          { "x": 12, "y": 36 }, { "x": 17, "y": 41 }, { "x": 19, "y": 52 }, { "x": 24, "y": 58 }, { "x": 28, "y": 69 }, { "x": 31, "y": 65 }
+        ] },
+        { "kind": "scatter", "title": "Social", "color": "#8b6df6", "point_radius": 5, "point_symbol": "square", "data": [
+          { "x": 9, "y": 22 }, { "x": 14, "y": 30 }, { "x": 21, "y": 33 }, { "x": 26, "y": 44 }, { "x": 33, "y": 47 }, { "x": 38, "y": 55 }
+        ] },
+        { "kind": "scatter", "title": "Events", "color": "#e46f61", "point_radius": 6, "point_symbol": "triangle", "data": [
+          { "x": 16, "y": 60 }, { "x": 22, "y": 71 }, { "x": 29, "y": 80 }, { "x": 36, "y": 78 }, { "x": 42, "y": 88 }, { "x": 47, "y": 95 }
+        ] }
+      ]
+    },
+    {
+      "id": "market_bubbles", "title": "Bubble", "category": "distribution",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear", "domain_padding": 0.08 },
+        { "id": "y", "dimension": "y", "scale": "linear", "domain_padding": 0.08 }
+      ],
+      "series": [
+        { "kind": "bubble", "title": "Segments", "color": "#8b6df6", "data": [
+          { "x": 72, "y": 38, "size": 196, "label": "Enterprise" }, { "x": 54, "y": 57, "size": 144, "label": "Mid-market" },
+          { "x": 36, "y": 74, "size": 100, "label": "SMB" }, { "x": 24, "y": 88, "size": 64, "label": "Startup" },
+          { "x": 81, "y": 24, "size": 81, "label": "Public sector" }
+        ] }
+      ]
+    },
+    {
+      "id": "category_error_bars", "title": "Error bars", "category": "distribution",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "error_bar", "title": "Conversion", "color": "#e46f61", "point_radius": 6, "data": [
+          { "x": "Control", "y": 4.8, "y_low": 4.2, "y_high": 5.4 }, { "x": "A", "y": 5.7, "y_low": 5.0, "y_high": 6.5 },
+          { "x": "B", "y": 6.3, "y_low": 5.5, "y_high": 7.1 }, { "x": "C", "y": 5.4, "y_low": 4.8, "y_high": 6.0 }
+        ] }
+      ]
+    },
+    {
+      "id": "numeric_error_bars", "title": "Two-dimensional error bars", "category": "distribution",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear", "domain_padding": 0.06 },
+        { "id": "y", "dimension": "y", "scale": "linear", "domain_padding": 0.06 }
+      ],
+      "series": [
+        { "kind": "error_bar", "title": "Calibration", "color": "#4c8bf5", "point_radius": 4, "data": [
+          { "x": 1.0, "y": 2.1, "x_low": 0.8, "x_high": 1.2, "y_low": 1.8, "y_high": 2.4 },
+          { "x": 2.0, "y": 3.9, "x_low": 1.7, "x_high": 2.3, "y_low": 3.4, "y_high": 4.4 },
+          { "x": 3.0, "y": 6.2, "x_low": 2.8, "x_high": 3.2, "y_low": 5.7, "y_high": 6.6 },
+          { "x": 4.0, "y": 7.8, "x_low": 3.6, "x_high": 4.4, "y_low": 7.1, "y_high": 8.6 },
+          { "x": 5.0, "y": 10.1, "x_low": 4.7, "x_high": 5.3, "y_low": 9.3, "y_high": 10.8 }
+        ] }
+      ]
+    },
+    {
+      "id": "latency_box", "title": "Box plot", "category": "distribution",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "box_plot", "title": "Latency (ms)", "color": "#4c8bf5", "box_fill_color": "rgba(76, 139, 245, 0.22)", "box_median_color": "#e4a11b", "data": [
+          { "x": "US-E", "min": 18, "q1": 23, "median": 29, "q3": 37, "max": 52 }, { "x": "US-W", "min": 22, "q1": 28, "median": 34, "q3": 41, "max": 58 },
+          { "x": "EU", "min": 31, "q1": 38, "median": 45, "q3": 55, "max": 72 }, { "x": "APAC", "min": 44, "q1": 53, "median": 62, "q3": 75, "max": 96 }
+        ] }
+      ]
+    },
+    {
+      "id": "return_histogram", "title": "Histogram with automatic bins", "category": "distribution",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear", "title": "Daily return %" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "histogram", "title": "Days", "color": "#4c8bf5", "bar_corner_radius": 2, "bar_gap": 1, "data": [
+          { "value": -0.25 }, { "value": 1.39 }, { "value": -0.38 }, { "value": 1.96 }, { "value": 0.66 }, { "value": -0.38 }, { "value": 0.46 }, { "value": 0.29 },
+          { "value": 0.69 }, { "value": 0.53 }, { "value": -2.53 }, { "value": -0.53 }, { "value": -1.25 }, { "value": 0.52 }, { "value": -1.39 }, { "value": 0.53 },
+          { "value": -0.88 }, { "value": -1.67 }, { "value": -0.15 }, { "value": 0.3 }, { "value": 1.32 }, { "value": -0.14 }, { "value": 0.98 }, { "value": 0.99 },
+          { "value": 1.27 }, { "value": -0.75 }, { "value": 0.12 }, { "value": -1.31 }, { "value": 1.76 }, { "value": 1.82 }, { "value": 1.6 }, { "value": 1.32 },
+          { "value": -0.24 }, { "value": 0.49 }, { "value": -0.7 }, { "value": 0.99 }, { "value": -0.25 }, { "value": -3.26 }, { "value": -1.49 }, { "value": -0.16 },
+          { "value": 1.64 }, { "value": -2.16 }, { "value": -0.3 }, { "value": -2.27 }, { "value": -0.82 }, { "value": -0.19 }, { "value": 0.7 }, { "value": 0.03 },
+          { "value": -2 }, { "value": 0.9 }, { "value": -0.33 }, { "value": 2.79 }, { "value": 0.27 }, { "value": 0.7 }, { "value": 1.43 }, { "value": 0.9 },
+          { "value": -1.42 }, { "value": -1.61 }, { "value": 0.65 }, { "value": 1.03 }, { "value": 1 }, { "value": 2.15 }, { "value": -1.97 }, { "value": -0.33 },
+          { "value": -1.01 }, { "value": 1.19 }, { "value": 0.93 }, { "value": 0.47 }, { "value": -0.93 }, { "value": -0.63 }, { "value": -1.18 }, { "value": -0.91 },
+          { "value": -2.44 }, { "value": 0.05 }, { "value": 0.84 }, { "value": -0.22 }, { "value": -1.42 }, { "value": 2.12 }, { "value": 2.04 }, { "value": -0.85 },
+          { "value": 2.06 }, { "value": 2.05 }, { "value": -0.08 }, { "value": -0.52 }, { "value": -2.08 }, { "value": -0.05 }, { "value": 2.28 }, { "value": 2.01 },
+          { "value": 0.16 }, { "value": 1.48 }, { "value": -0.09 }, { "value": 0.99 }, { "value": -1.88 }, { "value": -0.87 }, { "value": -0.3 }, { "value": 1.52 },
+          { "value": 1.07 }, { "value": -2.48 }, { "value": -0.92 }, { "value": -0.62 }, { "value": -0.62 }, { "value": -1.39 }, { "value": -0.36 }, { "value": 0.59 },
+          { "value": -0.9 }, { "value": 0.07 }, { "value": -2.53 }, { "value": 1.78 }, { "value": 0.43 }, { "value": -1.09 }, { "value": 2.11 }, { "value": 2.1 },
+          { "value": 1.21 }, { "value": -0.74 }, { "value": 1.07 }, { "value": 0.56 }, { "value": -0.78 }, { "value": 1.35 }, { "value": 0.13 }, { "value": -1.81 }
+        ] }
+      ]
+    },
+    {
+      "id": "latency_histogram", "title": "Histogram with 5 ms bins in percent", "category": "distribution",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear", "title": "Latency (ms)" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "histogram", "title": "Requests %", "color": "#28b7a4", "bar_corner_radius": 2, "bar_gap": 1,
+          "histogram": { "bin_width": 5, "normalization": "percent" }, "data": [
+          { "value": 47 }, { "value": 48 }, { "value": 49 }, { "value": 57 }, { "value": 61 }, { "value": 36 }, { "value": 51 }, { "value": 34 },
+          { "value": 40 }, { "value": 40 }, { "value": 38 }, { "value": 66 }, { "value": 26 }, { "value": 24 }, { "value": 25 }, { "value": 48 },
+          { "value": 68 }, { "value": 41 }, { "value": 28 }, { "value": 48 }, { "value": 30 }, { "value": 29 }, { "value": 54 }, { "value": 26 },
+          { "value": 29 }, { "value": 88 }, { "value": 39 }, { "value": 45 }, { "value": 49 }, { "value": 23 }, { "value": 35 }, { "value": 31 },
+          { "value": 25 }, { "value": 34 }, { "value": 35 }, { "value": 58 }, { "value": 30 }, { "value": 62 }, { "value": 77 }, { "value": 30 },
+          { "value": 37 }, { "value": 42 }, { "value": 35 }, { "value": 45 }, { "value": 32 }, { "value": 27 }, { "value": 31 }, { "value": 24 },
+          { "value": 55 }, { "value": 35 }, { "value": 56 }, { "value": 32 }, { "value": 51 }, { "value": 38 }, { "value": 40 }, { "value": 48 },
+          { "value": 62 }, { "value": 49 }, { "value": 36 }, { "value": 66 }, { "value": 26 }, { "value": 48 }, { "value": 35 }, { "value": 50 },
+          { "value": 31 }, { "value": 43 }, { "value": 53 }, { "value": 29 }, { "value": 28 }, { "value": 72 }, { "value": 30 }, { "value": 32 },
+          { "value": 20 }, { "value": 40 }, { "value": 32 }, { "value": 25 }, { "value": 24 }, { "value": 78 }, { "value": 42 }, { "value": 53 },
+          { "value": 40 }, { "value": 41 }, { "value": 38 }, { "value": 60 }, { "value": 58 }, { "value": 27 }, { "value": 25 }, { "value": 28 },
+          { "value": 54 }, { "value": 48 }, { "value": 44 }, { "value": 22 }, { "value": 19 }, { "value": 22 }, { "value": 29 }, { "value": 45 },
+          { "value": 33 }, { "value": 24 }, { "value": 30 }, { "value": 42 }, { "value": 39 }, { "value": 34 }, { "value": 21 }, { "value": 54 },
+          { "value": 61 }, { "value": 51 }, { "value": 71 }, { "value": 34 }, { "value": 38 }, { "value": 34 }, { "value": 21 }, { "value": 22 },
+          { "value": 28 }, { "value": 32 }, { "value": 48 }, { "value": 33 }, { "value": 46 }, { "value": 36 }, { "value": 57 }, { "value": 33 }
+        ] }
+      ]
+    },
+    {
+      "id": "cumulative_histogram", "title": "Cumulative distribution", "category": "distribution",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear", "title": "Daily return %" },
+        { "id": "y", "dimension": "y", "scale": "linear", "domain": [0, 1] }
+      ],
+      "series": [
+        { "kind": "histogram", "title": "Share of days", "color": "#8b6df6", "bar_gap": 1,
+          "histogram": { "bin_width": 0.5, "normalization": "density", "cumulative": true }, "data": [
+          { "value": -0.25 }, { "value": 1.39 }, { "value": -0.38 }, { "value": 1.96 }, { "value": 0.66 }, { "value": -0.38 }, { "value": 0.46 }, { "value": 0.29 },
+          { "value": 0.69 }, { "value": 0.53 }, { "value": -2.53 }, { "value": -0.53 }, { "value": -1.25 }, { "value": 0.52 }, { "value": -1.39 }, { "value": 0.53 },
+          { "value": -0.88 }, { "value": -1.67 }, { "value": -0.15 }, { "value": 0.3 }, { "value": 1.32 }, { "value": -0.14 }, { "value": 0.98 }, { "value": 0.99 },
+          { "value": 1.27 }, { "value": -0.75 }, { "value": 0.12 }, { "value": -1.31 }, { "value": 1.76 }, { "value": 1.82 }, { "value": 1.6 }, { "value": 1.32 },
+          { "value": -0.24 }, { "value": 0.49 }, { "value": -0.7 }, { "value": 0.99 }, { "value": -0.25 }, { "value": -3.26 }, { "value": -1.49 }, { "value": -0.16 },
+          { "value": 1.64 }, { "value": -2.16 }, { "value": -0.3 }, { "value": -2.27 }, { "value": -0.82 }, { "value": -0.19 }, { "value": 0.7 }, { "value": 0.03 },
+          { "value": -2 }, { "value": 0.9 }, { "value": -0.33 }, { "value": 2.79 }, { "value": 0.27 }, { "value": 0.7 }, { "value": 1.43 }, { "value": 0.9 },
+          { "value": -1.42 }, { "value": -1.61 }, { "value": 0.65 }, { "value": 1.03 }, { "value": 1 }, { "value": 2.15 }, { "value": -1.97 }, { "value": -0.33 },
+          { "value": -1.01 }, { "value": 1.19 }, { "value": 0.93 }, { "value": 0.47 }, { "value": -0.93 }, { "value": -0.63 }, { "value": -1.18 }, { "value": -0.91 },
+          { "value": -2.44 }, { "value": 0.05 }, { "value": 0.84 }, { "value": -0.22 }, { "value": -1.42 }, { "value": 2.12 }, { "value": 2.04 }, { "value": -0.85 },
+          { "value": 2.06 }, { "value": 2.05 }, { "value": -0.08 }, { "value": -0.52 }, { "value": -2.08 }, { "value": -0.05 }, { "value": 2.28 }, { "value": 2.01 },
+          { "value": 0.16 }, { "value": 1.48 }, { "value": -0.09 }, { "value": 0.99 }, { "value": -1.88 }, { "value": -0.87 }, { "value": -0.3 }, { "value": 1.52 },
+          { "value": 1.07 }, { "value": -2.48 }, { "value": -0.92 }, { "value": -0.62 }, { "value": -0.62 }, { "value": -1.39 }, { "value": -0.36 }, { "value": 0.59 },
+          { "value": -0.9 }, { "value": 0.07 }, { "value": -2.53 }, { "value": 1.78 }, { "value": 0.43 }, { "value": -1.09 }, { "value": 2.11 }, { "value": 2.1 },
+          { "value": 1.21 }, { "value": -0.74 }, { "value": 1.07 }, { "value": 0.56 }, { "value": -0.78 }, { "value": 1.35 }, { "value": 0.13 }, { "value": -1.81 }
+        ] }
+      ]
+    },
+    {
+      "id": "engagement_heatmap", "title": "Heatmap", "category": "distribution", "grid": false,
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band", "grid_visible": false },
+        { "id": "y", "dimension": "y", "scale": "band", "grid_visible": false }
+      ],
+      "series": [
+        { "kind": "heatmap_grid", "title": "Sessions", "color": "#25a8c7", "heatmap_low_color": "#e0f2fe", "heatmap_high_color": "#0369a1", "data": [
+          { "x": "09", "y": "Mon", "value": 18 }, { "x": "11", "y": "Mon", "value": 33 }, { "x": "13", "y": "Mon", "value": 48 }, { "x": "15", "y": "Mon", "value": 45 }, { "x": "17", "y": "Mon", "value": 60 },
+          { "x": "09", "y": "Tue", "value": 31 }, { "x": "11", "y": "Tue", "value": 46 }, { "x": "13", "y": "Tue", "value": 43 }, { "x": "15", "y": "Tue", "value": 58 }, { "x": "17", "y": "Tue", "value": 73 },
+          { "x": "09", "y": "Wed", "value": 44 }, { "x": "11", "y": "Wed", "value": 41 }, { "x": "13", "y": "Wed", "value": 56 }, { "x": "15", "y": "Wed", "value": 71 }, { "x": "17", "y": "Wed", "value": 68 },
+          { "x": "09", "y": "Thu", "value": 39 }, { "x": "11", "y": "Thu", "value": 54 }, { "x": "13", "y": "Thu", "value": 69 }, { "x": "15", "y": "Thu", "value": 66 }, { "x": "17", "y": "Thu", "value": 81 },
+          { "x": "09", "y": "Fri", "value": 52 }, { "x": "11", "y": "Fri", "value": 67 }, { "x": "13", "y": "Fri", "value": 64 }, { "x": "15", "y": "Fri", "value": 79 }, { "x": "17", "y": "Fri", "value": 94 }
+        ] }
+      ]
+    },
+    {
+      "id": "log_scale", "title": "Logarithmic Y axis", "category": "scale",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "log" }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Registered users", "color": "#4c8bf5", "point_markers": true, "data": [
+          { "x": "2016", "y": 120 }, { "x": "2017", "y": 480 }, { "x": "2018", "y": 1900 }, { "x": "2019", "y": 7200 }, { "x": "2020", "y": 21000 },
+          { "x": "2021", "y": 64000 }, { "x": "2022", "y": 150000 }, { "x": "2023", "y": 390000 }, { "x": "2024", "y": 820000 }
+        ] }
+      ]
+    },
+    {
+      "id": "symlog_scale", "title": "Symmetric log Y axis", "category": "scale",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "symlog" }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Net flow", "color": "#25a8c7", "point_markers": true, "data": [
+          { "x": "W1", "y": -5200 }, { "x": "W2", "y": -840 }, { "x": "W3", "y": -46 }, { "x": "W4", "y": -3 },
+          { "x": "W5", "y": 4 }, { "x": "W6", "y": 62 }, { "x": "W7", "y": 910 }, { "x": "W8", "y": 7300 }
+        ] }
+      ]
+    },
+    {
+      "id": "time_axis", "title": "Time axis", "category": "scale",
+      "horizontal_domain": { "type": "temporal" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "temporal" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Daily orders", "color": "#28b7a4", "interpolation": "monotone", "data": [
+          { "x": 1704067200000, "y": 182 }, { "x": 1704153600000, "y": 205 }, { "x": 1704240000000, "y": 198 }, { "x": 1704326400000, "y": 221 },
+          { "x": 1704412800000, "y": 240 }, { "x": 1704499200000, "y": 176 }, { "x": 1704585600000, "y": 168 }, { "x": 1704672000000, "y": 214 },
+          { "x": 1704758400000, "y": 236 }, { "x": 1704844800000, "y": 229 }, { "x": 1704931200000, "y": 251 }, { "x": 1705017600000, "y": 262 },
+          { "x": 1705104000000, "y": 190 }, { "x": 1705190400000, "y": 181 }, { "x": 1705276800000, "y": 233 }, { "x": 1705363200000, "y": 247 },
+          { "x": 1705449600000, "y": 255 }, { "x": 1705536000000, "y": 249 }, { "x": 1705622400000, "y": 271 }, { "x": 1705708800000, "y": 204 },
+          { "x": 1705795200000, "y": 196 }, { "x": 1705881600000, "y": 258 }, { "x": 1705968000000, "y": 266 }, { "x": 1706054400000, "y": 279 }
+        ] }
+      ]
+    },
+    {
+      "id": "references", "title": "Reference line, region and dot", "category": "scale",
+      "horizontal_domain": { "type": "continuous", "scale": "linear" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "linear" },
+        { "id": "y", "dimension": "y", "scale": "linear" }
+      ],
+      "references": [
+        { "kind": "region", "x_axis_id": "x", "y_axis_id": "y", "x_from": 4, "x_to": 7, "y_from": 0, "y_to": 100, "fill_color": "rgba(228, 161, 27, 0.14)" },
+        { "kind": "line", "axis_id": "y", "value": 70, "color": "#e46f61", "line_width": 1.5, "extend_domain": true },
+        { "kind": "dot", "x_axis_id": "x", "y_axis_id": "y", "x": 9, "y": 82, "color": "#e46f61", "radius": 5 }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Throughput", "color": "#4c8bf5", "data": [
+          { "x": 1, "y": 52 }, { "x": 2, "y": 58 }, { "x": 3, "y": 55 }, { "x": 4, "y": 41 }, { "x": 5, "y": 38 },
+          { "x": 6, "y": 44 }, { "x": 7, "y": 61 }, { "x": 8, "y": 67 }, { "x": 9, "y": 82 }, { "x": 10, "y": 74 }
+        ] }
+      ]
+    },
+    {
+      "id": "reversed_axis", "title": "Reversed Y axis", "category": "scale",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point" },
+        { "id": "y", "dimension": "y", "scale": "linear", "reverse": true, "domain": [1, 10], "zero_line": false }
+      ],
+      "series": [
+        { "kind": "xy_line", "title": "Rank: Aeris", "color": "#4c8bf5", "point_markers": true, "data": [
+          { "x": "W1", "y": 9 }, { "x": "W2", "y": 7 }, { "x": "W3", "y": 6 }, { "x": "W4", "y": 4 }, { "x": "W5", "y": 3 }, { "x": "W6", "y": 1 }
+        ] },
+        { "kind": "xy_line", "title": "Rank: Rival", "color": "#9aa4b2", "point_markers": true, "data": [
+          { "x": "W1", "y": 2 }, { "x": "W2", "y": 2 }, { "x": "W3", "y": 3 }, { "x": "W4", "y": 3 }, { "x": "W5", "y": 4 }, { "x": "W6", "y": 5 }
+        ] }
+      ]
+    },
+    {
+      "id": "three_axes", "title": "Three Y axes on both sides", "category": "scale",
+      "horizontal_domain": { "type": "category", "scale": "band" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "band" },
+        { "id": "y", "dimension": "y", "scale": "linear", "position": "left", "title": "Price" },
+        { "id": "volume", "dimension": "y", "scale": "linear", "position": "right", "title": "Volume", "grid_visible": false },
+        { "id": "volatility", "dimension": "y", "scale": "linear", "position": "right", "title": "Volatility %", "grid_visible": false, "zero_line": false }
+      ],
+      "series": [
+        { "kind": "column", "title": "Volume", "color": "#9aa4b2", "y_axis_id": "volume", "bar_corner_radius": 2, "data": [
+          { "x": "Jan", "y": 820 }, { "x": "Feb", "y": 640 }, { "x": "Mar", "y": 910 }, { "x": "Apr", "y": 1180 }, { "x": "May", "y": 760 }, { "x": "Jun", "y": 990 }
+        ] },
+        { "kind": "xy_line", "title": "Price", "color": "#4c8bf5", "point_markers": true, "data": [
+          { "x": "Jan", "y": 182 }, { "x": "Feb", "y": 176 }, { "x": "Mar", "y": 191 }, { "x": "Apr", "y": 204 }, { "x": "May", "y": 198 }, { "x": "Jun", "y": 213 }
+        ] },
+        { "kind": "xy_line", "title": "Volatility %", "color": "#e4a11b", "line_style": "dashed", "y_axis_id": "volatility", "data": [
+          { "x": "Jan", "y": 18.2 }, { "x": "Feb", "y": 21.5 }, { "x": "Mar", "y": 16.8 }, { "x": "Apr", "y": 24.1 }, { "x": "May", "y": 19.6 }, { "x": "Jun", "y": 15.3 }
+        ] }
+      ]
+    },
+    {
+      "id": "hidden_axis_lines", "title": "Axis lines hidden", "category": "scale",
+      "horizontal_domain": { "type": "category", "scale": "point" },
+      "axes": [
+        { "id": "x", "dimension": "x", "scale": "point", "line_visible": false },
+        { "id": "y", "dimension": "y", "scale": "linear", "line_visible": false }
+      ],
+      "series": [
+        { "kind": "xy_area", "title": "Sessions", "color": "#25a8c7", "interpolation": "monotone", "data": [
+          { "x": "Mon", "y": 32 }, { "x": "Tue", "y": 41 }, { "x": "Wed", "y": 38 }, { "x": "Thu", "y": 52 }, { "x": "Fri", "y": 47 }, { "x": "Sat", "y": 29 }, { "x": "Sun", "y": 24 }
+        ] }
+      ]
+    },
+    {
+      "id": "pie", "title": "Pie", "category": "polar", "grid": false,
+      "horizontal_domain": { "type": "polar" },
+      "axes": [
+        { "id": "x", "dimension": "angle", "scale": "angular_category", "visible": false },
+        { "id": "y", "dimension": "radius", "scale": "radial_linear", "visible": false }
+      ],
+      "series": [
+        { "kind": "pie", "title": "Traffic source", "data_labels": true, "data": [
+          { "x": "Search", "y": 42 }, { "x": "Direct", "y": 23 }, { "x": "Social", "y": 17 }, { "x": "Email", "y": 11 }, { "x": "Other", "y": 7 }
+        ] }
+      ]
+    },
+    {
+      "id": "donut", "title": "Donut with padded slices", "category": "polar", "grid": false,
+      "horizontal_domain": { "type": "polar" },
+      "axes": [
+        { "id": "x", "dimension": "angle", "scale": "angular_category", "visible": false },
+        { "id": "y", "dimension": "radius", "scale": "radial_linear", "visible": false }
+      ],
+      "series": [
+        { "kind": "pie", "title": "Spend", "polar": { "inner_radius": 0.55, "pad_angle": 0.03 }, "data": [
+          { "x": "Cloud", "y": 38 }, { "x": "People", "y": 31 }, { "x": "Tools", "y": 14 }, { "x": "Travel", "y": 9 }, { "x": "Office", "y": 8 }
+        ] }
+      ]
+    },
+    {
+      "id": "half_donut", "title": "Half donut", "category": "polar", "grid": false,
+      "horizontal_domain": { "type": "polar" },
+      "axes": [
+        { "id": "x", "dimension": "angle", "scale": "angular_category", "visible": false },
+        { "id": "y", "dimension": "radius", "scale": "radial_linear", "visible": false }
+      ],
+      "series": [
+        { "kind": "pie", "title": "Seats", "polar": { "start_angle": 3.141592653589793, "end_angle": 0, "inner_radius": 0.5, "pad_angle": 0.02 }, "data": [
+          { "x": "Blue", "y": 182 }, { "x": "Green", "y": 64 }, { "x": "Amber", "y": 41 }, { "x": "Red", "y": 163 }
+        ] }
+      ]
+    },
+    {
+      "id": "radar", "title": "Radar", "category": "polar",
+      "horizontal_domain": { "type": "polar" },
+      "axes": [
+        { "id": "x", "dimension": "angle", "scale": "angular_category" },
+        { "id": "y", "dimension": "radius", "scale": "radial_linear" }
+      ],
+      "series": [
+        { "kind": "radar", "title": "Aeris", "color": "#4c8bf5", "point_markers": true, "data": [
+          { "x": "Speed", "y": 92 }, { "x": "Accuracy", "y": 81 }, { "x": "Coverage", "y": 74 }, { "x": "Cost", "y": 66 }, { "x": "Support", "y": 88 }, { "x": "Ease", "y": 79 }
+        ] },
+        { "kind": "radar", "title": "Baseline", "color": "#e4a11b", "point_markers": true, "data": [
+          { "x": "Speed", "y": 64 }, { "x": "Accuracy", "y": 72 }, { "x": "Coverage", "y": 81 }, { "x": "Cost", "y": 78 }, { "x": "Support", "y": 58 }, { "x": "Ease", "y": 70 }
+        ] }
+      ]
+    },
+    {
+      "id": "polar_area", "title": "Polar area", "category": "polar", "grid": false,
+      "horizontal_domain": { "type": "polar" },
+      "axes": [
+        { "id": "x", "dimension": "angle", "scale": "angular_category", "visible": false },
+        { "id": "y", "dimension": "radius", "scale": "radial_linear", "visible": false }
+      ],
+      "series": [
+        { "kind": "polar_area", "title": "Incidents", "data": [
+          { "x": "Mon", "y": 12 }, { "x": "Tue", "y": 19 }, { "x": "Wed", "y": 15 }, { "x": "Thu", "y": 24 }, { "x": "Fri", "y": 29 }, { "x": "Sat", "y": 9 }, { "x": "Sun", "y": 6 }
+        ] }
+      ]
+    },
+    {
+      "id": "radial_bars", "title": "Radial bars", "category": "polar", "grid": false,
+      "horizontal_domain": { "type": "polar" },
+      "axes": [
+        { "id": "x", "dimension": "angle", "scale": "angular_category", "visible": false },
+        { "id": "y", "dimension": "radius", "scale": "radial_linear", "visible": false }
+      ],
+      "series": [
+        { "kind": "radial_bar", "title": "Goal progress", "polar": { "inner_radius": 0.25 }, "data": [
+          { "x": "Sales", "y": 86 }, { "x": "Hiring", "y": 64 }, { "x": "Uptime", "y": 99 }, { "x": "NPS", "y": 71 }
+        ] }
+      ]
+    },
+    {
+      "id": "funnel", "title": "Funnel", "category": "layout", "grid": false,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "funnel", "title": "Conversion", "color": "#4c8bf5", "data_labels": true, "data": { "type": "funnel", "stages": [
+          { "id": "visit", "label": "Visitors", "value": 120 }, { "id": "interest", "label": "Interested", "value": 89 },
+          { "id": "trial", "label": "Trial", "value": 63 }, { "id": "proposal", "label": "Proposal", "value": 42 }, { "id": "won", "label": "Won", "value": 27 }
+        ] } }
+      ]
+    },
+    {
+      "id": "treemap", "title": "Treemap", "category": "layout", "grid": false,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "treemap", "title": "Market cap, daily change", "color": "#089981", "data_labels": true, "data": { "type": "hierarchy", "nodes": [
+          { "id": "market", "parent": null, "label": "Market", "value": null },
+          { "id": "tech", "parent": "market", "label": "Technology", "value": null },
+          { "id": "finance", "parent": "market", "label": "Finance", "value": null },
+          { "id": "health", "parent": "market", "label": "Health care", "value": null },
+          { "id": "energy", "parent": "market", "label": "Energy", "value": null },
+          { "id": "aapl", "parent": "tech", "label": "AAPL", "value": 3400, "color_value": 1.2 },
+          { "id": "msft", "parent": "tech", "label": "MSFT", "value": 3100, "color_value": 0.6 },
+          { "id": "nvda", "parent": "tech", "label": "NVDA", "value": 2900, "color_value": 3.4 },
+          { "id": "googl", "parent": "tech", "label": "GOOGL", "value": 2100, "color_value": -0.8 },
+          { "id": "jpm", "parent": "finance", "label": "JPM", "value": 580, "color_value": 0.4 },
+          { "id": "bac", "parent": "finance", "label": "BAC", "value": 310, "color_value": -1.1 },
+          { "id": "gs", "parent": "finance", "label": "GS", "value": 160, "color_value": -2.3 },
+          { "id": "lly", "parent": "health", "label": "LLY", "value": 720, "color_value": 2.1 },
+          { "id": "unh", "parent": "health", "label": "UNH", "value": 480, "color_value": -3.0 },
+          { "id": "jnj", "parent": "health", "label": "JNJ", "value": 380, "color_value": 0.2 },
+          { "id": "xom", "parent": "energy", "label": "XOM", "value": 470, "color_value": -0.5 },
+          { "id": "cvx", "parent": "energy", "label": "CVX", "value": 290, "color_value": -1.6 }
+        ] } }
+      ]
+    },
+    {
+      "id": "sankey", "title": "Sankey", "category": "layout", "grid": false,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "sankey", "title": "Acquisition", "color": "#8b6df6", "data_labels": true, "data": { "type": "flow",
+          "nodes": [
+            { "id": "Visitors", "label": "Visitors" }, { "id": "Organic", "label": "Organic" }, { "id": "Paid", "label": "Paid" },
+            { "id": "Trial", "label": "Trial" }, { "id": "Direct", "label": "Direct" }, { "id": "Won", "label": "Won" }
+          ],
+          "links": [
+            { "source": "Visitors", "target": "Organic", "value": 64 }, { "source": "Visitors", "target": "Paid", "value": 42 },
+            { "source": "Organic", "target": "Trial", "value": 39 }, { "source": "Paid", "target": "Trial", "value": 28 },
+            { "source": "Organic", "target": "Direct", "value": 25 }, { "source": "Paid", "target": "Direct", "value": 14 },
+            { "source": "Trial", "target": "Won", "value": 45 }, { "source": "Direct", "target": "Won", "value": 27 }
+          ] } }
+      ]
+    },
+    {
+      "id": "sunburst", "title": "Sunburst", "category": "layout", "grid": false,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "sunburst", "title": "Revenue", "color": "#e4a11b", "data_labels": true, "data": { "type": "hierarchy", "nodes": [
+          { "id": "all", "parent": null, "label": "Revenue", "value": null },
+          { "id": "product", "parent": "all", "label": "Product", "value": null },
+          { "id": "service", "parent": "all", "label": "Services", "value": null },
+          { "id": "other", "parent": "all", "label": "Other", "value": null },
+          { "id": "core", "parent": "product", "label": "Core", "value": 44 },
+          { "id": "mobile", "parent": "product", "label": "Mobile", "value": 24 },
+          { "id": "support", "parent": "service", "label": "Support", "value": 18 },
+          { "id": "advisory", "parent": "service", "label": "Advisory", "value": 10 },
+          { "id": "license", "parent": "other", "label": "Licensing", "value": 8 },
+          { "id": "partner", "parent": "other", "label": "Partners", "value": 6 }
+        ] } }
+      ]
+    },
+    {
+      "id": "gantt", "title": "Gantt schedule", "category": "layout", "grid": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "gantt", "title": "Release plan", "color": "#5470c6", "data": { "type": "gantt", "now": 1768953600000, "tasks": [
+          { "id": "scope", "label": "Scope", "group": "Plan", "start": 1767571200000, "end": 1767916800000, "progress": 1 },
+          { "id": "design", "label": "Design", "group": "Plan", "start": 1767916800000, "end": 1768521600000, "progress": 0.6, "dependencies": ["scope"] },
+          { "id": "signoff", "label": "Sign-off", "group": "Plan", "start": 1768521600000, "end": 1768521600000, "dependencies": ["design"] },
+          { "id": "backend", "label": "Backend", "group": "Build", "start": 1768521600000, "end": 1769731200000, "progress": 0.3, "dependencies": ["signoff"] },
+          { "id": "frontend", "label": "Frontend", "group": "Build", "start": 1768780800000, "end": 1769990400000, "progress": 0.1, "dependencies": ["signoff"] },
+          { "id": "qa", "label": "QA", "group": "Build", "start": 1769990400000, "end": 1770595200000, "dependencies": ["backend", "frontend"] },
+          { "id": "launch", "label": "Launch", "start": 1770681600000, "end": 1770681600000, "dependencies": ["qa"] }
+        ] } }
+      ]
+    },
+    {
+      "id": "calendar_heatmap", "title": "Calendar heatmap", "category": "layout", "grid": false,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "calendar_heatmap", "title": "Daily commits", "color": "#3fbe95", "data": { "type": "calendar", "week_start": 1, "days": [
+          {"date":1735689600000,"value":40},{"date":1735776000000,"value":57},{"date":1735862400000,"value":52},{"date":1735948800000,"value":69},{"date":1736035200000,"value":63},{"date":1736121600000,"value":57},{"date":1736208000000,"value":74},{"date":1736294400000,"value":67},
+          {"date":1736380800000,"value":83},{"date":1736467200000,"value":76},{"date":1736553600000,"value":69},{"date":1736640000000,"value":84},{"date":1736726400000,"value":76},{"date":1736812800000,"value":91},{"date":1736899200000,"value":82},{"date":1736985600000,"value":73},
+          {"date":1737072000000,"value":86},{"date":1737158400000,"value":76},{"date":1737244800000,"value":89},{"date":1737331200000,"value":79},{"date":1737417600000,"value":68},{"date":1737504000000,"value":80},{"date":1737590400000,"value":68},{"date":1737676800000,"value":57},
+          {"date":1737763200000,"value":68},{"date":1737849600000,"value":56},{"date":1737936000000,"value":67},{"date":1738022400000,"value":54},{"date":1738108800000,"value":42},{"date":1738195200000,"value":53},{"date":1738281600000,"value":40},{"date":1738368000000,"value":51},
+          {"date":1738454400000,"value":39},{"date":1738540800000,"value":27},{"date":1738627200000,"value":38},{"date":1738713600000,"value":27},{"date":1738800000000,"value":38},{"date":1738886400000,"value":27},{"date":1738972800000,"value":17},{"date":1739059200000,"value":29},
+          {"date":1739145600000,"value":19},{"date":1739232000000,"value":32},{"date":1739318400000,"value":23},{"date":1739404800000,"value":14},{"date":1739491200000,"value":28},{"date":1739577600000,"value":20},{"date":1739664000000,"value":12},{"date":1739750400000,"value":28},
+          {"date":1739836800000,"value":21},{"date":1739923200000,"value":37},{"date":1740009600000,"value":30},{"date":1740096000000,"value":24},{"date":1740182400000,"value":40},{"date":1740268800000,"value":34},{"date":1740355200000,"value":52},{"date":1740441600000,"value":46},
+          {"date":1740528000000,"value":40},{"date":1740614400000,"value":58},{"date":1740700800000,"value":52},{"date":1740787200000,"value":69},{"date":1740873600000,"value":63},{"date":1740960000000,"value":57},{"date":1741046400000,"value":74},{"date":1741132800000,"value":68},
+          {"date":1741219200000,"value":84},{"date":1741305600000,"value":77},{"date":1741392000000,"value":70},{"date":1741478400000,"value":86},{"date":1741564800000,"value":78},{"date":1741651200000,"value":69},{"date":1741737600000,"value":84},{"date":1741824000000,"value":75},
+          {"date":1741910400000,"value":89},{"date":1741996800000,"value":79},{"date":1742083200000,"value":69},{"date":1742169600000,"value":82},{"date":1742256000000,"value":71},{"date":1742342400000,"value":83},{"date":1742428800000,"value":72},{"date":1742515200000,"value":60},
+          {"date":1742601600000,"value":71},{"date":1742688000000,"value":59},{"date":1742774400000,"value":70},{"date":1742860800000,"value":58},{"date":1742947200000,"value":46},{"date":1743033600000,"value":56},{"date":1743120000000,"value":44},{"date":1743206400000,"value":55},
+          {"date":1743292800000,"value":43},{"date":1743379200000,"value":31},{"date":1743465600000,"value":42},{"date":1743552000000,"value":30},{"date":1743638400000,"value":19},{"date":1743724800000,"value":30},{"date":1743811200000,"value":19},{"date":1743897600000,"value":32},
+          {"date":1743984000000,"value":22},{"date":1744070400000,"value":12},{"date":1744156800000,"value":25},{"date":1744243200000,"value":16},{"date":1744329600000,"value":30},{"date":1744416000000,"value":22},{"date":1744502400000,"value":14},{"date":1744588800000,"value":29},
+          {"date":1744675200000,"value":22},{"date":1744761600000,"value":38},{"date":1744848000000,"value":31},{"date":1744934400000,"value":24},{"date":1745020800000,"value":41},{"date":1745107200000,"value":35},{"date":1745193600000,"value":52},{"date":1745280000000,"value":46},
+          {"date":1745366400000,"value":40},{"date":1745452800000,"value":58},{"date":1745539200000,"value":52},{"date":1745625600000,"value":46},{"date":1745712000000,"value":64},{"date":1745798400000,"value":58},{"date":1745884800000,"value":75},{"date":1745971200000,"value":68},
+          {"date":1746057600000,"value":62},{"date":1746144000000,"value":78},{"date":1746230400000,"value":71},{"date":1746316800000,"value":87},{"date":1746403200000,"value":79},{"date":1746489600000,"value":71},{"date":1746576000000,"value":86},{"date":1746662400000,"value":77},
+          {"date":1746748800000,"value":91},{"date":1746835200000,"value":81},{"date":1746921600000,"value":72},{"date":1747008000000,"value":84},{"date":1747094400000,"value":74},{"date":1747180800000,"value":86},{"date":1747267200000,"value":75},{"date":1747353600000,"value":64},
+          {"date":1747440000000,"value":75},{"date":1747526400000,"value":63},{"date":1747612800000,"value":51},{"date":1747699200000,"value":62},{"date":1747785600000,"value":50},{"date":1747872000000,"value":60},{"date":1747958400000,"value":48},{"date":1748044800000,"value":36},
+          {"date":1748131200000,"value":46},{"date":1748217600000,"value":34},{"date":1748304000000,"value":45},{"date":1748390400000,"value":33},{"date":1748476800000,"value":22},{"date":1748563200000,"value":34},{"date":1748649600000,"value":22},{"date":1748736000000,"value":35},
+          {"date":1748822400000,"value":24},{"date":1748908800000,"value":14},{"date":1748995200000,"value":27},{"date":1749081600000,"value":18},{"date":1749168000000,"value":32},{"date":1749254400000,"value":23},{"date":1749340800000,"value":15},{"date":1749427200000,"value":30},
+          {"date":1749513600000,"value":23},{"date":1749600000000,"value":15},{"date":1749686400000,"value":31},{"date":1749772800000,"value":25},{"date":1749859200000,"value":41},{"date":1749945600000,"value":35},{"date":1750032000000,"value":29},{"date":1750118400000,"value":46},
+          {"date":1750204800000,"value":41},{"date":1750291200000,"value":58},{"date":1750377600000,"value":52},{"date":1750464000000,"value":46},{"date":1750550400000,"value":64},{"date":1750636800000,"value":58},{"date":1750723200000,"value":75},{"date":1750809600000,"value":69},
+          {"date":1750896000000,"value":62},{"date":1750982400000,"value":79},{"date":1751068800000,"value":72},{"date":1751155200000,"value":88},{"date":1751241600000,"value":80},{"date":1751328000000,"value":73},{"date":1751414400000,"value":87},{"date":1751500800000,"value":79},
+          {"date":1751587200000,"value":70},{"date":1751673600000,"value":84},{"date":1751760000000,"value":74},{"date":1751846400000,"value":87},{"date":1751932800000,"value":77},{"date":1752019200000,"value":66},{"date":1752105600000,"value":78},{"date":1752192000000,"value":67},
+          {"date":1752278400000,"value":78},{"date":1752364800000,"value":67},{"date":1752451200000,"value":55},{"date":1752537600000,"value":66},{"date":1752624000000,"value":53},{"date":1752710400000,"value":64},{"date":1752796800000,"value":52},{"date":1752883200000,"value":39},
+          {"date":1752969600000,"value":50},{"date":1753056000000,"value":38},{"date":1753142400000,"value":49},{"date":1753228800000,"value":37},{"date":1753315200000,"value":25},{"date":1753401600000,"value":37},{"date":1753488000000,"value":26},{"date":1753574400000,"value":15},
+          {"date":1753660800000,"value":27},{"date":1753747200000,"value":17},{"date":1753833600000,"value":30},{"date":1753920000000,"value":20},{"date":1754006400000,"value":11},{"date":1754092800000,"value":25},{"date":1754179200000,"value":17},{"date":1754265600000,"value":32},
+          {"date":1754352000000,"value":24},{"date":1754438400000,"value":16},{"date":1754524800000,"value":32},{"date":1754611200000,"value":25},{"date":1754697600000,"value":42},{"date":1754784000000,"value":36},{"date":1754870400000,"value":30},{"date":1754956800000,"value":47},
+          {"date":1755043200000,"value":41},{"date":1755129600000,"value":58},{"date":1755216000000,"value":52},{"date":1755302400000,"value":47},{"date":1755388800000,"value":64},{"date":1755475200000,"value":58},{"date":1755561600000,"value":52},{"date":1755648000000,"value":69},
+          {"date":1755734400000,"value":63},{"date":1755820800000,"value":80},{"date":1755907200000,"value":73},{"date":1755993600000,"value":66},{"date":1756080000000,"value":82},{"date":1756166400000,"value":74},{"date":1756252800000,"value":89},{"date":1756339200000,"value":81},
+          {"date":1756425600000,"value":72},{"date":1756512000000,"value":86},{"date":1756598400000,"value":76},{"date":1756684800000,"value":90},{"date":1756771200000,"value":80},{"date":1756857600000,"value":69},{"date":1756944000000,"value":81},{"date":1757030400000,"value":70},
+          {"date":1757116800000,"value":82},{"date":1757203200000,"value":70},{"date":1757289600000,"value":58},{"date":1757376000000,"value":69},{"date":1757462400000,"value":57},{"date":1757548800000,"value":45},{"date":1757635200000,"value":56},{"date":1757721600000,"value":43},
+          {"date":1757808000000,"value":54},{"date":1757894400000,"value":42},{"date":1757980800000,"value":30},{"date":1758067200000,"value":41},{"date":1758153600000,"value":29},{"date":1758240000000,"value":40},{"date":1758326400000,"value":29},{"date":1758412800000,"value":18},
+          {"date":1758499200000,"value":30},{"date":1758585600000,"value":19},{"date":1758672000000,"value":32},{"date":1758758400000,"value":22},{"date":1758844800000,"value":13},{"date":1758931200000,"value":27},{"date":1759017600000,"value":18},{"date":1759104000000,"value":33},
+          {"date":1759190400000,"value":25},{"date":1759276800000,"value":18},{"date":1759363200000,"value":33},{"date":1759449600000,"value":26},{"date":1759536000000,"value":20},{"date":1759622400000,"value":36},{"date":1759708800000,"value":30},{"date":1759795200000,"value":47},
+          {"date":1759881600000,"value":41},{"date":1759968000000,"value":35},{"date":1760054400000,"value":53},{"date":1760140800000,"value":47},{"date":1760227200000,"value":64},{"date":1760313600000,"value":58},{"date":1760400000000,"value":53},{"date":1760486400000,"value":70},
+          {"date":1760572800000,"value":64},{"date":1760659200000,"value":80},{"date":1760745600000,"value":74},{"date":1760832000000,"value":67},{"date":1760918400000,"value":83},{"date":1761004800000,"value":75},{"date":1761091200000,"value":90},{"date":1761177600000,"value":82},
+          {"date":1761264000000,"value":74},{"date":1761350400000,"value":88},{"date":1761436800000,"value":79},{"date":1761523200000,"value":69},{"date":1761609600000,"value":82},{"date":1761696000000,"value":72},{"date":1761782400000,"value":84},{"date":1761868800000,"value":73},
+          {"date":1761955200000,"value":62},{"date":1762041600000,"value":74},{"date":1762128000000,"value":62},{"date":1762214400000,"value":73},{"date":1762300800000,"value":61},{"date":1762387200000,"value":49},{"date":1762473600000,"value":59},{"date":1762560000000,"value":47},
+          {"date":1762646400000,"value":58},{"date":1762732800000,"value":45},{"date":1762819200000,"value":33},{"date":1762905600000,"value":44},{"date":1762992000000,"value":32},{"date":1763078400000,"value":43},{"date":1763164800000,"value":32},{"date":1763251200000,"value":21},
+          {"date":1763337600000,"value":33},{"date":1763424000000,"value":22},{"date":1763510400000,"value":12},{"date":1763596800000,"value":25},{"date":1763683200000,"value":15},{"date":1763769600000,"value":29},{"date":1763856000000,"value":20},{"date":1763942400000,"value":12},
+          {"date":1764028800000,"value":26},{"date":1764115200000,"value":19},{"date":1764201600000,"value":34},{"date":1764288000000,"value":27},{"date":1764374400000,"value":20},{"date":1764460800000,"value":37},{"date":1764547200000,"value":30},{"date":1764633600000,"value":47},
+          {"date":1764720000000,"value":41},{"date":1764806400000,"value":35},{"date":1764892800000,"value":53},{"date":1764979200000,"value":47},{"date":1765065600000,"value":64},{"date":1765152000000,"value":59},{"date":1765238400000,"value":53},{"date":1765324800000,"value":70},
+          {"date":1765411200000,"value":64},{"date":1765497600000,"value":58},{"date":1765584000000,"value":74},{"date":1765670400000,"value":68},{"date":1765756800000,"value":84},{"date":1765843200000,"value":76},{"date":1765929600000,"value":69},{"date":1766016000000,"value":84},
+          {"date":1766102400000,"value":76},{"date":1766188800000,"value":90},{"date":1766275200000,"value":81},{"date":1766361600000,"value":72},{"date":1766448000000,"value":85},{"date":1766534400000,"value":75},{"date":1766620800000,"value":87},{"date":1766707200000,"value":76},
+          {"date":1766793600000,"value":65},{"date":1766880000000,"value":77},{"date":1766966400000,"value":65},{"date":1767052800000,"value":77},{"date":1767139200000,"value":65}
+        ] } }
+      ]
+    },
+    {
+      "id": "marimekko", "title": "Marimekko", "category": "layout", "grid": false,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "marimekko", "title": "Assets by region", "color": "#5070dd", "data": { "type": "mosaic", "cells": [
+          { "column": "North America", "segment": "Equities", "value": 52 }, { "column": "North America", "segment": "Bonds", "value": 31 }, { "column": "North America", "segment": "Cash", "value": 9 },
+          { "column": "Europe", "segment": "Equities", "value": 28 }, { "column": "Europe", "segment": "Bonds", "value": 30 }, { "column": "Europe", "segment": "Cash", "value": 7 },
+          { "column": "Asia", "segment": "Equities", "value": 34 }, { "column": "Asia", "segment": "Bonds", "value": 12 }, { "column": "Asia", "segment": "Cash", "value": 6 },
+          { "column": "Latin America", "segment": "Equities", "value": 9 }, { "column": "Latin America", "segment": "Bonds", "value": 6 }, { "column": "Latin America", "segment": "Cash", "value": 3 }
+        ] } }
+      ]
+    },
+    {
+      "id": "gauge", "title": "Gauge", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "gauge", "title": "CPU load", "color": "#5070dd", "data": { "type": "gauge",
+          "value": 62.5, "min": 0, "max": 100, "label": "CPU load", "unit": "%", "progress": true,
+          "bands": [
+            { "to": 30, "color": "#67e0e3", "label": "Low" },
+            { "to": 70, "color": "#37a2da", "label": "Normal" },
+            { "to": 100, "color": "#fd666d", "label": "High" }
+          ] } }
+      ]
+    },
+    {
+      "id": "chord", "title": "Chord", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "chord", "title": "Trade flows", "color": "#5070dd", "data": { "type": "graph",
+          "nodes": [
+            { "id": "us", "label": "US" }, { "id": "eu", "label": "EU" }, { "id": "cn", "label": "China" },
+            { "id": "jp", "label": "Japan" }, { "id": "mx", "label": "Mexico" }
+          ],
+          "edges": [
+            { "source": "us", "target": "eu", "value": 32 }, { "source": "eu", "target": "us", "value": 28 },
+            { "source": "cn", "target": "us", "value": 41 }, { "source": "us", "target": "cn", "value": 15 },
+            { "source": "cn", "target": "eu", "value": 30 }, { "source": "eu", "target": "cn", "value": 22 },
+            { "source": "jp", "target": "us", "value": 14 }, { "source": "cn", "target": "jp", "value": 17 },
+            { "source": "mx", "target": "us", "value": 26 }, { "source": "us", "target": "mx", "value": 21 }
+          ] } }
+      ]
+    },
+    {
+      "id": "tree", "title": "Tree", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "tree", "title": "Market hierarchy", "color": "#5070dd", "data": { "type": "hierarchy", "nodes": [
+          { "id": "markets", "parent": null, "label": "Markets", "value": null },
+          { "id": "equities", "parent": "markets", "label": "Equities", "value": null },
+          { "id": "rates", "parent": "markets", "label": "Rates", "value": null },
+          { "id": "fx", "parent": "markets", "label": "FX", "value": null },
+          { "id": "us_eq", "parent": "equities", "label": "US", "value": 42 },
+          { "id": "eu_eq", "parent": "equities", "label": "Europe", "value": 24 },
+          { "id": "asia_eq", "parent": "equities", "label": "Asia", "value": 18 },
+          { "id": "ust", "parent": "rates", "label": "Treasuries", "value": 30 },
+          { "id": "bund", "parent": "rates", "label": "Bunds", "value": 14 },
+          { "id": "eurusd", "parent": "fx", "label": "EUR/USD", "value": 16 },
+          { "id": "usdjpy", "parent": "fx", "label": "USD/JPY", "value": 11 },
+          { "id": "gbpusd", "parent": "fx", "label": "GBP/USD", "value": 7 }
+        ] } }
+      ]
+    },
+    {
+      "id": "dendrogram", "title": "Dendrogram", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "dendrogram", "title": "Market hierarchy", "color": "#5070dd", "hierarchy_orientation": "vertical", "data": { "type": "hierarchy", "nodes": [
+          { "id": "markets", "parent": null, "label": "Markets", "value": null },
+          { "id": "equities", "parent": "markets", "label": "Equities", "value": null },
+          { "id": "rates", "parent": "markets", "label": "Rates", "value": null },
+          { "id": "fx", "parent": "markets", "label": "FX", "value": null },
+          { "id": "us_eq", "parent": "equities", "label": "US", "value": 42 },
+          { "id": "eu_eq", "parent": "equities", "label": "Europe", "value": 24 },
+          { "id": "asia_eq", "parent": "equities", "label": "Asia", "value": 18 },
+          { "id": "ust", "parent": "rates", "label": "Treasuries", "value": 30 },
+          { "id": "bund", "parent": "rates", "label": "Bunds", "value": 14 },
+          { "id": "eurusd", "parent": "fx", "label": "EUR/USD", "value": 16 },
+          { "id": "usdjpy", "parent": "fx", "label": "USD/JPY", "value": 11 },
+          { "id": "gbpusd", "parent": "fx", "label": "GBP/USD", "value": 7 }
+        ] } }
+      ]
+    },
+    {
+      "id": "circle_packing", "title": "Circle packing", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "circle_packing", "title": "Exposure by market", "color": "#5070dd", "data": { "type": "hierarchy", "nodes": [
+          { "id": "markets", "parent": null, "label": "Markets", "value": null },
+          { "id": "equities", "parent": "markets", "label": "Equities", "value": null },
+          { "id": "rates", "parent": "markets", "label": "Rates", "value": null },
+          { "id": "fx", "parent": "markets", "label": "FX", "value": null },
+          { "id": "us_eq", "parent": "equities", "label": "US", "value": 42 },
+          { "id": "eu_eq", "parent": "equities", "label": "Europe", "value": 24 },
+          { "id": "asia_eq", "parent": "equities", "label": "Asia", "value": 18 },
+          { "id": "ust", "parent": "rates", "label": "Treasuries", "value": 30 },
+          { "id": "bund", "parent": "rates", "label": "Bunds", "value": 14 },
+          { "id": "eurusd", "parent": "fx", "label": "EUR/USD", "value": 16 },
+          { "id": "usdjpy", "parent": "fx", "label": "USD/JPY", "value": 11 },
+          { "id": "gbpusd", "parent": "fx", "label": "GBP/USD", "value": 7 }
+        ] } }
+      ]
+    },
+    {
+      "id": "icicle", "title": "Icicle", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "icicle", "title": "Exposure by market", "color": "#5070dd", "data": { "type": "hierarchy", "nodes": [
+          { "id": "markets", "parent": null, "label": "Markets", "value": null },
+          { "id": "equities", "parent": "markets", "label": "Equities", "value": null },
+          { "id": "rates", "parent": "markets", "label": "Rates", "value": null },
+          { "id": "fx", "parent": "markets", "label": "FX", "value": null },
+          { "id": "us_eq", "parent": "equities", "label": "US", "value": 42 },
+          { "id": "eu_eq", "parent": "equities", "label": "Europe", "value": 24 },
+          { "id": "asia_eq", "parent": "equities", "label": "Asia", "value": 18 },
+          { "id": "ust", "parent": "rates", "label": "Treasuries", "value": 30 },
+          { "id": "bund", "parent": "rates", "label": "Bunds", "value": 14 },
+          { "id": "eurusd", "parent": "fx", "label": "EUR/USD", "value": 16 },
+          { "id": "usdjpy", "parent": "fx", "label": "USD/JPY", "value": 11 },
+          { "id": "gbpusd", "parent": "fx", "label": "GBP/USD", "value": 7 }
+        ] } }
+      ]
+    },
+    {
+      "id": "network", "title": "Network", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "network", "title": "Counterparty network", "color": "#5070dd", "data": { "type": "graph",
+          "nodes": [
+            { "id": "jpm", "label": "JPM", "category": "bank", "value": 40 },
+            { "id": "gs", "label": "GS", "category": "bank", "value": 32 },
+            { "id": "ms", "label": "MS", "category": "bank", "value": 28 },
+            { "id": "citi", "label": "Citi", "category": "bank", "value": 24 },
+            { "id": "bx", "label": "Blackstone", "category": "fund", "value": 18 },
+            { "id": "brk", "label": "Berkshire", "category": "fund", "value": 22 },
+            { "id": "vg", "label": "Vanguard", "category": "fund", "value": 30 },
+            { "id": "cme", "label": "CME", "category": "venue", "value": 26 },
+            { "id": "ice", "label": "ICE", "category": "venue", "value": 16 },
+            { "id": "lch", "label": "LCH", "category": "venue", "value": 14 },
+            { "id": "pimco", "label": "PIMCO", "category": "fund", "value": 12 },
+            { "id": "bofa", "label": "BofA", "category": "bank", "value": 26 }
+          ],
+          "edges": [
+            { "source": "jpm", "target": "gs" }, { "source": "jpm", "target": "ms" }, { "source": "jpm", "target": "cme" },
+            { "source": "gs", "target": "ms" }, { "source": "gs", "target": "bx" }, { "source": "ms", "target": "vg" },
+            { "source": "citi", "target": "jpm" }, { "source": "citi", "target": "ice" }, { "source": "bofa", "target": "citi" },
+            { "source": "bofa", "target": "lch" }, { "source": "brk", "target": "bofa" }, { "source": "vg", "target": "pimco" },
+            { "source": "cme", "target": "lch" }, { "source": "ice", "target": "lch" }, { "source": "bx", "target": "pimco" },
+            { "source": "gs", "target": "cme" }
+          ] } }
+      ]
+    },
+    {
+      "id": "venn", "title": "Venn", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "venn", "title": "Desk coverage", "color": "#5070dd", "data": { "type": "sets",
+          "sets": [
+            { "sets": ["Equities"], "size": 18 },
+            { "sets": ["Rates"], "size": 14 },
+            { "sets": ["Credit"], "size": 12 },
+            { "sets": ["Equities", "Rates"], "size": 6 },
+            { "sets": ["Equities", "Credit"], "size": 4 },
+            { "sets": ["Rates", "Credit"], "size": 5 },
+            { "sets": ["Equities", "Rates", "Credit"], "size": 3 }
+          ] } }
+      ]
+    },
+    {
+      "id": "word_cloud", "title": "Word cloud", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "word_cloud", "title": "Desk chatter", "color": "#5070dd", "data": { "type": "words",
+          "words": [
+            { "text": "liquidity", "weight": 40 }, { "text": "volatility", "weight": 34 },
+            { "text": "spread", "weight": 28 }, { "text": "gamma", "weight": 22 },
+            { "text": "basis", "weight": 18, "color": "#3ba272" }, { "text": "coupon", "weight": 15 },
+            { "text": "duration", "weight": 13 }, { "text": "convexity", "weight": 11 },
+            { "text": "carry", "weight": 9 }, { "text": "roll", "weight": 8 },
+            { "text": "hedge", "weight": 7 }, { "text": "margin", "weight": 6 },
+            { "text": "repo", "weight": 5 }, { "text": "auction", "weight": 4 },
+            { "text": "fixing", "weight": 3 }
+          ] } }
+      ]
+    },
+    {
+      "id": "choropleth", "title": "Choropleth", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "choropleth", "title": "Revenue growth %", "color": "#5070dd", "data": { "type": "geo",
+          "projection": { "type": "equal_earth" },
+          "values": { "west": 2.5, "central": 6.0, "east": 9.5, "north": 4.0, "south": -1.5 },
+          "geojson": { "type": "FeatureCollection", "features": [
+            { "type": "Feature", "id": "west", "properties": { "name": "West" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 40], [0, 40], [0, 55], [-10, 55], [-10, 40]]] } },
+            { "type": "Feature", "id": "central", "properties": { "name": "Central" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[0, 40], [10, 40], [10, 55], [0, 55], [0, 40]], [[3, 45], [3, 49], [7, 49], [7, 45], [3, 45]]] } },
+            { "type": "Feature", "id": "east", "properties": { "name": "East" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[10, 40], [22, 40], [22, 55], [10, 55], [10, 40]]] } },
+            { "type": "Feature", "id": "north", "properties": { "name": "North" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 55], [22, 55], [22, 66], [-10, 66], [-10, 55]]] } },
+            { "type": "Feature", "id": "south", "properties": { "name": "South" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 32], [22, 32], [22, 40], [-10, 40], [-10, 32]]] } },
+            { "type": "Feature", "id": "isles", "properties": { "name": "Isles" }, "geometry": { "type": "MultiPolygon",
+              "coordinates": [[[[24, 58], [27, 58], [27, 61], [24, 61], [24, 58]]], [[[25, 48], [28, 48], [28, 51], [25, 51], [25, 48]]]] } }
+          ] } } }
+      ]
+    },
+    {
+      "id": "bubble_map", "title": "Bubble map", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "choropleth", "title": "Regions", "color": "#91a7e0", "data": { "type": "geo",
+          "projection": { "type": "equal_earth" },
+          "geojson": { "type": "FeatureCollection", "features": [
+            { "type": "Feature", "id": "west", "properties": { "name": "West" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 40], [0, 40], [0, 55], [-10, 55], [-10, 40]]] } },
+            { "type": "Feature", "id": "central", "properties": { "name": "Central" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[0, 40], [10, 40], [10, 55], [0, 55], [0, 40]]] } },
+            { "type": "Feature", "id": "east", "properties": { "name": "East" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[10, 40], [22, 40], [22, 55], [10, 55], [10, 40]]] } },
+            { "type": "Feature", "id": "north", "properties": { "name": "North" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 55], [22, 55], [22, 66], [-10, 66], [-10, 55]]] } }
+          ] } } },
+        { "kind": "bubble_map", "title": "Desk headcount", "color": "#ee6666", "data": { "type": "geo_points",
+          "points": [
+            { "id": "west", "at": "west", "value": 40 }, { "id": "central", "at": "central", "value": 120 },
+            { "id": "east", "at": "east", "value": 75 }, { "id": "north", "at": "north", "value": 20 },
+            { "id": "port", "label": "Port", "at": [5, 43], "value": 55, "color": "#3ba272" }
+          ] } }
+      ]
+    },
+    {
+      "id": "flow_map", "title": "Flow map", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "choropleth", "title": "Regions", "color": "#91a7e0", "data": { "type": "geo",
+          "projection": { "type": "equal_earth" },
+          "geojson": { "type": "FeatureCollection", "features": [
+            { "type": "Feature", "id": "west", "properties": { "name": "West" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 40], [0, 40], [0, 55], [-10, 55], [-10, 40]]] } },
+            { "type": "Feature", "id": "central", "properties": { "name": "Central" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[0, 40], [10, 40], [10, 55], [0, 55], [0, 40]]] } },
+            { "type": "Feature", "id": "east", "properties": { "name": "East" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[10, 40], [22, 40], [22, 55], [10, 55], [10, 40]]] } },
+            { "type": "Feature", "id": "north", "properties": { "name": "North" }, "geometry": { "type": "Polygon",
+              "coordinates": [[[-10, 55], [22, 55], [22, 66], [-10, 66], [-10, 55]]] } }
+          ] } } },
+        { "kind": "flow_map", "title": "Order flow", "color": "#ee6666", "data": { "type": "geo_links", "arrows": true,
+          "links": [
+            { "id": "w-e", "source": "west", "target": "east", "value": 80 },
+            { "id": "n-c", "source": "north", "target": "central", "value": 35 },
+            { "id": "e-n", "source": "east", "target": "north", "value": 15 },
+            { "id": "port", "source": [5, 43], "target": "west", "source_label": "Port", "value": 50 }
+          ] } }
+      ]
+    },
+    {
+      "id": "bar_3d", "title": "3D bars", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "bar_3d", "title": "Quarterly revenue", "color": "#5470c6", "data": { "type": "points_3d",
+          "x_axis": { "name": "Quarter", "categories": ["Q1", "Q2", "Q3", "Q4"] },
+          "y_axis": { "name": "Region", "categories": ["North", "South", "West"] },
+          "z_axis": { "name": "Revenue" },
+          "points": [
+            { "x": 0, "y": 0, "z": 4 }, { "x": 0, "y": 1, "z": 7 }, { "x": 0, "y": 2, "z": 5 },
+            { "x": 1, "y": 0, "z": 6 }, { "x": 1, "y": 1, "z": 9 }, { "x": 1, "y": 2, "z": 3 },
+            { "x": 2, "y": 0, "z": 8 }, { "x": 2, "y": 1, "z": 5 }, { "x": 2, "y": 2, "z": 6 },
+            { "x": 3, "y": 0, "z": 10 }, { "x": 3, "y": 1, "z": 6 }, { "x": 3, "y": 2, "z": 4 }
+          ] } }
+      ]
+    },
+    {
+      "id": "scatter_3d", "title": "3D scatter", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "scatter_3d", "title": "Runs", "color": "#91cc75", "camera_3d": { "alpha": 30, "beta": -45 },
+          "data": { "type": "points_3d", "size": 12,
+          "x_axis": { "name": "Distance" }, "y_axis": { "name": "Cost" }, "z_axis": { "name": "Score" },
+          "points": [
+            { "x": 0, "y": 0, "z": 0, "label": "zero" }, { "x": 100, "y": 50, "z": 10, "label": "far top" },
+            { "x": 20, "y": 40, "z": 8, "label": "A" }, { "x": 80, "y": 10, "z": 2, "label": "B" },
+            { "x": 50, "y": 25, "z": 5, "label": "center" }, { "x": 90, "y": 45, "z": 1, "label": "C" },
+            { "x": 10, "y": 5, "z": 9, "label": "D" }
+          ] } }
+      ]
+    },
+    {
+      "id": "line_3d", "title": "3D line", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "line_3d", "title": "Route", "color": "#ee6666", "data": { "type": "points_3d",
+          "points": [
+            { "x": 0, "y": 0, "z": 0 }, { "x": 1, "y": 2, "z": 1 }, { "x": 2, "y": 0, "z": 2 },
+            { "x": 3, "y": 2, "z": 3 }, { "x": 4, "y": 0, "z": 4 }, { "x": 5, "y": 2, "z": 5 }
+          ] } }
+      ]
+    },
+    {
+      "id": "surface_3d", "title": "3D surface", "category": "layout", "grid": false, "complete_only": true,
+      "horizontal_domain": { "type": "layout" },
+      "layout_series": [
+        { "kind": "surface_3d", "title": "Saddle", "data": { "type": "surface",
+          "x": [-3, -2, -1, 0, 1, 2, 3], "y": [-3, -2, -1, 0, 1, 2, 3],
+          "z": [
+            0, -1.67, -2.67, -3, -2.67, -1.67, 0,
+            1.67, 0, -1, -1.33, -1, 0, 1.67,
+            2.67, 1, 0, -0.33, 0, 1, 2.67,
+            3, 1.33, 0.33, 0, 0.33, 1.33, 3,
+            2.67, 1, 0, -0.33, 0, 1, 2.67,
+            1.67, 0, -1, -1.33, -1, 0, 1.67,
+            0, -1.67, -2.67, -3, -2.67, -1.67, 0
+          ],
+          "x_axis": { "name": "x" }, "y_axis": { "name": "y" }, "z_axis": { "name": "z" },
+          "colors": ["#313695", "#74add1", "#e0f3f8", "#fdae61", "#d73027"] } }
+      ]
+    },
+    {
+    "id": "violin_regional",
+    "title": "Violin: response time by region",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "category",
+        "scale": "band"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "band"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "violin",
+            "title": "Response ms",
+            "color": "#4c8bf5",
+            "stats": {
+                "violin_overlay": "box"
+            },
+            "data": [
+                {
+                    "x": "North",
+                    "y": 49.73
+                },
+                {
+                    "x": "North",
+                    "y": 43.25
+                },
+                {
+                    "x": "North",
+                    "y": 37.25
+                },
+                {
+                    "x": "North",
+                    "y": 42
+                },
+                {
+                    "x": "North",
+                    "y": 49.49
+                },
+                {
+                    "x": "North",
+                    "y": 37.89
+                },
+                {
+                    "x": "North",
+                    "y": 49.01
+                },
+                {
+                    "x": "North",
+                    "y": 34.57
+                },
+                {
+                    "x": "North",
+                    "y": 42.66
+                },
+                {
+                    "x": "North",
+                    "y": 39.7
+                },
+                {
+                    "x": "North",
+                    "y": 48.46
+                },
+                {
+                    "x": "North",
+                    "y": 45.47
+                },
+                {
+                    "x": "North",
+                    "y": 38.14
+                },
+                {
+                    "x": "North",
+                    "y": 35.06
+                },
+                {
+                    "x": "South",
+                    "y": 57.16
+                },
+                {
+                    "x": "South",
+                    "y": 56.04
+                },
+                {
+                    "x": "South",
+                    "y": 56.89
+                },
+                {
+                    "x": "South",
+                    "y": 52.45
+                },
+                {
+                    "x": "South",
+                    "y": 43.24
+                },
+                {
+                    "x": "South",
+                    "y": 57.86
+                },
+                {
+                    "x": "South",
+                    "y": 50.15
+                },
+                {
+                    "x": "South",
+                    "y": 56.59
+                },
+                {
+                    "x": "South",
+                    "y": 60.08
+                },
+                {
+                    "x": "South",
+                    "y": 47.86
+                },
+                {
+                    "x": "South",
+                    "y": 56.23
+                },
+                {
+                    "x": "South",
+                    "y": 58.96
+                },
+                {
+                    "x": "South",
+                    "y": 49.97
+                },
+                {
+                    "x": "South",
+                    "y": 61.27
+                },
+                {
+                    "x": "East",
+                    "y": 47.65
+                },
+                {
+                    "x": "East",
+                    "y": 44.71
+                },
+                {
+                    "x": "East",
+                    "y": 39
+                },
+                {
+                    "x": "East",
+                    "y": 47.52
+                },
+                {
+                    "x": "East",
+                    "y": 64.06
+                },
+                {
+                    "x": "East",
+                    "y": 44.14
+                },
+                {
+                    "x": "East",
+                    "y": 42.75
+                },
+                {
+                    "x": "East",
+                    "y": 45.92
+                },
+                {
+                    "x": "East",
+                    "y": 46.76
+                },
+                {
+                    "x": "East",
+                    "y": 50.83
+                },
+                {
+                    "x": "East",
+                    "y": 46.63
+                },
+                {
+                    "x": "East",
+                    "y": 35.27
+                },
+                {
+                    "x": "East",
+                    "y": 37.74
+                },
+                {
+                    "x": "East",
+                    "y": 36.68
+                },
+                {
+                    "x": "West",
+                    "y": 59.48
+                },
+                {
+                    "x": "West",
+                    "y": 61.25
+                },
+                {
+                    "x": "West",
+                    "y": 65.91
+                },
+                {
+                    "x": "West",
+                    "y": 62.14
+                },
+                {
+                    "x": "West",
+                    "y": 55.57
+                },
+                {
+                    "x": "West",
+                    "y": 69.81
+                },
+                {
+                    "x": "West",
+                    "y": 66.52
+                },
+                {
+                    "x": "West",
+                    "y": 54.32
+                },
+                {
+                    "x": "West",
+                    "y": 68.78
+                },
+                {
+                    "x": "West",
+                    "y": 61.71
+                },
+                {
+                    "x": "West",
+                    "y": 48.1
+                },
+                {
+                    "x": "West",
+                    "y": 52.66
+                },
+                {
+                    "x": "West",
+                    "y": 51.35
+                },
+                {
+                    "x": "West",
+                    "y": 61.83
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "split_violin_years",
+    "title": "Split violin: 2024 vs 2025",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "category",
+        "scale": "band"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "band"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "violin",
+            "title": "2024",
+            "color": "#4c8bf5",
+            "stats": {
+                "violin_side": "left",
+                "violin_overlay": "quartiles"
+            },
+            "data": [
+                {
+                    "x": "Q1",
+                    "y": 30.54
+                },
+                {
+                    "x": "Q1",
+                    "y": 29.32
+                },
+                {
+                    "x": "Q1",
+                    "y": 22.48
+                },
+                {
+                    "x": "Q1",
+                    "y": 30.02
+                },
+                {
+                    "x": "Q1",
+                    "y": 26.5
+                },
+                {
+                    "x": "Q1",
+                    "y": 30.71
+                },
+                {
+                    "x": "Q1",
+                    "y": 28.6
+                },
+                {
+                    "x": "Q1",
+                    "y": 33.91
+                },
+                {
+                    "x": "Q1",
+                    "y": 32.25
+                },
+                {
+                    "x": "Q1",
+                    "y": 24.58
+                },
+                {
+                    "x": "Q2",
+                    "y": 31.75
+                },
+                {
+                    "x": "Q2",
+                    "y": 35.5
+                },
+                {
+                    "x": "Q2",
+                    "y": 37.51
+                },
+                {
+                    "x": "Q2",
+                    "y": 43.03
+                },
+                {
+                    "x": "Q2",
+                    "y": 37.04
+                },
+                {
+                    "x": "Q2",
+                    "y": 44.37
+                },
+                {
+                    "x": "Q2",
+                    "y": 45.24
+                },
+                {
+                    "x": "Q2",
+                    "y": 40.41
+                },
+                {
+                    "x": "Q2",
+                    "y": 28.92
+                },
+                {
+                    "x": "Q2",
+                    "y": 41.26
+                },
+                {
+                    "x": "Q3",
+                    "y": 41.31
+                },
+                {
+                    "x": "Q3",
+                    "y": 48.2
+                },
+                {
+                    "x": "Q3",
+                    "y": 49.29
+                },
+                {
+                    "x": "Q3",
+                    "y": 45.67
+                },
+                {
+                    "x": "Q3",
+                    "y": 40.61
+                },
+                {
+                    "x": "Q3",
+                    "y": 44.71
+                },
+                {
+                    "x": "Q3",
+                    "y": 39.52
+                },
+                {
+                    "x": "Q3",
+                    "y": 40.07
+                },
+                {
+                    "x": "Q3",
+                    "y": 45.19
+                },
+                {
+                    "x": "Q3",
+                    "y": 40.82
+                },
+                {
+                    "x": "Q4",
+                    "y": 50.67
+                },
+                {
+                    "x": "Q4",
+                    "y": 56.34
+                },
+                {
+                    "x": "Q4",
+                    "y": 51.99
+                },
+                {
+                    "x": "Q4",
+                    "y": 53.69
+                },
+                {
+                    "x": "Q4",
+                    "y": 51.91
+                },
+                {
+                    "x": "Q4",
+                    "y": 52.59
+                },
+                {
+                    "x": "Q4",
+                    "y": 49.65
+                },
+                {
+                    "x": "Q4",
+                    "y": 51.1
+                },
+                {
+                    "x": "Q4",
+                    "y": 50.46
+                },
+                {
+                    "x": "Q4",
+                    "y": 57.52
+                }
+            ]
+        },
+        {
+            "kind": "violin",
+            "title": "2025",
+            "color": "#f5a54c",
+            "stats": {
+                "violin_side": "right",
+                "violin_overlay": "quartiles"
+            },
+            "data": [
+                {
+                    "x": "Q1",
+                    "y": 40.1
+                },
+                {
+                    "x": "Q1",
+                    "y": 30.44
+                },
+                {
+                    "x": "Q1",
+                    "y": 31.36
+                },
+                {
+                    "x": "Q1",
+                    "y": 39.9
+                },
+                {
+                    "x": "Q1",
+                    "y": 35.07
+                },
+                {
+                    "x": "Q1",
+                    "y": 36.54
+                },
+                {
+                    "x": "Q1",
+                    "y": 31.18
+                },
+                {
+                    "x": "Q1",
+                    "y": 37.35
+                },
+                {
+                    "x": "Q1",
+                    "y": 33.83
+                },
+                {
+                    "x": "Q1",
+                    "y": 35.04
+                },
+                {
+                    "x": "Q2",
+                    "y": 45.06
+                },
+                {
+                    "x": "Q2",
+                    "y": 44.77
+                },
+                {
+                    "x": "Q2",
+                    "y": 42.63
+                },
+                {
+                    "x": "Q2",
+                    "y": 39.38
+                },
+                {
+                    "x": "Q2",
+                    "y": 43.47
+                },
+                {
+                    "x": "Q2",
+                    "y": 47.96
+                },
+                {
+                    "x": "Q2",
+                    "y": 38.7
+                },
+                {
+                    "x": "Q2",
+                    "y": 39.89
+                },
+                {
+                    "x": "Q2",
+                    "y": 47.23
+                },
+                {
+                    "x": "Q2",
+                    "y": 44.06
+                },
+                {
+                    "x": "Q3",
+                    "y": 39.38
+                },
+                {
+                    "x": "Q3",
+                    "y": 40.59
+                },
+                {
+                    "x": "Q3",
+                    "y": 38.49
+                },
+                {
+                    "x": "Q3",
+                    "y": 40.81
+                },
+                {
+                    "x": "Q3",
+                    "y": 52.4
+                },
+                {
+                    "x": "Q3",
+                    "y": 52.74
+                },
+                {
+                    "x": "Q3",
+                    "y": 53.49
+                },
+                {
+                    "x": "Q3",
+                    "y": 55.53
+                },
+                {
+                    "x": "Q3",
+                    "y": 43.27
+                },
+                {
+                    "x": "Q3",
+                    "y": 48.53
+                },
+                {
+                    "x": "Q4",
+                    "y": 52.44
+                },
+                {
+                    "x": "Q4",
+                    "y": 65.21
+                },
+                {
+                    "x": "Q4",
+                    "y": 52.17
+                },
+                {
+                    "x": "Q4",
+                    "y": 64.74
+                },
+                {
+                    "x": "Q4",
+                    "y": 56.75
+                },
+                {
+                    "x": "Q4",
+                    "y": 66.73
+                },
+                {
+                    "x": "Q4",
+                    "y": 60.24
+                },
+                {
+                    "x": "Q4",
+                    "y": 66.15
+                },
+                {
+                    "x": "Q4",
+                    "y": 63.24
+                },
+                {
+                    "x": "Q4",
+                    "y": 61.69
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "density_curves",
+    "title": "Density curves: two cohorts",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "density_curve",
+            "title": "Cohort A",
+            "color": "#4c8bf5",
+            "data": [
+                {
+                    "value": 26.77
+                },
+                {
+                    "value": 18.21
+                },
+                {
+                    "value": 30.1
+                },
+                {
+                    "value": 19.8
+                },
+                {
+                    "value": 20.92
+                },
+                {
+                    "value": 25.45
+                },
+                {
+                    "value": 27.02
+                },
+                {
+                    "value": 26.39
+                },
+                {
+                    "value": 25.62
+                },
+                {
+                    "value": 27.53
+                },
+                {
+                    "value": 22.79
+                },
+                {
+                    "value": 19.92
+                },
+                {
+                    "value": 15.47
+                },
+                {
+                    "value": 31.42
+                },
+                {
+                    "value": 21.22
+                },
+                {
+                    "value": 24.21
+                },
+                {
+                    "value": 27.68
+                },
+                {
+                    "value": 24.32
+                },
+                {
+                    "value": 23.92
+                },
+                {
+                    "value": 24.12
+                },
+                {
+                    "value": 20.87
+                },
+                {
+                    "value": 24.94
+                },
+                {
+                    "value": 21.79
+                },
+                {
+                    "value": 29.61
+                },
+                {
+                    "value": 25.33
+                },
+                {
+                    "value": 15.53
+                },
+                {
+                    "value": 14.96
+                },
+                {
+                    "value": 20.15
+                },
+                {
+                    "value": 31.35
+                },
+                {
+                    "value": 25.99
+                },
+                {
+                    "value": 22.36
+                },
+                {
+                    "value": 18.73
+                },
+                {
+                    "value": 23.7
+                },
+                {
+                    "value": 30.6
+                },
+                {
+                    "value": 20.08
+                },
+                {
+                    "value": 30.19
+                },
+                {
+                    "value": 25.52
+                },
+                {
+                    "value": 17.92
+                },
+                {
+                    "value": 32.51
+                },
+                {
+                    "value": 23.08
+                },
+                {
+                    "value": 21.28
+                },
+                {
+                    "value": 28.26
+                },
+                {
+                    "value": 23.57
+                },
+                {
+                    "value": 17.66
+                },
+                {
+                    "value": 28.17
+                },
+                {
+                    "value": 15.75
+                },
+                {
+                    "value": 20.01
+                },
+                {
+                    "value": 20.12
+                }
+            ]
+        },
+        {
+            "kind": "density_curve",
+            "title": "Cohort B",
+            "color": "#f5a54c",
+            "stats": {
+                "area": false,
+                "bandwidth": "silverman"
+            },
+            "line_width": 2,
+            "data": [
+                {
+                    "value": 35.67
+                },
+                {
+                    "value": 29.68
+                },
+                {
+                    "value": 26.13
+                },
+                {
+                    "value": 30.84
+                },
+                {
+                    "value": 35.99
+                },
+                {
+                    "value": 33.39
+                },
+                {
+                    "value": 36.61
+                },
+                {
+                    "value": 35.82
+                },
+                {
+                    "value": 34.56
+                },
+                {
+                    "value": 39.17
+                },
+                {
+                    "value": 34.31
+                },
+                {
+                    "value": 33.34
+                },
+                {
+                    "value": 28.36
+                },
+                {
+                    "value": 34.49
+                },
+                {
+                    "value": 29.06
+                },
+                {
+                    "value": 32.42
+                },
+                {
+                    "value": 31.88
+                },
+                {
+                    "value": 28.27
+                },
+                {
+                    "value": 39.99
+                },
+                {
+                    "value": 31.55
+                },
+                {
+                    "value": 40.84
+                },
+                {
+                    "value": 34.1
+                },
+                {
+                    "value": 36.38
+                },
+                {
+                    "value": 34.91
+                },
+                {
+                    "value": 27.94
+                },
+                {
+                    "value": 41.91
+                },
+                {
+                    "value": 34.36
+                },
+                {
+                    "value": 40.59
+                },
+                {
+                    "value": 40.51
+                },
+                {
+                    "value": 29.96
+                },
+                {
+                    "value": 36.62
+                },
+                {
+                    "value": 32.11
+                },
+                {
+                    "value": 31.73
+                },
+                {
+                    "value": 25.91
+                },
+                {
+                    "value": 25.91
+                },
+                {
+                    "value": 30.56
+                },
+                {
+                    "value": 27.24
+                },
+                {
+                    "value": 32.11
+                },
+                {
+                    "value": 27.31
+                },
+                {
+                    "value": 26.49
+                },
+                {
+                    "value": 31.98
+                },
+                {
+                    "value": 26.56
+                },
+                {
+                    "value": 31.07
+                },
+                {
+                    "value": 32.9
+                },
+                {
+                    "value": 28.49
+                },
+                {
+                    "value": 34.43
+                },
+                {
+                    "value": 35.92
+                },
+                {
+                    "value": 28.23
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "ridgeline_weekly",
+    "title": "Ridgeline: weekly load",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "band"
+        }
+    ],
+    "series": [
+        {
+            "kind": "ridgeline",
+            "title": "Load",
+            "color": "#7c6cf5",
+            "stats": {
+                "overlap": 1.6
+            },
+            "data": [
+                {
+                    "x": "Mon",
+                    "y": 19.14
+                },
+                {
+                    "x": "Mon",
+                    "y": 21.45
+                },
+                {
+                    "x": "Mon",
+                    "y": 13.83
+                },
+                {
+                    "x": "Mon",
+                    "y": 20.84
+                },
+                {
+                    "x": "Mon",
+                    "y": 22.07
+                },
+                {
+                    "x": "Mon",
+                    "y": 20.47
+                },
+                {
+                    "x": "Mon",
+                    "y": 23.14
+                },
+                {
+                    "x": "Mon",
+                    "y": 19.58
+                },
+                {
+                    "x": "Mon",
+                    "y": 19.25
+                },
+                {
+                    "x": "Mon",
+                    "y": 14.36
+                },
+                {
+                    "x": "Mon",
+                    "y": 16.84
+                },
+                {
+                    "x": "Mon",
+                    "y": 20.5
+                },
+                {
+                    "x": "Tue",
+                    "y": 24.85
+                },
+                {
+                    "x": "Tue",
+                    "y": 23.13
+                },
+                {
+                    "x": "Tue",
+                    "y": 28.8
+                },
+                {
+                    "x": "Tue",
+                    "y": 23.21
+                },
+                {
+                    "x": "Tue",
+                    "y": 20.62
+                },
+                {
+                    "x": "Tue",
+                    "y": 26.81
+                },
+                {
+                    "x": "Tue",
+                    "y": 33.79
+                },
+                {
+                    "x": "Tue",
+                    "y": 19.26
+                },
+                {
+                    "x": "Tue",
+                    "y": 23.43
+                },
+                {
+                    "x": "Tue",
+                    "y": 26.29
+                },
+                {
+                    "x": "Tue",
+                    "y": 28.16
+                },
+                {
+                    "x": "Tue",
+                    "y": 20.96
+                },
+                {
+                    "x": "Wed",
+                    "y": 30.76
+                },
+                {
+                    "x": "Wed",
+                    "y": 35.72
+                },
+                {
+                    "x": "Wed",
+                    "y": 37.47
+                },
+                {
+                    "x": "Wed",
+                    "y": 37.09
+                },
+                {
+                    "x": "Wed",
+                    "y": 32.04
+                },
+                {
+                    "x": "Wed",
+                    "y": 33.84
+                },
+                {
+                    "x": "Wed",
+                    "y": 34.3
+                },
+                {
+                    "x": "Wed",
+                    "y": 31.26
+                },
+                {
+                    "x": "Wed",
+                    "y": 34.81
+                },
+                {
+                    "x": "Wed",
+                    "y": 35.83
+                },
+                {
+                    "x": "Wed",
+                    "y": 32.61
+                },
+                {
+                    "x": "Wed",
+                    "y": 34.43
+                },
+                {
+                    "x": "Thu",
+                    "y": 26.56
+                },
+                {
+                    "x": "Thu",
+                    "y": 29.72
+                },
+                {
+                    "x": "Thu",
+                    "y": 34.03
+                },
+                {
+                    "x": "Thu",
+                    "y": 26.04
+                },
+                {
+                    "x": "Thu",
+                    "y": 35.87
+                },
+                {
+                    "x": "Thu",
+                    "y": 27.5
+                },
+                {
+                    "x": "Thu",
+                    "y": 23.87
+                },
+                {
+                    "x": "Thu",
+                    "y": 29.9
+                },
+                {
+                    "x": "Thu",
+                    "y": 25.85
+                },
+                {
+                    "x": "Thu",
+                    "y": 30.61
+                },
+                {
+                    "x": "Thu",
+                    "y": 27.69
+                },
+                {
+                    "x": "Thu",
+                    "y": 34.35
+                },
+                {
+                    "x": "Fri",
+                    "y": 33.07
+                },
+                {
+                    "x": "Fri",
+                    "y": 36.84
+                },
+                {
+                    "x": "Fri",
+                    "y": 40.04
+                },
+                {
+                    "x": "Fri",
+                    "y": 39.88
+                },
+                {
+                    "x": "Fri",
+                    "y": 44.96
+                },
+                {
+                    "x": "Fri",
+                    "y": 32.75
+                },
+                {
+                    "x": "Fri",
+                    "y": 32.57
+                },
+                {
+                    "x": "Fri",
+                    "y": 33.58
+                },
+                {
+                    "x": "Fri",
+                    "y": 37
+                },
+                {
+                    "x": "Fri",
+                    "y": 40.36
+                },
+                {
+                    "x": "Fri",
+                    "y": 42.83
+                },
+                {
+                    "x": "Fri",
+                    "y": 37.12
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "strip_plot_jitter",
+    "title": "Strip plot with jitter",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "category",
+        "scale": "band"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "band"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "strip_plot",
+            "title": "Samples",
+            "color": "#3fae8a",
+            "point_radius": 3,
+            "stats": {
+                "jitter": 0.9
+            },
+            "data": [
+                {
+                    "x": "Alpha",
+                    "y": 15.66
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.79
+                },
+                {
+                    "x": "Alpha",
+                    "y": 20.21
+                },
+                {
+                    "x": "Alpha",
+                    "y": 15.41
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.21
+                },
+                {
+                    "x": "Alpha",
+                    "y": 12.39
+                },
+                {
+                    "x": "Alpha",
+                    "y": 16.71
+                },
+                {
+                    "x": "Alpha",
+                    "y": 13.69
+                },
+                {
+                    "x": "Alpha",
+                    "y": 15.42
+                },
+                {
+                    "x": "Alpha",
+                    "y": 10
+                },
+                {
+                    "x": "Alpha",
+                    "y": 11.43
+                },
+                {
+                    "x": "Alpha",
+                    "y": 20.13
+                },
+                {
+                    "x": "Alpha",
+                    "y": 12.44
+                },
+                {
+                    "x": "Alpha",
+                    "y": 17.41
+                },
+                {
+                    "x": "Alpha",
+                    "y": 11.36
+                },
+                {
+                    "x": "Alpha",
+                    "y": 12.74
+                },
+                {
+                    "x": "Beta",
+                    "y": 13.81
+                },
+                {
+                    "x": "Beta",
+                    "y": 27.56
+                },
+                {
+                    "x": "Beta",
+                    "y": 16.07
+                },
+                {
+                    "x": "Beta",
+                    "y": 24.18
+                },
+                {
+                    "x": "Beta",
+                    "y": 17.99
+                },
+                {
+                    "x": "Beta",
+                    "y": 19.17
+                },
+                {
+                    "x": "Beta",
+                    "y": 31.76
+                },
+                {
+                    "x": "Beta",
+                    "y": 19.74
+                },
+                {
+                    "x": "Beta",
+                    "y": 21.44
+                },
+                {
+                    "x": "Beta",
+                    "y": 27.85
+                },
+                {
+                    "x": "Beta",
+                    "y": 18.4
+                },
+                {
+                    "x": "Beta",
+                    "y": 14.31
+                },
+                {
+                    "x": "Beta",
+                    "y": 24.01
+                },
+                {
+                    "x": "Beta",
+                    "y": 18
+                },
+                {
+                    "x": "Beta",
+                    "y": 21.82
+                },
+                {
+                    "x": "Beta",
+                    "y": 21.1
+                },
+                {
+                    "x": "Gamma",
+                    "y": 17.05
+                },
+                {
+                    "x": "Gamma",
+                    "y": 16
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.05
+                },
+                {
+                    "x": "Gamma",
+                    "y": 19.58
+                },
+                {
+                    "x": "Gamma",
+                    "y": 19.57
+                },
+                {
+                    "x": "Gamma",
+                    "y": 17.46
+                },
+                {
+                    "x": "Gamma",
+                    "y": 16.5
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.1
+                },
+                {
+                    "x": "Gamma",
+                    "y": 20.72
+                },
+                {
+                    "x": "Gamma",
+                    "y": 21.74
+                },
+                {
+                    "x": "Gamma",
+                    "y": 20.42
+                },
+                {
+                    "x": "Gamma",
+                    "y": 23.16
+                },
+                {
+                    "x": "Gamma",
+                    "y": 17.15
+                },
+                {
+                    "x": "Gamma",
+                    "y": 21.17
+                },
+                {
+                    "x": "Gamma",
+                    "y": 15.22
+                },
+                {
+                    "x": "Gamma",
+                    "y": 15.99
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "beeswarm_deterministic",
+    "title": "Beeswarm (deterministic)",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "category",
+        "scale": "band"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "band"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "beeswarm",
+            "title": "Samples",
+            "color": "#e05c7a",
+            "point_radius": 3,
+            "data": [
+                {
+                    "x": "Alpha",
+                    "y": 16.51
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.81
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.88
+                },
+                {
+                    "x": "Alpha",
+                    "y": 10.07
+                },
+                {
+                    "x": "Alpha",
+                    "y": 15.53
+                },
+                {
+                    "x": "Alpha",
+                    "y": 17.2
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.05
+                },
+                {
+                    "x": "Alpha",
+                    "y": 16.37
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.22
+                },
+                {
+                    "x": "Alpha",
+                    "y": 16.5
+                },
+                {
+                    "x": "Alpha",
+                    "y": 13.29
+                },
+                {
+                    "x": "Alpha",
+                    "y": 15.37
+                },
+                {
+                    "x": "Alpha",
+                    "y": 16.37
+                },
+                {
+                    "x": "Alpha",
+                    "y": 14.32
+                },
+                {
+                    "x": "Alpha",
+                    "y": 9.3
+                },
+                {
+                    "x": "Alpha",
+                    "y": 17.49
+                },
+                {
+                    "x": "Alpha",
+                    "y": 15.54
+                },
+                {
+                    "x": "Alpha",
+                    "y": 15.56
+                },
+                {
+                    "x": "Beta",
+                    "y": 24.49
+                },
+                {
+                    "x": "Beta",
+                    "y": 20.78
+                },
+                {
+                    "x": "Beta",
+                    "y": 20.3
+                },
+                {
+                    "x": "Beta",
+                    "y": 26.9
+                },
+                {
+                    "x": "Beta",
+                    "y": 20.58
+                },
+                {
+                    "x": "Beta",
+                    "y": 25.26
+                },
+                {
+                    "x": "Beta",
+                    "y": 27.98
+                },
+                {
+                    "x": "Beta",
+                    "y": 20.48
+                },
+                {
+                    "x": "Beta",
+                    "y": 19.67
+                },
+                {
+                    "x": "Beta",
+                    "y": 17.35
+                },
+                {
+                    "x": "Beta",
+                    "y": 21.3
+                },
+                {
+                    "x": "Beta",
+                    "y": 21.39
+                },
+                {
+                    "x": "Beta",
+                    "y": 22.51
+                },
+                {
+                    "x": "Beta",
+                    "y": 22.09
+                },
+                {
+                    "x": "Beta",
+                    "y": 22.86
+                },
+                {
+                    "x": "Beta",
+                    "y": 22.5
+                },
+                {
+                    "x": "Beta",
+                    "y": 25.53
+                },
+                {
+                    "x": "Beta",
+                    "y": 17.99
+                },
+                {
+                    "x": "Gamma",
+                    "y": 17.5
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.02
+                },
+                {
+                    "x": "Gamma",
+                    "y": 21.12
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.63
+                },
+                {
+                    "x": "Gamma",
+                    "y": 20.15
+                },
+                {
+                    "x": "Gamma",
+                    "y": 19.31
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.13
+                },
+                {
+                    "x": "Gamma",
+                    "y": 16.48
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.38
+                },
+                {
+                    "x": "Gamma",
+                    "y": 22.09
+                },
+                {
+                    "x": "Gamma",
+                    "y": 18.14
+                },
+                {
+                    "x": "Gamma",
+                    "y": 21.57
+                },
+                {
+                    "x": "Gamma",
+                    "y": 14.57
+                },
+                {
+                    "x": "Gamma",
+                    "y": 19.81
+                },
+                {
+                    "x": "Gamma",
+                    "y": 19.65
+                },
+                {
+                    "x": "Gamma",
+                    "y": 19.42
+                },
+                {
+                    "x": "Gamma",
+                    "y": 17
+                },
+                {
+                    "x": "Gamma",
+                    "y": 17
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "dot_plot_wilkinson",
+    "title": "Wilkinson dot plot",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "category",
+        "scale": "band"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "band"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "dot_plot",
+            "title": "Counts",
+            "color": "#4c8bf5",
+            "data": [
+                {
+                    "x": "Small",
+                    "y": 3
+                },
+                {
+                    "x": "Small",
+                    "y": 4
+                },
+                {
+                    "x": "Small",
+                    "y": 4
+                },
+                {
+                    "x": "Small",
+                    "y": 5
+                },
+                {
+                    "x": "Small",
+                    "y": 5
+                },
+                {
+                    "x": "Small",
+                    "y": 5
+                },
+                {
+                    "x": "Small",
+                    "y": 6
+                },
+                {
+                    "x": "Small",
+                    "y": 7
+                },
+                {
+                    "x": "Large",
+                    "y": 8
+                },
+                {
+                    "x": "Large",
+                    "y": 9
+                },
+                {
+                    "x": "Large",
+                    "y": 9
+                },
+                {
+                    "x": "Large",
+                    "y": 10
+                },
+                {
+                    "x": "Large",
+                    "y": 10
+                },
+                {
+                    "x": "Large",
+                    "y": 10
+                },
+                {
+                    "x": "Large",
+                    "y": 11
+                },
+                {
+                    "x": "Large",
+                    "y": 11
+                },
+                {
+                    "x": "Large",
+                    "y": 12
+                },
+                {
+                    "x": "Large",
+                    "y": 14
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "ecdf_samples",
+    "title": "ECDF of delivery days",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "ecdf",
+            "title": "Days",
+            "color": "#3fae8a",
+            "line_width": 2,
+            "data": [
+                {
+                    "value": 6.35
+                },
+                {
+                    "value": 12.44
+                },
+                {
+                    "value": 11.12
+                },
+                {
+                    "value": 14.3
+                },
+                {
+                    "value": 10.18
+                },
+                {
+                    "value": 12.77
+                },
+                {
+                    "value": 9.73
+                },
+                {
+                    "value": 14.59
+                },
+                {
+                    "value": 12.06
+                },
+                {
+                    "value": 15.29
+                },
+                {
+                    "value": 14.16
+                },
+                {
+                    "value": 11.94
+                },
+                {
+                    "value": 8.94
+                },
+                {
+                    "value": 14.18
+                },
+                {
+                    "value": 11.68
+                },
+                {
+                    "value": 9.74
+                },
+                {
+                    "value": 6.89
+                },
+                {
+                    "value": 11.2
+                },
+                {
+                    "value": 10.65
+                },
+                {
+                    "value": 12.56
+                },
+                {
+                    "value": 12.66
+                },
+                {
+                    "value": 11.2
+                },
+                {
+                    "value": 13.49
+                },
+                {
+                    "value": 9.98
+                },
+                {
+                    "value": 9.66
+                },
+                {
+                    "value": 7.2
+                },
+                {
+                    "value": 9.17
+                },
+                {
+                    "value": 16.51
+                },
+                {
+                    "value": 14.86
+                },
+                {
+                    "value": 14.62
+                },
+                {
+                    "value": 8.44
+                },
+                {
+                    "value": 10.46
+                },
+                {
+                    "value": 10.82
+                },
+                {
+                    "value": 12.2
+                },
+                {
+                    "value": 11.51
+                },
+                {
+                    "value": 9.84
+                },
+                {
+                    "value": 11.38
+                },
+                {
+                    "value": 8.79
+                },
+                {
+                    "value": 11.68
+                },
+                {
+                    "value": 14.8
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "qq_normal_check",
+    "title": "Normal Q-Q plot",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "qq_plot",
+            "title": "Residuals",
+            "color": "#7c6cf5",
+            "point_radius": 3,
+            "data": [
+                {
+                    "value": 0.39
+                },
+                {
+                    "value": -0.25
+                },
+                {
+                    "value": 0.23
+                },
+                {
+                    "value": 0.22
+                },
+                {
+                    "value": -2.59
+                },
+                {
+                    "value": -0.18
+                },
+                {
+                    "value": -0.44
+                },
+                {
+                    "value": 0.61
+                },
+                {
+                    "value": -0.36
+                },
+                {
+                    "value": -0.12
+                },
+                {
+                    "value": 0.11
+                },
+                {
+                    "value": 0.98
+                },
+                {
+                    "value": 0.46
+                },
+                {
+                    "value": 0.55
+                },
+                {
+                    "value": -0.5
+                },
+                {
+                    "value": -0.27
+                },
+                {
+                    "value": -0.84
+                },
+                {
+                    "value": 0.56
+                },
+                {
+                    "value": -0.51
+                },
+                {
+                    "value": -1.25
+                },
+                {
+                    "value": 0.57
+                },
+                {
+                    "value": -1.21
+                },
+                {
+                    "value": -1.34
+                },
+                {
+                    "value": 0.13
+                },
+                {
+                    "value": -0.07
+                },
+                {
+                    "value": 0.22
+                },
+                {
+                    "value": -0.38
+                },
+                {
+                    "value": -0.76
+                },
+                {
+                    "value": -0.37
+                },
+                {
+                    "value": -0.76
+                },
+                {
+                    "value": -0.09
+                },
+                {
+                    "value": -0.43
+                },
+                {
+                    "value": 1.55
+                },
+                {
+                    "value": -0.24
+                },
+                {
+                    "value": -0.48
+                },
+                {
+                    "value": -0.12
+                },
+                {
+                    "value": 0.99
+                },
+                {
+                    "value": 0.26
+                },
+                {
+                    "value": -0.8
+                },
+                {
+                    "value": 0.42
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "hexbin_clusters",
+    "title": "Hexbin: two clusters",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "hexbin",
+            "title": "Events",
+            "stats": {
+                "hexbin_radius": 16
+            },
+            "data": [
+                {
+                    "x": 23.65,
+                    "y": 28.62
+                },
+                {
+                    "x": 14.2,
+                    "y": 30.87
+                },
+                {
+                    "x": 14.22,
+                    "y": 27.8
+                },
+                {
+                    "x": 20.44,
+                    "y": 24.11
+                },
+                {
+                    "x": 24.82,
+                    "y": 30.31
+                },
+                {
+                    "x": 19.65,
+                    "y": 33.47
+                },
+                {
+                    "x": 19.41,
+                    "y": 39.32
+                },
+                {
+                    "x": 16.96,
+                    "y": 31.8
+                },
+                {
+                    "x": 24.67,
+                    "y": 36.38
+                },
+                {
+                    "x": 20.38,
+                    "y": 29.37
+                },
+                {
+                    "x": 24.41,
+                    "y": 28.35
+                },
+                {
+                    "x": 26.43,
+                    "y": 31.52
+                },
+                {
+                    "x": 22.88,
+                    "y": 40.88
+                },
+                {
+                    "x": 19.36,
+                    "y": 26.46
+                },
+                {
+                    "x": 24.38,
+                    "y": 25.56
+                },
+                {
+                    "x": 15.46,
+                    "y": 33.52
+                },
+                {
+                    "x": 17.2,
+                    "y": 25.38
+                },
+                {
+                    "x": 19.45,
+                    "y": 32.5
+                },
+                {
+                    "x": 19.38,
+                    "y": 23.09
+                },
+                {
+                    "x": 14.31,
+                    "y": 31.4
+                },
+                {
+                    "x": 17.03,
+                    "y": 28.33
+                },
+                {
+                    "x": 17.87,
+                    "y": 28.01
+                },
+                {
+                    "x": 26.02,
+                    "y": 20.39
+                },
+                {
+                    "x": 20.2,
+                    "y": 36.51
+                },
+                {
+                    "x": 23.72,
+                    "y": 32.54
+                },
+                {
+                    "x": 12.16,
+                    "y": 30.23
+                },
+                {
+                    "x": 27.67,
+                    "y": 33.49
+                },
+                {
+                    "x": 26.77,
+                    "y": 25.14
+                },
+                {
+                    "x": 15.89,
+                    "y": 35.22
+                },
+                {
+                    "x": 15.33,
+                    "y": 31.85
+                },
+                {
+                    "x": 22.76,
+                    "y": 31.76
+                },
+                {
+                    "x": 17.32,
+                    "y": 30.22
+                },
+                {
+                    "x": 13.2,
+                    "y": 23
+                },
+                {
+                    "x": 19.66,
+                    "y": 30.07
+                },
+                {
+                    "x": 21.66,
+                    "y": 30.63
+                },
+                {
+                    "x": 27.75,
+                    "y": 30.59
+                },
+                {
+                    "x": 65.67,
+                    "y": 59.26
+                },
+                {
+                    "x": 50.27,
+                    "y": 66.58
+                },
+                {
+                    "x": 55.25,
+                    "y": 66.86
+                },
+                {
+                    "x": 55.99,
+                    "y": 60.95
+                },
+                {
+                    "x": 56.61,
+                    "y": 63.68
+                },
+                {
+                    "x": 57.2,
+                    "y": 56.49
+                },
+                {
+                    "x": 53.17,
+                    "y": 54.97
+                },
+                {
+                    "x": 62.09,
+                    "y": 56.08
+                },
+                {
+                    "x": 53.67,
+                    "y": 58.24
+                },
+                {
+                    "x": 56.08,
+                    "y": 61.08
+                },
+                {
+                    "x": 52.27,
+                    "y": 61.84
+                },
+                {
+                    "x": 59.37,
+                    "y": 59.8
+                },
+                {
+                    "x": 57.45,
+                    "y": 62.45
+                },
+                {
+                    "x": 58.86,
+                    "y": 61.53
+                },
+                {
+                    "x": 54.03,
+                    "y": 60.9
+                },
+                {
+                    "x": 47.09,
+                    "y": 57.66
+                },
+                {
+                    "x": 55.77,
+                    "y": 58.52
+                },
+                {
+                    "x": 57.91,
+                    "y": 60.68
+                },
+                {
+                    "x": 57.61,
+                    "y": 63.3
+                },
+                {
+                    "x": 58.42,
+                    "y": 62.01
+                },
+                {
+                    "x": 55.51,
+                    "y": 57
+                },
+                {
+                    "x": 62.06,
+                    "y": 62.84
+                },
+                {
+                    "x": 55.21,
+                    "y": 55.78
+                },
+                {
+                    "x": 53.24,
+                    "y": 65.94
+                },
+                {
+                    "x": 50.29,
+                    "y": 65.79
+                },
+                {
+                    "x": 58.96,
+                    "y": 63.2
+                },
+                {
+                    "x": 57.94,
+                    "y": 60.26
+                },
+                {
+                    "x": 57.73,
+                    "y": 64.1
+                },
+                {
+                    "x": 55.68,
+                    "y": 63.13
+                },
+                {
+                    "x": 52.27,
+                    "y": 57.43
+                },
+                {
+                    "x": 45.52,
+                    "y": 60.9
+                },
+                {
+                    "x": 52.2,
+                    "y": 58.59
+                },
+                {
+                    "x": 56.56,
+                    "y": 65.7
+                },
+                {
+                    "x": 61.14,
+                    "y": 65.15
+                },
+                {
+                    "x": 51.77,
+                    "y": 64.76
+                },
+                {
+                    "x": 57.27,
+                    "y": 57.58
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "contour_density",
+    "title": "2D density contour",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "contour",
+            "title": "Density",
+            "stats": {
+                "thresholds": 6
+            },
+            "data": [
+                {
+                    "x": 18.66,
+                    "y": 30.68
+                },
+                {
+                    "x": 15.55,
+                    "y": 24.35
+                },
+                {
+                    "x": 29.67,
+                    "y": 27.09
+                },
+                {
+                    "x": 25.55,
+                    "y": 28.92
+                },
+                {
+                    "x": 25.26,
+                    "y": 24.72
+                },
+                {
+                    "x": 19.81,
+                    "y": 15.56
+                },
+                {
+                    "x": 15.66,
+                    "y": 20.7
+                },
+                {
+                    "x": 18.11,
+                    "y": 27.39
+                },
+                {
+                    "x": 16.63,
+                    "y": 30.6
+                },
+                {
+                    "x": 30.62,
+                    "y": 21.25
+                },
+                {
+                    "x": 30.11,
+                    "y": 28.56
+                },
+                {
+                    "x": 29.14,
+                    "y": 22.1
+                },
+                {
+                    "x": 24.46,
+                    "y": 26.18
+                },
+                {
+                    "x": 19.13,
+                    "y": 24.98
+                },
+                {
+                    "x": 18.02,
+                    "y": 22.48
+                },
+                {
+                    "x": 22.47,
+                    "y": 21.76
+                },
+                {
+                    "x": 28.02,
+                    "y": 16.15
+                },
+                {
+                    "x": 26.46,
+                    "y": 25.66
+                },
+                {
+                    "x": 27.73,
+                    "y": 28.23
+                },
+                {
+                    "x": 25.14,
+                    "y": 22.98
+                },
+                {
+                    "x": 16.94,
+                    "y": 22.19
+                },
+                {
+                    "x": 26.84,
+                    "y": 25.45
+                },
+                {
+                    "x": 22.68,
+                    "y": 28.59
+                },
+                {
+                    "x": 18.16,
+                    "y": 15.18
+                },
+                {
+                    "x": 18.48,
+                    "y": 24.2
+                },
+                {
+                    "x": 22.44,
+                    "y": 25.09
+                },
+                {
+                    "x": 26.99,
+                    "y": 33.36
+                },
+                {
+                    "x": 24.97,
+                    "y": 22.25
+                },
+                {
+                    "x": 29.86,
+                    "y": 20.99
+                },
+                {
+                    "x": 17.9,
+                    "y": 21.89
+                },
+                {
+                    "x": 70.51,
+                    "y": 54.99
+                },
+                {
+                    "x": 63.88,
+                    "y": 53.07
+                },
+                {
+                    "x": 54.97,
+                    "y": 53.81
+                },
+                {
+                    "x": 61.7,
+                    "y": 62.83
+                },
+                {
+                    "x": 63.84,
+                    "y": 58.27
+                },
+                {
+                    "x": 56.55,
+                    "y": 49
+                },
+                {
+                    "x": 60.75,
+                    "y": 50.11
+                },
+                {
+                    "x": 66.25,
+                    "y": 50.96
+                },
+                {
+                    "x": 61.79,
+                    "y": 51.17
+                },
+                {
+                    "x": 63.07,
+                    "y": 48.46
+                },
+                {
+                    "x": 57.44,
+                    "y": 50.65
+                },
+                {
+                    "x": 58,
+                    "y": 52.37
+                },
+                {
+                    "x": 60.64,
+                    "y": 57.92
+                },
+                {
+                    "x": 60.84,
+                    "y": 53.2
+                },
+                {
+                    "x": 65.48,
+                    "y": 53.24
+                },
+                {
+                    "x": 60.95,
+                    "y": 49.58
+                },
+                {
+                    "x": 56.93,
+                    "y": 46.92
+                },
+                {
+                    "x": 61.33,
+                    "y": 57.47
+                },
+                {
+                    "x": 56.91,
+                    "y": 48.97
+                },
+                {
+                    "x": 65.02,
+                    "y": 58.48
+                },
+                {
+                    "x": 54.55,
+                    "y": 53.83
+                },
+                {
+                    "x": 59.27,
+                    "y": 57.85
+                },
+                {
+                    "x": 64.21,
+                    "y": 49.34
+                },
+                {
+                    "x": 59.46,
+                    "y": 54.67
+                },
+                {
+                    "x": 59.78,
+                    "y": 54.47
+                },
+                {
+                    "x": 54.07,
+                    "y": 52.48
+                },
+                {
+                    "x": 67.02,
+                    "y": 52
+                },
+                {
+                    "x": 62.88,
+                    "y": 48.99
+                },
+                {
+                    "x": 51.89,
+                    "y": 55.53
+                },
+                {
+                    "x": 57.9,
+                    "y": 55.58
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "parallel_metrics",
+    "title": "Parallel coordinates: product metrics",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "parallel_coordinates",
+            "title": "Products",
+            "color": "#4c8bf5",
+            "data": [
+                {
+                    "speed": 37.17,
+                    "quality": 84.79,
+                    "cost": 47.96,
+                    "adoption": 14.51
+                },
+                {
+                    "speed": 50.93,
+                    "quality": 70.65,
+                    "cost": 35.97,
+                    "adoption": 23.34
+                },
+                {
+                    "speed": 47.77,
+                    "quality": 59.84,
+                    "cost": 32.26,
+                    "adoption": 40.33
+                },
+                {
+                    "speed": 38.11,
+                    "quality": 49.95,
+                    "cost": 48.74,
+                    "adoption": 43.84
+                },
+                {
+                    "speed": 27.8,
+                    "quality": 52.95,
+                    "cost": 60.47,
+                    "adoption": 37.3
+                },
+                {
+                    "speed": 16.87,
+                    "quality": 64.22,
+                    "cost": 66.99,
+                    "adoption": 27.33
+                },
+                {
+                    "speed": 21.58,
+                    "quality": 77.14,
+                    "cost": 59.58,
+                    "adoption": 15.3
+                },
+                {
+                    "speed": 32.15,
+                    "quality": 80.18,
+                    "cost": 45.44,
+                    "adoption": 13.32
+                },
+                {
+                    "speed": 45.72,
+                    "quality": 75.96,
+                    "cost": 34.89,
+                    "adoption": 26.38
+                },
+                {
+                    "speed": 54.97,
+                    "quality": 60.55,
+                    "cost": 32.63,
+                    "adoption": 40.19
+                },
+                {
+                    "speed": 40.67,
+                    "quality": 45.04,
+                    "cost": 47.11,
+                    "adoption": 45.94
+                },
+                {
+                    "speed": 27.78,
+                    "quality": 46.9,
+                    "cost": 60.27,
+                    "adoption": 39.56
+                },
+                {
+                    "speed": 15.46,
+                    "quality": 65.96,
+                    "cost": 65.72,
+                    "adoption": 28.78
+                },
+                {
+                    "speed": 19.97,
+                    "quality": 74.21,
+                    "cost": 60.2,
+                    "adoption": 10.9
+                },
+                {
+                    "speed": 38.1,
+                    "quality": 83.35,
+                    "cost": 41.26,
+                    "adoption": 9.23
+                },
+                {
+                    "speed": 47.95,
+                    "quality": 71.98,
+                    "cost": 31.56,
+                    "adoption": 27.16
+                }
+            ]
+        }
+    ]
+},
+    {
+    "id": "scatter_matrix_metrics",
+    "title": "Scatter-plot matrix",
+    "category": "statistics",
+    "complete_only": true,
+    "horizontal_domain": {
+        "type": "continuous",
+        "scale": "linear"
+    },
+    "axes": [
+        {
+            "id": "x",
+            "dimension": "x",
+            "scale": "linear"
+        },
+        {
+            "id": "y",
+            "dimension": "y",
+            "scale": "linear"
+        }
+    ],
+    "series": [
+        {
+            "kind": "scatter_matrix",
+            "title": "Metrics",
+            "color": "#f5a54c",
+            "point_radius": 3,
+            "data": [
+                {
+                    "alpha": 11.5,
+                    "beta": 39.8,
+                    "gamma": 23.98
+                },
+                {
+                    "alpha": 12.87,
+                    "beta": 37.8,
+                    "gamma": 24.81
+                },
+                {
+                    "alpha": 13,
+                    "beta": 39.71,
+                    "gamma": 29.21
+                },
+                {
+                    "alpha": 11.73,
+                    "beta": 33.78,
+                    "gamma": 25.94
+                },
+                {
+                    "alpha": 17.37,
+                    "beta": 33.45,
+                    "gamma": 27.34
+                },
+                {
+                    "alpha": 19.92,
+                    "beta": 34.34,
+                    "gamma": 27.51
+                },
+                {
+                    "alpha": 21.35,
+                    "beta": 35.32,
+                    "gamma": 31.94
+                },
+                {
+                    "alpha": 17.6,
+                    "beta": 35,
+                    "gamma": 31.58
+                },
+                {
+                    "alpha": 20.32,
+                    "beta": 28.72,
+                    "gamma": 31.85
+                },
+                {
+                    "alpha": 20.98,
+                    "beta": 30.25,
+                    "gamma": 28.41
+                },
+                {
+                    "alpha": 23.47,
+                    "beta": 28.48,
+                    "gamma": 32.41
+                },
+                {
+                    "alpha": 25.92,
+                    "beta": 28.94,
+                    "gamma": 31.9
+                },
+                {
+                    "alpha": 25.13,
+                    "beta": 26.17,
+                    "gamma": 34.81
+                },
+                {
+                    "alpha": 27.12,
+                    "beta": 24.1,
+                    "gamma": 31.51
+                },
+                {
+                    "alpha": 32.61,
+                    "beta": 26.82,
+                    "gamma": 32.88
+                },
+                {
+                    "alpha": 31.74,
+                    "beta": 26.33,
+                    "gamma": 37.55
+                },
+                {
+                    "alpha": 32.12,
+                    "beta": 21.66,
+                    "gamma": 36.88
+                },
+                {
+                    "alpha": 35.42,
+                    "beta": 18.38,
+                    "gamma": 35.02
+                },
+                {
+                    "alpha": 39.79,
+                    "beta": 20.64,
+                    "gamma": 35.8
+                },
+                {
+                    "alpha": 36.68,
+                    "beta": 18.9,
+                    "gamma": 40.47
+                }
+            ]
+        }
+    ]
+}
+  ]
+}

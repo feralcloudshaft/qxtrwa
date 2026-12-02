@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "accessibility.d.ts",
+      "bytes": 3373,
+      "sha256": "fef6339560cdec61e04dcec7bade45efa1c395049b144f03006e2a417fc6a42d"
+    },
+    {
+      "path": "build_variant.d.ts",
+      "bytes": 1448,
+      "sha256": "12ce5dd117842332ba26bcf025948f7acffccb0a1a881c0b9c811fba042e3a6b"
+    },
+    {
+      "path": "builtin_plugins.d.ts",
+      "bytes": 3890,
+      "sha256": "ebad686d5252b75fe28ceb13485ff222af023a38f0d83339815a4dfe60870404"
+    },
+    {
+      "path": "canvas_plugins.d.ts",
+      "bytes": 5416,
+      "sha256": "eb8f3df6d4b6268d392e4ef6c8338e0483379e66cf431bcc5790bed0b496ede7"
+    },
+    {
+      "path": "complete.d.ts",
+      "bytes": 373,
+      "sha256": "396fd91b27682cf15b31c8b7a7f5c45aa90f0eaba71dbe6ee49ac984c439cead"
+    },
+    {
+      "path": "complete_react.d.ts",
+      "bytes": 266,
+      "sha256": "ea98b3c9636a3e30e5aab5982b7ef21fb668e2b06018c85c00d8ca002ec18ae0"
+    },
+    {
+      "path": "custom_series.d.ts",
+      "bytes": 5943,
+      "sha256": "b6424993b43b70c0b8c20364fcc190c4f6664c80d5be999ffb74d7f4bb987804"
+    },
+    {
+      "path": "errors.d.ts",
+      "bytes": 723,
+      "sha256": "410e79719238e4ba77bd7db7cfde80e521f5785d6abc3b580bf88516265002ef"
+    },
+    {
+      "path": "feature_series.d.ts",
+      "bytes": 1384,
+      "sha256": "f1fdffe95a5816572687444ee781378efe716b81ef45ce4bf55112c63e35dd98"
+    },
+    {
+      "path": "grid.d.ts",
+      "bytes": 6454,
+      "sha256": "8cea468c9d99025d39bfe2dff67eae69d55adb5246fe9dc953d667ed8934340e"
+    },
+    {
+      "path": "index.d.ts",
+      "bytes": 2333,
+      "sha256": "3d35b973144690daf012d7cef369420fbb864dfc7dd33bf8d614de7e626012af"
+    },
+    {
+      "path": "offscreen.d.ts",
+      "bytes": 8007,
+      "sha256": "8aab25cf286957b145b585c82d8c10a2f64464035fac6d352d2b07cad5a96a31"
+    },
+    {
+      "path": "primitive_features.d.ts",
+      "bytes": 9685,
+      "sha256": "092afb5f9aaa822e876f9acb53846b8c7e5a037c28f10f85a25a4857c590af54"
+    },
+    {
+      "path": "primitives.d.ts",
+      "bytes": 16470,
+      "sha256": "7dec394f2cc87ac258150a83ad2b87424b1cfa3063831f055fb74c23fe823844"
+    },
+    {
+      "path": "react.d.ts",
+      "bytes": 81028,
+      "sha256": "4d6bec293130b8f39d8a17cd7253718b6b42efe5ebf8a6de885872a331278445"
+    },
+    {
+      "path": "shortcuts.d.ts",
+      "bytes": 1615,
+      "sha256": "61f11616e959c9729b971b2a58bcd8705961067e78e9dc47fd3e24cd6dbebba0"
+    },
+    {
+      "path": "theme.d.ts",
+      "bytes": 2780,
+      "sha256": "2b01967f17070ee5c3546615c6a0594335987b68558c7268edfa84c8828a4605"
+    },
+    {
+      "path": "types.d.ts",
+      "bytes": 225023,
+      "sha256": "92a65ce1fe807683da9116637234d6951d5e750e47a795635c06d6287ba8cb25"
+    }
+  ]
+}

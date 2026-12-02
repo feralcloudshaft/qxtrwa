@@ -1,0 +1,14 @@
+# Indicator titles, generated in the chart language unless the host sets its own title.
+# Acronym titles may keep the acronym in every language.
+sma = SMA {period}
+ema = EMA {period}
+volume = Объём
+
+# Titles of individual output series.
+# `{average}` is the SMA or EMA acronym.
+volume_average = Объём {average} {period}
+
+# Output labels in legends and host settings.
+output_volume = Объём
+# Single-output labels Russian has shown in English so far.
+

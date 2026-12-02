@@ -1,0 +1,13 @@
+# 指标标题，除非宿主设置了自己的标题，否则以图表语言生成。
+# 缩写标题在所有语言中均可保留缩写。
+sma = SMA {period}
+ema = EMA {period}
+volume = 成交量
+
+# 单个输出序列的标题。
+# `{average}` 为 SMA 或 EMA 缩写。
+volume_average = 成交量 {average} {period}
+
+# 图例和宿主设置中的输出标签。英文直接显示存储的输出名称。
+output_volume = 成交量
+
